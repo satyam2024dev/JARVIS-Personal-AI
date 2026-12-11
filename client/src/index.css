@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Rajdhani", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-jarvis-void: #03060f;
+  --color-jarvis-navy: #070d1b;
+  --color-jarvis-surface: #0b1426;
+  --color-jarvis-cyan: #00e5ff;
+  --color-jarvis-blue: #2563eb;
+}
+
+:root {
+  color-scheme: dark;
+  --jarvis-accent: #00e5ff;
+  --jarvis-accent-secondary: #2563eb;
+  --jarvis-accent-rgb: 0, 229, 255;
+  --jarvis-glow: rgba(0, 229, 255, 0.25);
+}
+
+[data-accent="cobalt"] {
+  --jarvis-accent: #38bdf8;
+  --jarvis-accent-secondary: #3b82f6;
+  --jarvis-accent-rgb: 56, 189, 248;
+  --jarvis-glow: rgba(56, 189, 248, 0.28);
+}
+
+[data-accent="nebula"] {
+  --jarvis-accent: #22d3ee;
+  --jarvis-accent-secondary: #6366f1;
+  --jarvis-accent-rgb: 34, 211, 238;
+  --jarvis-glow: rgba(99, 102, 241, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  background-color: #03060f;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+}
+
+/* Subtle futuristic HUD background grid */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(var(--jarvis-accent-rgb), 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--jarvis-accent-rgb), 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: linear-gradient(145deg, rgba(11, 20, 38, 0.78), rgba(6, 11, 23, 0.88));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(var(--jarvis-accent-rgb), 0.14);
+  box-shadow:
+    0 12px 40px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-subtle {
+  background: rgba(9, 16, 32, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(var(--jarvis-accent-rgb), 0.11);
+}
+
+/* Accent utilities driven by CSS custom properties */
+.jarvis-accent-text {
+  color: var(--jarvis-accent);
+}
+
+.jarvis-accent-glow {
+  box-shadow: 0 0 24px -4px var(--jarvis-glow);
+}
+
+/* Custom thin dark scrollbar */
+.jarvis-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.jarvis-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.jarvis-scroll::-webkit-scrollbar-thumb {
+  background: rgba(var(--jarvis-accent-rgb), 0.18);
+  border-radius: 9999px;
+}
+
+.jarvis-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--jarvis-accent-rgb), 0.36);
+}

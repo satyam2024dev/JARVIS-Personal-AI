@@ -1,7 +1,5 @@
 # JARVIS – AI Personal Virtual Assistant
 
-
-
 ## Overview
 
 **JARVIS** is an AI-powered personal virtual assistant designed to make everyday digital interactions smarter, faster, and more productive.

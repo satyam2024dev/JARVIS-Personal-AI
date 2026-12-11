@@ -192,6 +192,15 @@ GEMINI_MODEL=your_supported_gemini_model
 
 Do not commit your actual `.env` file or expose API keys.
 
+### Production deployment settings (Render + Vercel)
+
+Configure these in the hosting dashboards; do not put production credentials in the repository:
+
+- **Render backend:** `MONGODB_URI` (Atlas URI), `JWT_SECRET` (strong random secret), `CORS_ORIGINS=https://jarvis-frontend-flax.vercel.app`, and `NODE_ENV=production`. Set `GEMINI_API_KEY` if Gemini features are enabled. Render supplies `PORT` automatically.
+- **Vercel frontend:** `VITE_API_URL=https://jarvis-ai-backend-w6zu.onrender.com/api`, then redeploy so Vite embeds the backend URL. `client/.env.example` shows the expected format.
+
+The frontend defaults to localhost only in Vite development mode; production builds default to the Render API URL. Production auth cookies use `SameSite=None; Secure` because the Vercel and Render hosts are cross-site.
+
 ### 4. Start the Backend
 
 Run the development command configured in `server/package.json`.

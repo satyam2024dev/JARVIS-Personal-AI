@@ -6,11 +6,21 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const JWT_EXPIRES_IN = '7d';
 const COOKIE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
-function getCookieOptions() {
+function logAuthOutcome(req, stage, details = {}) {
+  console.info('[Auth diagnostic]', {
+    requestId: req.requestId || 'unassigned',
+    route: req.path,
+    stage,
+    ...details,
+  });
+}
+
+export function getAuthCookieOptions() {
   const isProd = process.env.NODE_ENV === 'production';
   return {
     httpOnly: true,
-    sameSite: 'lax',
+    // Vercel and Render are cross-site, so browsers require SameSite=None + Secure.
+    sameSite: isProd ? 'none' : 'lax',
     secure: isProd,
     path: '/',
     maxAge: COOKIE_MAX_AGE_MS,
@@ -86,7 +96,7 @@ export async function register(req, res, next) {
     });
 
     const token = signAuthToken(user);
-    res.cookie(AUTH_COOKIE_NAME, token, getCookieOptions());
+    res.cookie(AUTH_COOKIE_NAME, token, getAuthCookieOptions());
 
     return res.status(201).json({
       success: true,
@@ -136,6 +146,7 @@ export async function login(req, res, next) {
     const isPasswordValid = user ? await user.comparePassword(password) : false;
 
     if (!user || !isPasswordValid) {
+      logAuthOutcome(req, 'login_rejected', { reason: user ? 'password_mismatch' : 'user_not_found' });
       return res.status(401).json({
         success: false,
         message: 'Invalid email or password',
@@ -143,7 +154,8 @@ export async function login(req, res, next) {
     }
 
     const token = signAuthToken(user);
-    res.cookie(AUTH_COOKIE_NAME, token, getCookieOptions());
+    res.cookie(AUTH_COOKIE_NAME, token, getAuthCookieOptions());
+    logAuthOutcome(req, 'login_succeeded');
 
     return res.status(200).json({
       success: true,
@@ -161,7 +173,7 @@ export function logout(_req, res) {
   const isProd = process.env.NODE_ENV === 'production';
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: isProd ? 'none' : 'lax',
     secure: isProd,
     path: '/',
   });

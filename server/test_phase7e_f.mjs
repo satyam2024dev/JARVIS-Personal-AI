@@ -179,7 +179,7 @@ async function runBackendRecoveryAndAuthTests(pass) {
     assert.equal(regRes.status, 201);
     const setCookie = regRes.headers.get('set-cookie') || '';
     assert.match(setCookie, /HttpOnly/i);
-    assert.match(setCookie, /SameSite=Lax/i);
+    assert.match(setCookie, /SameSite=None/i);
     const regJson = await regRes.json();
     created.users.push(regJson.user.id);
 
@@ -216,7 +216,7 @@ async function runBackendRecoveryAndAuthTests(pass) {
     assert.equal(isGeminiConfigured(), true);
     assert.equal(getGeminiModel(), 'gemini-3.5-flash-lite');
 
-    pass('Acceptance: Auth HTTP-only SameSite=Lax cookie lifecycle, stale restart recovery across OCR/Summary/Extraction, and deployment env verified');
+  pass('Acceptance: Auth HTTP-only cross-site cookie lifecycle, stale restart recovery across OCR/Summary/Extraction, and deployment env verified');
   } finally {
     await new Promise((resolve) => apiServer.close(resolve));
     await DocumentRecord.deleteMany({ _id: { $in: created.docs } }).catch(() => {});

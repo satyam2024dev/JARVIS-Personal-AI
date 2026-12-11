@@ -26,7 +26,7 @@ export async function connectDB() {
   }
 
   mongoose.connection.on('error', (err) => {
-    console.error('MongoDB runtime error:', err.message);
+    console.error('MongoDB runtime error:', { name: err?.name, code: err?.code });
   });
 
   mongoose.connection.on('disconnected', () => {

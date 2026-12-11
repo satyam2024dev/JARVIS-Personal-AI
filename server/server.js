@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
+import { randomUUID } from 'node:crypto';
 import { createCorsOptions, parseCorsOrigins } from './config/corsConfig.js';
 import { connectDB, getDBStatus } from './config/db.js';
 import { getGeminiModel, isGeminiConfigured } from './config/gemini.js';
@@ -33,6 +34,12 @@ if (!process.env.MONGODB_URI || !process.env.MONGODB_URI.trim()) {
 const app = express();
 
 app.disable('x-powered-by');
+
+app.use((req, res, next) => {
+  req.requestId = randomUUID();
+  res.setHeader('X-Request-ID', req.requestId);
+  next();
+});
 
 app.use((_req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -82,7 +89,7 @@ app.use((_req, res) => {
   });
 });
 
-app.use((err, _req, res, _next) => {
+app.use((err, req, res, _next) => {
   if (err?.type === 'entity.parse.failed') {
     return res.status(400).json({
       success: false,
@@ -90,13 +97,26 @@ app.use((err, _req, res, _next) => {
     });
   }
 
-  console.error('Unhandled server error:', err);
-  return res.status(err?.statusCode || 500).json({
+  const isCorsRejection = err?.message === 'Origin is not allowed by CORS';
+  const isDatabaseUnavailable = /Mongo(Network|ServerSelection|Timeout)/.test(err?.name || '') ||
+    ['ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND'].includes(err?.code);
+  console.error('Request failed:', {
+    requestId: req.requestId,
+    name: err?.name || 'Error',
+    code: err?.code,
+    status: err?.statusCode,
+    category: isCorsRejection ? 'cors' : isDatabaseUnavailable ? 'database' : 'server',
+  });
+  const statusCode = isCorsRejection ? 403 : isDatabaseUnavailable ? 503 : err?.statusCode || 500;
+  const message = isCorsRejection
+    ? 'Request origin is not allowed'
+    : isDatabaseUnavailable
+      ? 'Database temporarily unavailable. Please try again shortly.'
+      : 'Internal server error';
+  return res.status(statusCode).json({
     success: false,
-    message:
-      process.env.NODE_ENV === 'production'
-        ? 'Internal server error'
-        : err?.message || 'Internal server error',
+    message,
+    requestId: req.requestId,
   });
 });
 
@@ -119,7 +139,10 @@ async function startServer() {
     process.once('SIGINT', shutdown);
     process.once('SIGTERM', shutdown);
   } catch (err) {
-    console.error('Failed to start server because MongoDB connection failed:', err.message);
+    console.error('Failed to start server because MongoDB connection failed:', {
+      name: err?.name || 'Error',
+      code: err?.code,
+    });
     process.exit(1);
   }
 }

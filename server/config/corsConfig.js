@@ -16,7 +16,9 @@ export function createCorsOptions(origins = parseCorsOrigins()) {
   return {
     origin(origin, callback) {
       // Non-browser requests have no Origin header and are not subject to CORS.
-      if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+      const allowed = !origin || allowedOrigins.has(origin);
+      console.info('[CORS diagnostic]', { origin: origin || '(none)', allowed });
+      if (allowed) return callback(null, true);
       return callback(new Error('Origin is not allowed by CORS'));
     },
     credentials: true,

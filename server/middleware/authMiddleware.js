@@ -3,6 +3,15 @@ import User from '../models/User.js';
 
 export const AUTH_COOKIE_NAME = 'jarvis_token';
 
+function logAuthStage(req, stage, details = {}) {
+  console.info('[Auth diagnostic]', {
+    requestId: req.requestId || 'unassigned',
+    route: req.path,
+    stage,
+    ...details,
+  });
+}
+
 /**
  * Parses the HTTP Cookie header safely into a key-value map.
  */
@@ -31,26 +40,36 @@ export function parseCookies(cookieHeader) {
  * Verifies the HTTP-only JWT cookie and attaches the authenticated user to req.user.
  */
 export async function protect(req, res, next) {
+  const cookies = parseCookies(req.headers.cookie);
+  const token = cookies[AUTH_COOKIE_NAME];
+  logAuthStage(req, 'cookie_received', { cookiePresent: Boolean(token) });
+
   try {
     const jwtSecret = process.env.JWT_SECRET;
     if (!jwtSecret) {
+      logAuthStage(req, 'jwt_configuration_missing');
       return res.status(500).json({
         success: false,
         message: 'Server authentication configuration error',
       });
     }
 
-    const cookies = parseCookies(req.headers.cookie);
-    const token = cookies[AUTH_COOKIE_NAME];
-
     if (!token) {
+      logAuthStage(req, 'cookie_missing');
       return res.status(401).json({
         success: false,
         message: 'Authentication required',
       });
     }
 
-    const decoded = jwt.verify(token, jwtSecret);
+    let decoded;
+    try {
+      decoded = jwt.verify(token, jwtSecret);
+      logAuthStage(req, 'token_verified');
+    } catch (err) {
+      logAuthStage(req, 'token_verification_failed', { reason: err?.name || 'TokenError' });
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
     if (!decoded || !decoded.sub) {
       return res.status(401).json({
         success: false,
@@ -60,6 +79,7 @@ export async function protect(req, res, next) {
 
     const user = await User.findById(decoded.sub);
     if (!user) {
+      logAuthStage(req, 'user_lookup_failed');
       return res.status(401).json({
         success: false,
         message: 'Authentication required',
@@ -67,11 +87,18 @@ export async function protect(req, res, next) {
     }
 
     req.user = user;
+    logAuthStage(req, 'authenticated');
     next();
-  } catch {
-    return res.status(401).json({
+  } catch (err) {
+    logAuthStage(req, 'authentication_lookup_error', { reason: err?.name || 'Error' });
+    const databaseUnavailable = /Mongo(Network|ServerSelection|Timeout)/.test(err?.name || '') ||
+      ['ECONNREFUSED', 'ETIMEDOUT', 'ENOTFOUND'].includes(err?.code);
+    return res.status(databaseUnavailable ? 503 : 401).json({
       success: false,
-      message: 'Authentication required',
+      message: databaseUnavailable
+        ? 'Database temporarily unavailable. Please try again shortly.'
+        : 'Authentication required',
+      ...(databaseUnavailable ? { requestId: req.requestId } : {}),
     });
   }
 }

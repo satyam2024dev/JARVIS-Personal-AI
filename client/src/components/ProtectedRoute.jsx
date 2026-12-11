@@ -8,16 +8,15 @@ export default function ProtectedRoute({ children }) {
 
   if (isAuthLoading) {
     return (
-      <div className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#03060f] px-4 text-slate-100">
-        <div className="hud-grid-bg pointer-events-none fixed inset-0 z-0 opacity-75" />
-        <div className="relative z-10 flex flex-col items-center gap-5 text-center">
+      <div className="relative flex h-dvh w-full flex-col items-center justify-center overflow-hidden bg-[#171717] px-4 text-[#F5F5F5]">
+        <div className="flex flex-col items-center gap-4 text-center">
           <AssistantOrb size="md" status="THINKING" />
           <div>
-            <p className="font-display text-xl font-bold tracking-[0.2em] text-white uppercase">
-              Verifying Security Clearance
+            <p className="text-base font-semibold text-[#F5F5F5]">
+              Verifying Session
             </p>
-            <p className="mt-1 font-mono text-xs tracking-wider text-cyan-300/80 uppercase">
-              Authenticating Session Token...
+            <p className="mt-1 text-xs text-[#737373]">
+              Checking authentication status...
             </p>
           </div>
         </div>

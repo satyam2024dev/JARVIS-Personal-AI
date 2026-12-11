@@ -1,5 +1,21 @@
-import { motion } from 'framer-motion';
-import { AlertTriangle, Bot, Camera, Check, CheckCircle2, Copy, Eye, FileText, Image as ImageIcon, Monitor, Trash2, User, Volume2, VolumeX, XCircle } from 'lucide-react';
+import {
+  AlertTriangle,
+  Bot,
+  Camera,
+  Check,
+  CheckCircle2,
+  Copy,
+  Eye,
+  FileText,
+  Image as ImageIcon,
+  Monitor,
+  RotateCw,
+  Trash2,
+  User,
+  Volume2,
+  VolumeX,
+  XCircle,
+} from 'lucide-react';
 import { isValidElement, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -32,36 +48,34 @@ function CodeBlock({ children }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
-      // Ignore clipboard failures in restricted browser contexts
+      // Ignore clipboard failures
     }
   };
 
   return (
-    <div className="my-3 overflow-hidden rounded-xl border border-cyan-400/20 bg-[#020612]/90 shadow-inner">
-      <div className="flex items-center justify-between border-b border-cyan-400/12 bg-slate-900/75 px-3.5 py-1.5">
-        <span className="font-mono text-[10px] tracking-wider text-cyan-300/85 uppercase">
-          {language}
-        </span>
+    <div className="my-3.5 overflow-hidden rounded-xl border border-[#303030] bg-[#111111]">
+      <div className="flex items-center justify-between border-b border-[#303030] bg-[#1E1E1E] px-3.5 py-2">
+        <span className="font-mono text-[11px] text-[#A3A3A3] uppercase">{language}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] text-slate-400 transition hover:bg-cyan-500/15 hover:text-cyan-200"
+          className="inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-[11px] font-medium text-[#A3A3A3] transition hover:bg-[#262626] hover:text-[#F5F5F5]"
           aria-label="Copy code block"
         >
           {copied ? (
             <>
-              <Check className="h-3 w-3 text-emerald-300" />
-              <span className="text-emerald-300">Copied</span>
+              <Check className="h-3 w-3 text-[#10A37F]" />
+              <span className="text-[#10A37F]">Copied</span>
             </>
           ) : (
             <>
               <Copy className="h-3 w-3" />
-              <span>Copy</span>
+              <span>Copy code</span>
             </>
           )}
         </button>
       </div>
-      <pre className="jarvis-scroll overflow-x-auto p-3.5 font-mono text-[12.5px] leading-relaxed text-cyan-100 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
+      <pre className="jarvis-scroll overflow-x-auto p-3.5 font-mono text-[13px] leading-relaxed text-[#F5F5F5] [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
         {children}
       </pre>
     </div>
@@ -70,51 +84,47 @@ function CodeBlock({ children }) {
 
 const MARKDOWN_COMPONENTS = {
   h1: ({ children }) => (
-    <h1 className="mt-4 mb-2 border-b border-cyan-400/15 pb-1 font-display text-xl font-bold tracking-wide text-white first:mt-0">
+    <h1 className="mt-5 mb-2.5 border-b border-[#303030] pb-1.5 text-xl font-semibold text-[#F5F5F5] first:mt-0">
       {children}
     </h1>
   ),
   h2: ({ children }) => (
-    <h2 className="mt-4 mb-2 font-display text-lg font-bold tracking-wide text-cyan-100 first:mt-0">
-      {children}
-    </h2>
+    <h2 className="mt-4 mb-2 text-lg font-semibold text-[#F5F5F5] first:mt-0">{children}</h2>
   ),
   h3: ({ children }) => (
-    <h3 className="mt-3.5 mb-1.5 font-display text-base font-semibold tracking-wide text-cyan-200 first:mt-0">
-      {children}
-    </h3>
+    <h3 className="mt-3.5 mb-1.5 text-base font-semibold text-[#F5F5F5] first:mt-0">{children}</h3>
   ),
   h4: ({ children }) => (
-    <h4 className="mt-3 mb-1 font-display text-sm font-semibold tracking-wider text-slate-100 uppercase first:mt-0">
-      {children}
-    </h4>
+    <h4 className="mt-3 mb-1 text-sm font-semibold text-[#F5F5F5] first:mt-0">{children}</h4>
   ),
-  p: ({ children }) => <p className="my-2 leading-relaxed first:mt-0 last:mb-0">{children}</p>,
+  p: ({ children }) => (
+    <p className="my-2.5 leading-7 text-[#F5F5F5]/95 first:mt-0 last:mb-0">{children}</p>
+  ),
   strong: ({ children }) => <strong className="font-semibold text-white">{children}</strong>,
-  em: ({ children }) => <em className="italic text-cyan-100/90">{children}</em>,
+  em: ({ children }) => <em className="italic text-[#F5F5F5]/90">{children}</em>,
   ul: ({ children }) => (
-    <ul className="my-2 list-disc space-y-1.5 pl-5 marker:text-cyan-400">{children}</ul>
+    <ul className="my-2.5 list-disc space-y-1.5 pl-5 marker:text-[#737373]">{children}</ul>
   ),
   ol: ({ children }) => (
-    <ol className="my-2 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-xs marker:text-cyan-400">
+    <ol className="my-2.5 list-decimal space-y-1.5 pl-5 marker:text-xs marker:text-[#737373]">
       {children}
     </ol>
   ),
-  li: ({ children }) => <li className="leading-relaxed [&>p]:my-1">{children}</li>,
+  li: ({ children }) => <li className="leading-7 [&>p]:my-1">{children}</li>,
   blockquote: ({ children }) => (
-    <blockquote className="my-2.5 rounded-r-xl border-l-2 border-cyan-400/65 bg-cyan-500/6 py-1.5 pr-3 pl-3.5 text-slate-300 italic">
+    <blockquote className="my-3 border-l-2 border-[#10A37F] pl-3.5 text-[#A3A3A3] italic">
       {children}
     </blockquote>
   ),
-  hr: () => <hr className="my-3 border-cyan-400/15" />,
+  hr: () => <hr className="my-4 border-[#303030]" />,
   a: ({ href, children }) => {
-    if (!href) return <span className="text-slate-300">{children}</span>;
+    if (!href) return <span className="text-[#A3A3A3]">{children}</span>;
     return (
       <a
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-cyan-300 underline decoration-cyan-400/45 underline-offset-2 transition hover:text-cyan-200"
+        className="text-[#10A37F] underline decoration-[#10A37F]/50 underline-offset-2 transition hover:text-[#0E8F70]"
       >
         {children}
       </a>
@@ -123,7 +133,7 @@ const MARKDOWN_COMPONENTS = {
   pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
   code: ({ children, className }) => (
     <code
-      className={`rounded-md border border-cyan-400/20 bg-slate-950/80 px-1.5 py-0.5 font-mono text-[12px] text-cyan-200 ${
+      className={`rounded-md border border-[#303030] bg-[#262626] px-1.5 py-0.5 font-mono text-[12.5px] text-[#F5F5F5] ${
         className || ''
       }`}
     >
@@ -131,24 +141,29 @@ const MARKDOWN_COMPONENTS = {
     </code>
   ),
   table: ({ children }) => (
-    <div className="jarvis-scroll my-3 overflow-x-auto rounded-xl border border-cyan-400/20">
+    <div className="jarvis-scroll my-3 overflow-x-auto rounded-xl border border-[#303030]">
       <table className="w-full border-collapse text-left text-xs">{children}</table>
     </div>
   ),
   thead: ({ children }) => (
-    <thead className="bg-cyan-500/10 font-mono text-[11px] text-cyan-200 uppercase">
+    <thead className="bg-[#1E1E1E] font-mono text-[11px] text-[#A3A3A3] uppercase">
       {children}
     </thead>
   ),
   th: ({ children }) => (
-    <th className="border-b border-cyan-400/20 px-3 py-2 font-semibold">{children}</th>
+    <th className="border-b border-[#303030] px-3 py-2 font-semibold">{children}</th>
   ),
   td: ({ children }) => (
-    <td className="border-b border-white/8 px-3 py-2 text-slate-200">{children}</td>
+    <td className="border-b border-[#262626] px-3 py-2 text-[#F5F5F5]">{children}</td>
   ),
 };
 
-export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' }) {
+export default function ChatMessage({
+  message,
+  assistantName = 'J.A.R.V.I.S.',
+  canRegenerate = false,
+  onRegenerate,
+}) {
   const {
     resolvedActions,
     confirmDeleteTaskAction,
@@ -158,6 +173,9 @@ export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' })
     speakText,
     stopSpeaking,
   } = useAssistant();
+
+  const [copiedReply, setCopiedReply] = useState(false);
+
   const isUser = message.role === 'user';
   const formattedTime = formatMessageTime(message.timestamp);
   const attachments = useMemo(
@@ -172,77 +190,31 @@ export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' })
     [isUser, message.content]
   );
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 10, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.22, ease: 'easeOut' }}
-      className={`flex w-full gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
-    >
-      {!isUser && (
-        <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-cyan-400/35 bg-cyan-500/12 text-cyan-300 shadow-[0_0_14px_rgba(0,229,255,0.18)]">
-          <Bot className="h-4 w-4" />
-        </div>
-      )}
+  const handleCopyReply = async () => {
+    if (!message.content || !navigator?.clipboard?.writeText) return;
+    try {
+      await navigator.clipboard.writeText(message.content);
+      setCopiedReply(true);
+      setTimeout(() => setCopiedReply(false), 1600);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
 
-      <div
-        className={`flex min-w-0 max-w-[88%] flex-col sm:max-w-[78%] ${
-          isUser ? 'items-end' : 'items-start'
-        }`}
-      >
-        {/* Sender + Timestamp */}
-        <div className="mb-1 flex max-w-full flex-wrap items-center gap-2 px-1">
-          <span className="truncate font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-400 uppercase">
-            {isUser ? 'You' : assistantName}
-          </span>
-          {!isUser && message.isStreaming && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/35 bg-cyan-500/10 px-2 py-0.5 font-mono text-[9px] tracking-wider text-cyan-200 uppercase">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />
-              Streaming
-            </span>
-          )}
-          {formattedTime && (
-            <span className="font-mono text-[10px] text-slate-500">{formattedTime}</span>
-          )}
-          {!isUser && !message.isStreaming && speechSynthesisSupported && message.content && (
-            <button
-              type="button"
-              onClick={() =>
-                isSpeakingAudio
-                  ? stopSpeaking()
-                  : speakText(message.content, null, { force: true })
-              }
-              className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[10px] text-slate-400 transition hover:bg-cyan-500/15 hover:text-cyan-200"
-              title={isSpeakingAudio ? 'Stop speaking' : 'Read message aloud'}
-              aria-label={isSpeakingAudio ? 'Stop speaking' : 'Read message aloud'}
-            >
-              {isSpeakingAudio ? (
-                <VolumeX className="h-3 w-3 text-amber-300" />
-              ) : (
-                <Volume2 className="h-3 w-3" />
-              )}
-            </button>
-          )}
-        </div>
-
-        {/* Bubble */}
-        <div
-          className={`max-w-full rounded-2xl px-4 py-3 text-sm leading-relaxed break-words [overflow-wrap:anywhere] ${
-            isUser
-              ? 'rounded-tr-sm border border-cyan-400/35 bg-gradient-to-br from-cyan-500/20 to-blue-600/25 text-slate-100 whitespace-pre-wrap shadow-[0_6px_24px_-8px_rgba(0,229,255,0.28)]'
-              : 'glass-panel-subtle rounded-tl-sm border-cyan-400/20 text-slate-200'
-          }`}
-        >
-          {isUser ? (
+  if (isUser) {
+    return (
+      <div className="flex w-full justify-end gap-3">
+        <div className="flex min-w-0 max-w-[85%] flex-col items-end sm:max-w-[75%]">
+          <div className="max-w-full rounded-2xl rounded-br-sm border border-[#303030] bg-[#262626] px-4 py-2.5 text-[15px] leading-relaxed text-[#F5F5F5] break-words [overflow-wrap:anywhere]">
             <div className="space-y-2">
               {attachments.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
                   {attachments.map((att, idx) => {
                     const freshStatus = att?.freshness?.status;
                     const freshTone =
-                      freshStatus === 'STALE' || freshStatus === 'NO_RECENT_FRAME'
-                        ? 'border-amber-400/35 bg-amber-500/15 text-amber-100'
-                        : 'border-cyan-300/35 bg-cyan-500/15 text-cyan-100';
+                      freshStatus === 'STALE' || freshStatus === 'NO_RECENT_FRAME' || freshStatus === 'EXPIRED'
+                        ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]'
+                        : 'border-[#303030] bg-[#1E1E1E] text-[#A3A3A3]';
                     const IconComp =
                       att.kind === 'DOCUMENT'
                         ? FileText
@@ -264,7 +236,7 @@ export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' })
                           <span className="opacity-80">p.{att.retrievedPages.join(',')}</span>
                         )}
                         {freshStatus && freshStatus !== 'NONE' && (
-                          <span className="rounded bg-black/25 px-1 py-0.5 text-[9px] uppercase">
+                          <span className="rounded bg-[#171717] px-1 py-0.5 text-[9px] uppercase">
                             {freshStatus.replace(/_/g, ' ')}
                           </span>
                         )}
@@ -273,116 +245,200 @@ export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' })
                   })}
                 </div>
               )}
-              <span>{message.content}</span>
+              <span className="whitespace-pre-wrap">{message.content}</span>
             </div>
-          ) : (
-            <div className="min-w-0 space-y-1">
-              {toolExecutions.length > 0 && (
-                <div className="mb-2 flex flex-wrap gap-1.5">
-                  {toolExecutions.map((tool) => (
-                    <span
-                      key={tool.callId || `${tool.name}-${tool.summary}`}
-                      className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 font-mono text-[10px] ${
-                        tool.success
-                          ? 'border-cyan-400/25 bg-cyan-500/10 text-cyan-200'
-                          : 'border-rose-400/30 bg-rose-500/10 text-rose-200'
-                      }`}
-                    >
-                      {tool.success ? (
-                        <CheckCircle2 className="h-3 w-3 shrink-0 text-cyan-300" />
-                      ) : (
-                        <XCircle className="h-3 w-3 shrink-0 text-rose-300" />
-                      )}
-                      <span className="truncate max-w-[260px]">{tool.summary}</span>
-                    </span>
-                  ))}
-                </div>
-              )}
-
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                urlTransform={sanitizeMarkdownUrl}
-                components={MARKDOWN_COMPONENTS}
-              >
-                {normalizedMarkdown}
-              </ReactMarkdown>
-
-              {pendingActions.map((action, idx) => {
-                if (action?.type !== 'confirm_delete_task') return null;
-                const actionKey = `${message.id}-${action.taskId}-${idx}`;
-                const resolution = resolvedActions[actionKey];
-
-                return (
-                  <div
-                    key={actionKey}
-                    className="mt-3 rounded-xl border border-amber-400/35 bg-amber-500/10 p-3"
-                  >
-                    <div className="flex items-start gap-2.5">
-                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-                      <div className="min-w-0 flex-1">
-                        <div className="font-mono text-[11px] font-semibold tracking-wider text-amber-200 uppercase">
-                          Confirm Task Deletion
-                        </div>
-                        <div className="mt-1 text-xs text-slate-200">
-                          Task: <strong className="text-white">{action.title}</strong> ({action.priority} · {action.status})
-                        </div>
-
-                        {resolution?.state === 'confirmed' ? (
-                          <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-300">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Task deleted permanently.
-                          </div>
-                        ) : resolution?.state === 'cancelled' ? (
-                          <div className="mt-2 font-mono text-[11px] text-slate-400">
-                            Deletion cancelled. Task was kept.
-                          </div>
-                        ) : (
-                          <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                            <button
-                              type="button"
-                              disabled={resolution?.state === 'processing'}
-                              onClick={() => confirmDeleteTaskAction(actionKey, action.taskId)}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/50 bg-rose-500/25 px-3 py-1 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/40 disabled:opacity-50"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                              {resolution?.state === 'processing' ? 'Deleting...' : 'Confirm Delete'}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => cancelDeleteTaskAction(actionKey)}
-                              className="rounded-lg border border-white/15 px-3 py-1 text-xs text-slate-300 hover:bg-white/10"
-                            >
-                              Cancel
-                            </button>
-                            {resolution?.state === 'error' && (
-                              <span className="font-mono text-[11px] text-rose-300">
-                                {resolution.message}
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {message.isStreaming && (
-                <span
-                  className="inline-block h-4 w-1.5 animate-pulse bg-cyan-400 align-middle"
-                  aria-hidden="true"
-                />
-              )}
-            </div>
+          </div>
+          {formattedTime && (
+            <span className="mt-1 px-1 text-[11px] text-[#737373]">{formattedTime}</span>
           )}
         </div>
+        <div className="mt-0.5 hidden h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#303030] bg-[#262626] text-[#A3A3A3] sm:flex">
+          <User className="h-3.5 w-3.5" />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="group flex w-full items-start gap-3.5">
+      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#303030] bg-[#1E1E1E] text-[#10A37F]">
+        <Bot className="h-4 w-4" />
       </div>
 
-      {isUser && (
-        <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-blue-400/35 bg-blue-600/20 text-blue-200">
-          <User className="h-4 w-4" />
+      <div className="min-w-0 flex-1">
+        <div className="mb-1 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-[#F5F5F5]">{assistantName}</span>
+          {message.isStreaming && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#303030] bg-[#1E1E1E] px-2 py-0.5 text-[10px] text-[#10A37F]">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10A37F]" />
+              Streaming
+            </span>
+          )}
+          {formattedTime && <span className="text-[11px] text-[#737373]">{formattedTime}</span>}
         </div>
-      )}
-    </motion.div>
+
+        {/* Clean Assistant Typography Directly on Reading Canvas */}
+        <div className="min-w-0 text-[15px] leading-relaxed text-[#F5F5F5] break-words [overflow-wrap:anywhere]">
+          {toolExecutions.length > 0 && (
+            <div className="mb-2.5 flex flex-wrap gap-1.5">
+              {toolExecutions.map((tool) => (
+                <span
+                  key={tool.callId || `${tool.name}-${tool.summary}`}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 font-mono text-[11px] ${
+                    tool.success
+                      ? 'border-[#303030] bg-[#1E1E1E] text-[#A3A3A3]'
+                      : 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]'
+                  }`}
+                >
+                  {tool.success ? (
+                    <CheckCircle2 className="h-3 w-3 shrink-0 text-[#10A37F]" />
+                  ) : (
+                    <XCircle className="h-3 w-3 shrink-0 text-[#EF4444]" />
+                  )}
+                  <span className="max-w-[280px] truncate">{tool.summary}</span>
+                </span>
+              ))}
+            </div>
+          )}
+
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            urlTransform={sanitizeMarkdownUrl}
+            components={MARKDOWN_COMPONENTS}
+          >
+            {normalizedMarkdown}
+          </ReactMarkdown>
+
+          {pendingActions.map((action, idx) => {
+            if (action?.type !== 'confirm_delete_task') return null;
+            const actionKey = `${message.id}-${action.taskId}-${idx}`;
+            const resolution = resolvedActions[actionKey];
+
+            return (
+              <div
+                key={actionKey}
+                className="mt-3 rounded-xl border border-[#F59E0B]/40 bg-[#1E1E1E] p-3.5"
+              >
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-semibold text-[#F59E0B]">
+                      Confirm Task Deletion
+                    </div>
+                    <div className="mt-1 text-xs text-[#A3A3A3]">
+                      Task: <strong className="text-[#F5F5F5]">{action.title}</strong> ({action.priority} · {action.status})
+                    </div>
+
+                    {resolution?.state === 'confirmed' ? (
+                      <div className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#10A37F]">
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        Task deleted permanently.
+                      </div>
+                    ) : resolution?.state === 'cancelled' ? (
+                      <div className="mt-2 text-xs text-[#737373]">
+                        Deletion cancelled. Task was kept.
+                      </div>
+                    ) : (
+                      <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={resolution?.state === 'processing'}
+                          onClick={() => confirmDeleteTaskAction(actionKey, action.taskId)}
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF4444] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#DC2626] disabled:opacity-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          {resolution?.state === 'processing' ? 'Deleting...' : 'Confirm Delete'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => cancelDeleteTaskAction(actionKey)}
+                          className="rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5]"
+                        >
+                          Cancel
+                        </button>
+                        {resolution?.state === 'error' && (
+                          <span className="text-xs text-[#EF4444]">{resolution.message}</span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+
+          {message.isStreaming && (
+            <span
+              className="ml-1 inline-block h-4 w-1.5 animate-pulse bg-[#10A37F] align-middle"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+
+        {/* Assistant Message Action Bar */}
+        {!message.isStreaming && message.content && (
+          <div className="mt-2 flex items-center gap-1 text-[#737373] opacity-90 transition md:opacity-0 md:group-hover:opacity-100">
+            <button
+              type="button"
+              onClick={handleCopyReply}
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition hover:bg-[#262626] hover:text-[#F5F5F5]"
+              aria-label="Copy response"
+              title="Copy response"
+            >
+              {copiedReply ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#10A37F]" />
+                  <span className="text-[#10A37F]">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+
+            {speechSynthesisSupported && (
+              <button
+                type="button"
+                onClick={() =>
+                  isSpeakingAudio
+                    ? stopSpeaking()
+                    : speakText(message.content, null, { force: true })
+                }
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition hover:bg-[#262626] hover:text-[#F5F5F5]"
+                title={isSpeakingAudio ? 'Stop speaking' : 'Read message aloud'}
+                aria-label={isSpeakingAudio ? 'Stop speaking' : 'Read message aloud'}
+              >
+                {isSpeakingAudio ? (
+                  <>
+                    <VolumeX className="h-3.5 w-3.5 text-[#F59E0B]" />
+                    <span className="text-[#F59E0B]">Stop</span>
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="h-3.5 w-3.5" />
+                    <span>Read aloud</span>
+                  </>
+                )}
+              </button>
+            )}
+
+            {canRegenerate && typeof onRegenerate === 'function' && (
+              <button
+                type="button"
+                onClick={onRegenerate}
+                className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition hover:bg-[#262626] hover:text-[#F5F5F5]"
+                aria-label="Regenerate response"
+                title="Regenerate response"
+              >
+                <RotateCw className="h-3.5 w-3.5" />
+                <span>Regenerate</span>
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

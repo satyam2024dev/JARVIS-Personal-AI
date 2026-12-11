@@ -53,17 +53,17 @@ export default function DocumentOcrTab({
   return (
     <div className="space-y-4">
       {/* OCR Control Strip */}
-      <div className="rounded-xl border border-cyan-400/20 bg-slate-950/65 p-4 space-y-3">
+      <div className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <ScanText className="h-4 w-4 text-cyan-400" />
-              <span className="font-mono text-xs font-semibold text-white uppercase">
+              <ScanText className="h-4 w-4 text-[#10A37F]" />
+              <span className="font-mono text-xs font-semibold text-[#F5F5F5] uppercase">
                 OCR & Page Extraction
               </span>
               <DocumentStatusBadge value={ocrJob.status || 'IDLE'} />
             </div>
-            <p className="mt-1 text-xs text-slate-400">
+            <p className="mt-1 text-xs text-[#A3A3A3]">
               {!isPdf
                 ? `${document.fileType} text was extracted natively; OCR applies only to scanned PDF pages.`
                 : ocrPageNumbers.length > 0
@@ -79,7 +79,7 @@ export default function DocumentOcrTab({
                   type="button"
                   onClick={onRefreshOcrStatus}
                   disabled={isRunningOcr}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-200 transition hover:border-cyan-400/40 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#F5F5F5] transition hover:bg-[#303030] disabled:opacity-50"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   <span>Refresh Status</span>
@@ -89,7 +89,7 @@ export default function DocumentOcrTab({
                   type="button"
                   onClick={onStartOcr}
                   disabled={!canStartOcr}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3.5 py-1.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#10A37F] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {isRunningOcr ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -104,7 +104,7 @@ export default function DocumentOcrTab({
                     type="button"
                     onClick={onRetryOcr}
                     disabled={!canRetryOcr}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-500/25 disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-3 py-1.5 text-xs font-medium text-amber-100 transition hover:bg-[#F59E0B]/25 disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Retry Failed / Pending</span>
@@ -117,14 +117,14 @@ export default function DocumentOcrTab({
 
         {/* Real OCR Job Progress Counters */}
         {ocrJob.totalTargetPages > 0 && (
-          <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-2.5 font-mono text-[11px] text-slate-300">
+          <div className="flex flex-wrap items-center gap-4 border-t border-[#303030] pt-2.5 font-mono text-[11px] text-[#A3A3A3]">
             <span>Target Pages: {ocrJob.totalTargetPages}</span>
-            <span className="text-emerald-300">Completed: {ocrJob.completedPages || 0}</span>
+            <span className="text-[#10A37F]">Completed: {ocrJob.completedPages || 0}</span>
             {ocrJob.failedPages > 0 && (
-              <span className="text-rose-300">Failed: {ocrJob.failedPages}</span>
+              <span className="text-[#EF4444]">Failed: {ocrJob.failedPages}</span>
             )}
             {ocrJob.completedAt && (
-              <span className="text-slate-400">
+              <span className="text-[#737373]">
                 Finished: {formatDateTime(ocrJob.completedAt)}
               </span>
             )}
@@ -132,8 +132,8 @@ export default function DocumentOcrTab({
         )}
 
         {ocrJob.errorMessage && (
-          <div className="flex items-start gap-2 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3 py-2 text-xs text-rose-100">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+          <div className="flex items-start gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3 py-2 text-xs text-red-100">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
             <span>{ocrJob.errorMessage}</span>
           </div>
         )}
@@ -141,12 +141,12 @@ export default function DocumentOcrTab({
 
       {/* Page-level Breakdown */}
       <div className="space-y-2.5">
-        <div className="font-mono text-[11px] text-cyan-300 uppercase">
+        <div className="font-mono text-[11px] text-[#10A37F] uppercase">
           Page-by-Page Extracted Content ({mergedPages.length})
         </div>
 
         {mergedPages.length === 0 ? (
-          <div className="rounded-xl border border-white/10 bg-slate-950/60 p-6 text-center text-xs text-slate-400">
+          <div className="rounded-xl border border-[#303030] bg-[#171717] p-6 text-center text-xs text-[#A3A3A3]">
             No page records available for this document.
           </div>
         ) : (
@@ -157,11 +157,11 @@ export default function DocumentOcrTab({
             return (
               <div
                 key={page.pageNumber}
-                className="rounded-xl border border-white/10 bg-slate-950/65 p-3.5 space-y-2"
+                className="space-y-2 rounded-xl border border-[#303030] bg-[#171717] p-3.5"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded border border-cyan-400/35 bg-cyan-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold text-cyan-200">
+                    <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-2 py-0.5 font-mono text-[11px] font-semibold text-[#10A37F]">
                       Page {page.pageNumber}
                     </span>
                     <DocumentStatusBadge value={page.extractionMethod || 'TEXT'} />
@@ -169,16 +169,16 @@ export default function DocumentOcrTab({
                       <DocumentStatusBadge value={page.ocrStatus || 'PENDING'} prefix="OCR" />
                     )}
                     {page.ocrConfidence !== null && page.ocrConfidence !== undefined && (
-                      <span className="inline-flex items-center gap-1 rounded border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 font-mono text-[10px] text-emerald-200">
+                      <span className="inline-flex items-center gap-1 rounded border border-[#10A37F]/30 bg-[#10A37F]/10 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                         <CheckCircle2 className="h-3 w-3" />
                         {Math.round(page.ocrConfidence)}% conf
                       </span>
                     )}
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[10px] text-[#A3A3A3]">
                       {page.charCount || 0} chars
                     </span>
                     {page.ocrDurationMs && (
-                      <span className="font-mono text-[10px] text-slate-500">
+                      <span className="font-mono text-[10px] text-[#737373]">
                         ({page.ocrDurationMs} ms)
                       </span>
                     )}
@@ -188,7 +188,7 @@ export default function DocumentOcrTab({
                     <button
                       type="button"
                       onClick={() => togglePage(page.pageNumber)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2 py-1 font-mono text-[10px] text-slate-300 transition hover:border-cyan-400/35 hover:text-cyan-200"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#303030] bg-[#262626] px-2 py-1 font-mono text-[10px] text-[#A3A3A3] transition hover:text-[#F5F5F5]"
                     >
                       {isExpanded ? (
                         <>
@@ -206,19 +206,19 @@ export default function DocumentOcrTab({
                 </div>
 
                 {page.ocrError && (
-                  <p className="text-xs text-rose-300">OCR Error: {page.ocrError}</p>
+                  <p className="text-xs text-red-300">OCR Error: {page.ocrError}</p>
                 )}
 
                 {displayContent ? (
                   <pre
-                    className={`jarvis-scroll overflow-x-auto rounded-lg border border-white/5 bg-slate-900/75 p-3 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-slate-200 ${
+                    className={`jarvis-scroll overflow-x-auto rounded-lg border border-[#303030] bg-[#111111] p-3 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-[#F5F5F5] ${
                       isExpanded ? 'max-h-[420px] overflow-y-auto' : 'max-h-24 overflow-hidden'
                     }`}
                   >
                     {displayContent}
                   </pre>
                 ) : (
-                  <p className="text-xs italic text-slate-500">
+                  <p className="text-xs italic text-[#737373]">
                     No extractable text on this page yet.
                   </p>
                 )}

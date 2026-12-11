@@ -1,0 +1,22 @@
+ client/src/components/CameraMonitoringView.jsx |  38 [32m+[m[31m-[m
+ client/src/components/ChatInput.jsx            | 551 [32m+++++++++++++++[m[31m-[m
+ client/src/components/ChatMessage.jsx          |  48 [32m+[m[31m-[m
+ client/src/components/Settings.jsx             |  61 [32m+[m[31m-[m
+ client/src/context/AssistantContext.jsx        | 658 [32m++++++++++++++++++[m[31m-[m
+ client/src/services/assistantConfig.js         |  14 [32m+[m[31m-[m
+ client/src/services/assistantService.js        |  57 [32m+[m[31m-[m
+ client/src/services/voiceService.js            | 261 [32m++++++[m[31m--[m
+ server/config/gemini.js                        |   8 [32m+[m
+ server/controllers/chatController.js           | 178 [32m+++++[m[31m-[m
+ server/models/Conversation.js                  | 213 [32m+++++++[m
+ server/routes/chatRoutes.js                    |  78 [32m++[m[31m-[m
+ server/services/geminiService.js               |  50 [32m+[m[31m-[m
+ server/services/multimodalContextService.js    | 802 [32m+++++++++++++++++++++++[m
+ server/services/permissionEngine.js            |  12 [32m+[m
+ server/test_phase7e_d.mjs                      | 849 [32m+++++++++++++++++++++++++[m
+ server/test_phase7e_e.mjs                      | 676 [32m++++++++++++++++++++[m
+ server/test_phase7e_f.mjs                      | 238 [32m+++++++[m
+ server/test_voice_female.mjs                   | 381 [32m+++++++++++[m
+ server/tools/multimodalTools.js                | 131 [32m++++[m
+ server/tools/toolRegistry.js                   |   2 [32m+[m
+ 21 files changed, 5193 insertions(+), 113 deletions(-)

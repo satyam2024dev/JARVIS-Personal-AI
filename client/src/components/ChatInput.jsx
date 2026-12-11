@@ -1,6 +1,6 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertCircle,
+  ArrowUp,
   Camera,
   Eye,
   FileText,
@@ -9,7 +9,6 @@ import {
   Loader2,
   Mic,
   MicOff,
-  Send,
   Square,
   Volume2,
   VolumeX,
@@ -28,7 +27,11 @@ const ALLOWED_CHAT_IMAGE_MIMES = new Set(['image/jpeg', 'image/jpg', 'image/png'
 function computeCameraBadge(snapshot, nowMs) {
   const obsList = Array.isArray(snapshot?.observations) ? snapshot.observations : [];
   if (obsList.length === 0) {
-    return { status: 'NO_RECENT_FRAME', label: 'No Recent Frame', tone: 'border-amber-400/35 bg-amber-500/10 text-amber-200' };
+    return {
+      status: 'NO_RECENT_FRAME',
+      label: 'No Recent Frame',
+      tone: 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]',
+    };
   }
   const latest = obsList[obsList.length - 1];
   const ts = latest?.timestamp
@@ -40,32 +43,66 @@ function computeCameraBadge(snapshot, nowMs) {
         : NaN;
   const ageMs = Number.isFinite(ts) ? Math.max(0, nowMs - ts) : null;
   if (ageMs !== null && ageMs > 900000) {
-    return { status: 'EXPIRED', label: 'Expired', tone: 'border-rose-400/35 bg-rose-500/12 text-rose-200' };
+    return {
+      status: 'EXPIRED',
+      label: 'Expired',
+      tone: 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]',
+    };
   }
   const isStale = ageMs === null || ageMs > 300000;
   return isStale
-    ? { status: 'STALE', label: `Stale (${obsList.length} obs)`, tone: 'border-amber-400/35 bg-amber-500/12 text-amber-200' }
-    : { status: 'RECENT', label: `Recent (${obsList.length} obs)`, tone: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200' };
+    ? {
+        status: 'STALE',
+        label: `Stale (${obsList.length} obs)`,
+        tone: 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]',
+      }
+    : {
+        status: 'RECENT',
+        label: `Recent (${obsList.length} obs)`,
+        tone: 'border-[#10A37F]/40 bg-[#10A37F]/12 text-[#10A37F]',
+      };
 }
 
 function computeRetainedCameraStatus(camSession, nowMs) {
   if (!camSession) return null;
   if (camSession.isExpired || camSession.freshnessStatus === 'EXPIRED') {
-    return { status: 'EXPIRED', label: 'Expired', tone: 'border-rose-400/35 bg-rose-500/12 text-rose-200' };
+    return {
+      status: 'EXPIRED',
+      label: 'Expired',
+      tone: 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]',
+    };
   }
   if (camSession.freshnessStatus === 'NO_RECENT_FRAME' || (camSession.observationCount || 0) === 0) {
-    return { status: 'NO_RECENT_FRAME', label: 'No Recent Frame', tone: 'border-amber-400/35 bg-amber-500/10 text-amber-200' };
+    return {
+      status: 'NO_RECENT_FRAME',
+      label: 'No Recent Frame',
+      tone: 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]',
+    };
   }
   const ts = camSession.lastObservationAt ? Date.parse(camSession.lastObservationAt) : NaN;
   const ageMs = Number.isFinite(ts) ? Math.max(0, nowMs - ts) : null;
   if (ageMs !== null && ageMs > 900000) {
-    return { status: 'EXPIRED', label: 'Expired', tone: 'border-rose-400/35 bg-rose-500/12 text-rose-200' };
+    return {
+      status: 'EXPIRED',
+      label: 'Expired',
+      tone: 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]',
+    };
   }
   const isStale = Boolean(camSession.isStale) || ageMs === null || ageMs > 300000;
-  const count = camSession.observationCount || (Array.isArray(camSession.observations) ? camSession.observations.length : 1);
+  const count =
+    camSession.observationCount ||
+    (Array.isArray(camSession.observations) ? camSession.observations.length : 1);
   return isStale
-    ? { status: 'STALE', label: `Stale (${count} obs)`, tone: 'border-amber-400/35 bg-amber-500/12 text-amber-200' }
-    : { status: 'RECENT', label: `Recent (${count} obs)`, tone: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200' };
+    ? {
+        status: 'STALE',
+        label: `Stale (${count} obs)`,
+        tone: 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F59E0B]',
+      }
+    : {
+        status: 'RECENT',
+        label: `Recent (${count} obs)`,
+        tone: 'border-[#10A37F]/40 bg-[#10A37F]/12 text-[#10A37F]',
+      };
 }
 
 export default function ChatInput() {
@@ -118,7 +155,8 @@ export default function ChatInput() {
       ? retainedConversationContext.document
       : null;
   const retainedVision =
-    !chatMultimodalDraft?.visionRecord?.id && retainedConversationContext?.visionRecord?.visionHistoryId
+    !chatMultimodalDraft?.visionRecord?.id &&
+    retainedConversationContext?.visionRecord?.visionHistoryId
       ? retainedConversationContext.visionRecord
       : null;
   const retainedImg =
@@ -142,6 +180,13 @@ export default function ChatInput() {
   const hasAnyVisibleContext = hasMultimodalAttachments || hasRetainedContext;
 
   useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  }, [chatInput]);
+
+  useEffect(() => {
     if (!hasAnyVisibleContext && !contextMenuOpen) return undefined;
     const timer = setInterval(() => setClockMs(Date.now()), 30000);
     return () => clearInterval(timer);
@@ -155,13 +200,6 @@ export default function ChatInput() {
   const retainedVisionExpired = Boolean(
     retainedVision?.expiresAt && clockMs > Date.parse(retainedVision.expiresAt)
   );
-
-  useEffect(() => {
-    const el = textareaRef.current;
-    if (!el) return;
-    el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 150)}px`;
-  }, [chatInput]);
 
   const handleToggleContextMenu = async () => {
     const nextOpen = !contextMenuOpen;
@@ -220,122 +258,112 @@ export default function ChatInput() {
   };
 
   return (
-    <div className="shrink-0 border-t border-cyan-400/12 bg-[#040916]/85 px-3 py-3 backdrop-blur-xl sm:px-6 sm:py-4">
-      <div className="mx-auto max-w-3xl">
+    <div className="shrink-0 bg-[#171717] px-3 pt-2 pb-3 sm:px-6 sm:pb-5">
+      <div className="mx-auto max-w-[850px]">
         {voiceVisionNotice && (
-          <div role="status" className="mb-2 rounded-xl border border-cyan-400/25 bg-cyan-500/8 px-3.5 py-2 text-xs text-cyan-100">
-            <div className="flex items-start justify-between gap-3">
-              <span>{voiceVisionNotice}</span>
-              <button type="button" onClick={clearVoiceVisionNotice} aria-label="Dismiss camera voice status">
-                <X className="h-3.5 w-3.5" />
+          <div
+            role="status"
+            className="mb-2 flex items-start justify-between gap-3 rounded-xl border border-[#303030] bg-[#1E1E1E] px-3.5 py-2 text-xs text-[#F5F5F5]"
+          >
+            <span>{voiceVisionNotice}</span>
+            <button
+              type="button"
+              onClick={clearVoiceVisionNotice}
+              aria-label="Dismiss camera voice status"
+              className="text-[#A3A3A3] hover:text-[#F5F5F5]"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
+        {voiceError && (
+          <div
+            role="alert"
+            className="mb-2 flex items-start justify-between gap-2 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-[#EF4444]"
+          >
+            <div className="flex items-start gap-2">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <div>{voiceError}</div>
+                {voicePermissionDenied && (
+                  <div className="mt-1 text-[11px] text-[#A3A3A3]">
+                    Microphone audio remains strictly in your browser and is never sent to the server.
+                  </div>
+                )}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={clearVoiceError}
+              className="rounded p-0.5 hover:bg-[#EF4444]/20"
+              aria-label="Dismiss voice notice"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
+
+        {isListening && (
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-400/35 bg-[#1E1E1E] px-3.5 py-2.5">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-sky-400" />
+              <div className="min-w-0 flex-1">
+                <div className="text-[11px] font-medium text-sky-300">
+                  Listening ({settings.recognitionLang || 'en-IN'})
+                  {settings.autoSubmitVoice ? ' · Auto-send on' : ' · Draft mode'}
+                </div>
+                <div className="truncate text-xs text-[#F5F5F5]">
+                  {liveTranscript || 'Speak clearly into your microphone...'}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <VoiceVisualizer status={status} compact />
+              <button
+                type="button"
+                onClick={stopListening}
+                className="rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] font-medium text-[#F5F5F5] hover:border-sky-400/50"
+              >
+                Stop Mic
               </button>
             </div>
           </div>
         )}
-        {/* Voice Error / Permission Banner */}
-        <AnimatePresence>
-          {voiceError && (
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              role="alert"
-              className="mb-2.5 flex items-start justify-between gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200"
-            >
-              <div className="flex items-start gap-2.5">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
-                <div>
-                  <div>{voiceError}</div>
-                  {voicePermissionDenied && (
-                    <div className="mt-1 font-mono text-[10px] text-rose-300/90">
-                      Tip: Microphone audio stays strictly in your browser and is never sent to the
-                      server.
-                    </div>
-                  )}
-                </div>
-              </div>
+
+        {isSpeakingAudio && !isListening && (
+          <div className="mb-2 flex items-center justify-between gap-3 rounded-xl border border-[#10A37F]/35 bg-[#1E1E1E] px-3.5 py-2">
+            <div className="flex items-center gap-2.5">
+              <Volume2 className="h-4 w-4 text-[#10A37F]" />
+              <span className="text-xs font-medium text-[#F5F5F5]">
+                {settings.assistantName} is speaking...
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <VoiceVisualizer status={ASSISTANT_STATES.SPEAKING} compact />
               <button
                 type="button"
-                onClick={clearVoiceError}
-                className="rounded p-0.5 text-rose-300 hover:bg-rose-500/20 hover:text-white"
-                aria-label="Dismiss voice notice"
+                onClick={stopSpeaking}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] font-medium text-[#F5F5F5] hover:border-[#F59E0B]"
               >
-                <X className="h-3.5 w-3.5" />
+                <VolumeX className="h-3 w-3 text-[#F59E0B]" />
+                Stop Speaking
               </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+          </div>
+        )}
 
-        {/* Live Listening & Transcript Banner */}
-        <AnimatePresence>
-          {isListening && (
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              className="mb-2.5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-sky-400/40 bg-sky-500/12 px-3.5 py-2.5"
-            >
-              <div className="flex min-w-0 flex-1 items-center gap-3">
-                <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-sky-300 shadow-[0_0_12px_#38bdf8]" />
-                <div className="min-w-0 flex-1">
-                  <div className="font-mono text-[10px] tracking-wider text-sky-300 uppercase">
-                    Listening ({settings.recognitionLang || 'en-IN'})
-                    {settings.autoSubmitVoice ? ' · Auto-Send On' : ' · Draft Mode'}
-                  </div>
-                  <div className="truncate text-xs text-slate-100">
-                    {liveTranscript || 'Speak clearly into your microphone...'}
-                  </div>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <VoiceVisualizer status={status} compact />
-                <button
-                  type="button"
-                  onClick={stopListening}
-                  className="rounded-lg border border-sky-300/40 bg-sky-500/20 px-2.5 py-1 font-mono text-[10px] font-semibold text-sky-100 hover:bg-sky-500/30"
-                >
-                  Stop Mic
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Active Spoken Audio Banner */}
-        <AnimatePresence>
-          {isSpeakingAudio && !isListening && (
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 6 }}
-              className="mb-2.5 flex items-center justify-between gap-3 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-2"
-            >
-              <div className="flex items-center gap-2.5">
-                <Volume2 className="h-4 w-4 animate-pulse text-emerald-300" />
-                <span className="font-mono text-xs text-emerald-200">
-                  {settings.assistantName} is speaking response...
-                </span>
-              </div>
-              <div className="flex items-center gap-2">
-                <VoiceVisualizer status={ASSISTANT_STATES.SPEAKING} compact />
-                <button
-                  type="button"
-                  onClick={stopSpeaking}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-400/45 bg-rose-500/20 px-2.5 py-1 font-mono text-[10px] font-semibold text-rose-100 hover:bg-rose-500/35"
-                >
-                  <VolumeX className="h-3 w-3" />
-                  Stop Speaking
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Attachment Validation Notice */}
         {attachmentError && (
-          <div role="alert" className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2 text-xs text-rose-200">
+          <div
+            role="alert"
+            className="mb-2 flex items-center justify-between gap-2 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2 text-xs text-[#EF4444]"
+          >
             <span>{attachmentError}</span>
-            <button type="button" onClick={() => setAttachmentError('')} aria-label="Dismiss attachment error">
+            <button
+              type="button"
+              onClick={() => setAttachmentError('')}
+              aria-label="Dismiss attachment error"
+            >
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -349,25 +377,25 @@ export default function ChatInput() {
             className="mb-2 flex flex-wrap items-center gap-2"
           >
             {chatMultimodalDraft.image?.file && (
-              <div className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-1.5 text-xs text-cyan-100">
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[#303030] bg-[#1E1E1E] px-2.5 py-1 text-xs text-[#F5F5F5]">
                 {chatMultimodalDraft.image.previewUrl ? (
                   <img
                     src={chatMultimodalDraft.image.previewUrl}
                     alt={chatMultimodalDraft.image.label}
-                    className="h-6 w-6 rounded object-cover"
+                    className="h-5 w-5 rounded object-cover"
                   />
                 ) : (
-                  <ImagePlus className="h-3.5 w-3.5 text-cyan-300" />
+                  <ImagePlus className="h-3.5 w-3.5 text-[#10A37F]" />
                 )}
                 <span className="max-w-[160px] truncate">{chatMultimodalDraft.image.label}</span>
-                <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] text-emerald-200">
+                <span className="rounded bg-[#10A37F]/15 px-1.5 py-0.5 font-mono text-[9px] text-[#10A37F]">
                   FRESH
                 </span>
                 <button
                   type="button"
                   onClick={removeChatImage}
                   aria-label="Remove attached image"
-                  className="text-slate-400 hover:text-white"
+                  className="text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -376,22 +404,22 @@ export default function ChatInput() {
 
             {retainedImg && (
               <div
-                className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs ${
                   retainedImgExpired
-                    ? 'border-rose-400/35 bg-rose-500/10 text-rose-100'
-                    : 'border-cyan-400/25 bg-cyan-500/8 text-cyan-100'
+                    ? 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]'
+                    : 'border-[#303030] bg-[#1E1E1E] text-[#A3A3A3]'
                 }`}
               >
-                <ImagePlus className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                <ImagePlus className="h-3.5 w-3.5 shrink-0" />
                 <span className="max-w-[160px] truncate">{retainedImg.label}</span>
-                <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[9px] uppercase">
+                <span className="rounded bg-[#262626] px-1.5 py-0.5 font-mono text-[9px] uppercase">
                   {retainedImgExpired ? 'EXPIRED' : 'RETAINED'}
                 </span>
                 <button
                   type="button"
                   onClick={() => void removeRetainedContext('IMAGE')}
                   aria-label="Remove retained image context"
-                  className="text-slate-400 hover:text-white"
+                  className="text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -399,17 +427,17 @@ export default function ChatInput() {
             )}
 
             {chatMultimodalDraft.document?.id && (
-              <div className="inline-flex items-center gap-2 rounded-xl border border-blue-400/35 bg-blue-500/10 px-2.5 py-1.5 text-xs text-blue-100">
-                <FileText className="h-3.5 w-3.5 text-blue-300" />
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[#303030] bg-[#1E1E1E] px-2.5 py-1 text-xs text-[#F5F5F5]">
+                <FileText className="h-3.5 w-3.5 text-[#10A37F]" />
                 <span className="max-w-[180px] truncate">{chatMultimodalDraft.document.label}</span>
-                <span className="font-mono text-[9px] text-blue-200/80">
+                <span className="font-mono text-[10px] text-[#737373]">
                   {chatMultimodalDraft.document.fileType} · {chatMultimodalDraft.document.pageCount}p
                 </span>
                 <button
                   type="button"
                   onClick={removeChatDocument}
                   aria-label="Remove attached document"
-                  className="text-slate-400 hover:text-white"
+                  className="text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -417,17 +445,17 @@ export default function ChatInput() {
             )}
 
             {retainedDoc && (
-              <div className="inline-flex items-center gap-2 rounded-xl border border-blue-400/25 bg-blue-500/8 px-2.5 py-1.5 text-xs text-blue-100">
-                <FileText className="h-3.5 w-3.5 shrink-0 text-blue-300" />
-                <span className="max-w-[180px] truncate">{retainedDoc.label}</span>
-                <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[9px] text-blue-200 uppercase">
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[#303030] bg-[#1E1E1E] px-2.5 py-1 text-xs text-[#A3A3A3]">
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[#10A37F]" />
+                <span className="max-w-[180px] truncate text-[#F5F5F5]">{retainedDoc.label}</span>
+                <span className="rounded bg-[#262626] px-1.5 py-0.5 font-mono text-[9px] text-[#A3A3A3] uppercase">
                   RETAINED
                 </span>
                 <button
                   type="button"
                   onClick={() => void removeRetainedContext('DOCUMENT')}
                   aria-label="Remove retained document context"
-                  className="text-slate-400 hover:text-white"
+                  className="text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -435,14 +463,16 @@ export default function ChatInput() {
             )}
 
             {chatMultimodalDraft.visionRecord?.id && (
-              <div className="inline-flex items-center gap-2 rounded-xl border border-indigo-400/35 bg-indigo-500/10 px-2.5 py-1.5 text-xs text-indigo-100">
-                <Eye className="h-3.5 w-3.5 text-indigo-300" />
-                <span className="max-w-[170px] truncate">{chatMultimodalDraft.visionRecord.label}</span>
+              <div className="inline-flex items-center gap-2 rounded-lg border border-[#303030] bg-[#1E1E1E] px-2.5 py-1 text-xs text-[#F5F5F5]">
+                <Eye className="h-3.5 w-3.5 text-[#10A37F]" />
+                <span className="max-w-[170px] truncate">
+                  {chatMultimodalDraft.visionRecord.label}
+                </span>
                 <button
                   type="button"
                   onClick={removeChatVisionRecord}
                   aria-label="Remove vision reference"
-                  className="text-slate-400 hover:text-white"
+                  className="text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -451,22 +481,22 @@ export default function ChatInput() {
 
             {retainedVision && (
               <div
-                className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs ${
                   retainedVisionExpired
-                    ? 'border-rose-400/35 bg-rose-500/10 text-rose-100'
-                    : 'border-indigo-400/25 bg-indigo-500/8 text-indigo-100'
+                    ? 'border-[#EF4444]/40 bg-[#EF4444]/10 text-[#EF4444]'
+                    : 'border-[#303030] bg-[#1E1E1E] text-[#A3A3A3]'
                 }`}
               >
-                <Eye className="h-3.5 w-3.5 shrink-0 text-indigo-300" />
+                <Eye className="h-3.5 w-3.5 shrink-0" />
                 <span className="max-w-[170px] truncate">{retainedVision.label}</span>
-                <span className="rounded bg-black/25 px-1.5 py-0.5 font-mono text-[9px] uppercase">
+                <span className="rounded bg-[#262626] px-1.5 py-0.5 font-mono text-[9px] uppercase">
                   {retainedVisionExpired ? 'EXPIRED' : 'RETAINED'}
                 </span>
                 <button
                   type="button"
                   onClick={() => void removeRetainedContext('VISION')}
                   aria-label="Remove retained vision context"
-                  className="text-slate-400 hover:text-white"
+                  className="text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -474,7 +504,9 @@ export default function ChatInput() {
             )}
 
             {chatMultimodalDraft.includeCameraContext && (
-              <div className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs ${cameraBadge.tone}`}>
+              <div
+                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs ${cameraBadge.tone}`}
+              >
                 <Camera className="h-3.5 w-3.5" />
                 <span>Camera Scene · {cameraBadge.label}</span>
                 <button
@@ -489,7 +521,9 @@ export default function ChatInput() {
             )}
 
             {retainedCam && retainedCamBadge && (
-              <div className={`inline-flex items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs ${retainedCamBadge.tone}`}>
+              <div
+                className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs ${retainedCamBadge.tone}`}
+              >
                 <Camera className="h-3.5 w-3.5" />
                 <span>Camera · {retainedCamBadge.label}</span>
                 <button
@@ -507,7 +541,7 @@ export default function ChatInput() {
               type="button"
               onClick={() => void removeRetainedContext('ALL')}
               aria-label="Clear all active context"
-              className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-slate-900/70 px-2.5 py-1.5 font-mono text-[10px] text-slate-300 transition hover:border-rose-400/40 hover:text-rose-200"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#303030] bg-[#1E1E1E] px-2.5 py-1 text-[11px] font-medium text-[#A3A3A3] transition hover:border-[#EF4444]/40 hover:text-[#EF4444]"
             >
               Clear context
             </button>
@@ -519,9 +553,9 @@ export default function ChatInput() {
           <div
             role="dialog"
             aria-label="Attach multimodal context"
-            className="mb-2.5 rounded-2xl border border-cyan-400/25 bg-[#071024]/95 p-3 shadow-xl backdrop-blur-xl"
+            className="mb-2.5 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-3.5 shadow-xl"
           >
-            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-2">
               <div className="flex flex-wrap gap-1.5">
                 {[
                   { id: 'DOCUMENTS', label: 'Documents' },
@@ -532,10 +566,10 @@ export default function ChatInput() {
                     key={tab.id}
                     type="button"
                     onClick={() => setContextTab(tab.id)}
-                    className={`rounded-lg px-2.5 py-1 font-mono text-[10px] uppercase transition ${
+                    className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
                       contextTab === tab.id
-                        ? 'bg-cyan-500/25 text-cyan-100 border border-cyan-400/40'
-                        : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'
+                        ? 'bg-[#262626] text-[#10A37F] border border-[#303030]'
+                        : 'text-[#A3A3A3] hover:bg-[#262626] hover:text-[#F5F5F5]'
                     }`}
                   >
                     {tab.label}
@@ -546,7 +580,7 @@ export default function ChatInput() {
                 type="button"
                 onClick={() => setContextMenuOpen(false)}
                 aria-label="Close multimodal context picker"
-                className="text-slate-400 hover:text-white"
+                className="text-[#A3A3A3] hover:text-[#F5F5F5]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -555,13 +589,13 @@ export default function ChatInput() {
             {contextTab === 'DOCUMENTS' && (
               <div className="jarvis-scroll max-h-40 space-y-1.5 overflow-y-auto pr-1">
                 {contextLoading ? (
-                  <div className="flex items-center gap-2 py-3 text-xs text-slate-400">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  <div className="flex items-center gap-2 py-3 text-xs text-[#A3A3A3]">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#10A37F]" />
                     Loading your uploaded documents...
                   </div>
                 ) : contextDocs.length === 0 ? (
-                  <p className="py-2 text-xs text-slate-400">
-                    No uploaded documents yet. Upload PDF, DOCX, or TXT files in Vision Workspace → Document Intelligence.
+                  <p className="py-2 text-xs text-[#737373]">
+                    No uploaded documents yet. Upload PDF, DOCX, or TXT files in Documents.
                   </p>
                 ) : (
                   contextDocs.map((doc) => {
@@ -576,15 +610,15 @@ export default function ChatInput() {
                         }}
                         className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${
                           isSelected
-                            ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-100'
-                            : 'border-white/10 bg-slate-900/60 text-slate-200 hover:border-cyan-400/35'
+                            ? 'border-[#10A37F] bg-[#262626] text-[#F5F5F5]'
+                            : 'border-[#303030] bg-[#171717] text-[#F5F5F5] hover:border-[#404040] hover:bg-[#262626]'
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          <FileText className="h-3.5 w-3.5 shrink-0 text-blue-300" />
+                          <FileText className="h-3.5 w-3.5 shrink-0 text-[#10A37F]" />
                           <span className="truncate">{doc.fileName}</span>
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] text-slate-400">
+                        <span className="shrink-0 font-mono text-[10px] text-[#737373]">
                           {doc.fileType} · {doc.pageCount || 1}p
                         </span>
                       </button>
@@ -597,13 +631,13 @@ export default function ChatInput() {
             {contextTab === 'VISION' && (
               <div className="jarvis-scroll max-h-40 space-y-1.5 overflow-y-auto pr-1">
                 {contextLoading ? (
-                  <div className="flex items-center gap-2 py-3 text-xs text-slate-400">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    Loading your saved vision analyses...
+                  <div className="flex items-center gap-2 py-3 text-xs text-[#A3A3A3]">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#10A37F]" />
+                    Loading saved vision analyses...
                   </div>
                 ) : contextVision.length === 0 ? (
-                  <p className="py-2 text-xs text-slate-400">
-                    No saved vision analyses yet. Analyze an image, screen, or camera snapshot in Vision Workspace first.
+                  <p className="py-2 text-xs text-[#737373]">
+                    No saved vision analyses yet. Analyze an image or screen capture in Vision first.
                   </p>
                 ) : (
                   contextVision.map((item) => {
@@ -618,15 +652,15 @@ export default function ChatInput() {
                         }}
                         className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${
                           isSelected
-                            ? 'border-cyan-400/50 bg-cyan-500/15 text-cyan-100'
-                            : 'border-white/10 bg-slate-900/60 text-slate-200 hover:border-cyan-400/35'
+                            ? 'border-[#10A37F] bg-[#262626] text-[#F5F5F5]'
+                            : 'border-[#303030] bg-[#171717] text-[#F5F5F5] hover:border-[#404040] hover:bg-[#262626]'
                         }`}
                       >
                         <span className="flex min-w-0 items-center gap-2">
-                          <Eye className="h-3.5 w-3.5 shrink-0 text-indigo-300" />
+                          <Eye className="h-3.5 w-3.5 shrink-0 text-[#10A37F]" />
                           <span className="truncate">{item.fileName}</span>
                         </span>
-                        <span className="shrink-0 font-mono text-[10px] text-slate-400">
+                        <span className="shrink-0 font-mono text-[10px] text-[#737373]">
                           {item.sourceType}
                         </span>
                       </button>
@@ -637,25 +671,27 @@ export default function ChatInput() {
             )}
 
             {contextTab === 'CAMERA' && (
-              <div className="space-y-2 text-xs text-slate-200">
-                <p className="text-slate-400">
-                  Attach bounded text summaries from your current camera monitoring session ({cameraBadge.label}). Raw camera frames are never stored in conversations.
+              <div className="space-y-2.5 text-xs text-[#A3A3A3]">
+                <p>
+                  Include bounded text summaries from your current camera monitoring session ({cameraBadge.label}). Raw frames are never stored.
                 </p>
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-900/65 px-3 py-2">
-                  <span className="font-mono text-[11px]">{cameraBadge.label}</span>
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-[#303030] bg-[#171717] px-3 py-2">
+                  <span className="font-mono text-[11px] text-[#F5F5F5]">{cameraBadge.label}</span>
                   <button
                     type="button"
                     onClick={() => {
                       toggleChatCameraContext();
                       setContextMenuOpen(false);
                     }}
-                    className={`rounded-lg border px-3 py-1 font-mono text-[10px] font-semibold transition ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                       chatMultimodalDraft.includeCameraContext
-                        ? 'border-rose-400/40 bg-rose-500/15 text-rose-100'
-                        : 'border-cyan-400/45 bg-cyan-500/20 text-cyan-100'
+                        ? 'border border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]'
+                        : 'bg-[#10A37F] text-white hover:bg-[#0E8F70]'
                     }`}
                   >
-                    {chatMultimodalDraft.includeCameraContext ? 'Detach Camera Context' : 'Attach Camera Context'}
+                    {chatMultimodalDraft.includeCameraContext
+                      ? 'Detach Camera Context'
+                      : 'Attach Camera Context'}
                   </button>
                 </div>
               </div>
@@ -663,7 +699,7 @@ export default function ChatInput() {
           </div>
         )}
 
-        {/* Main Input Console */}
+        {/* Floating Midnight Graphite Composer */}
         <form
           onSubmit={handleSubmit}
           onDragOver={(e) => e.preventDefault()}
@@ -672,7 +708,7 @@ export default function ChatInput() {
             const droppedFile = e.dataTransfer?.files?.[0];
             if (droppedFile) handleImageFileSelect(droppedFile);
           }}
-          className="glass-panel flex min-w-0 items-end gap-1.5 rounded-2xl border-cyan-400/25 p-2 transition focus-within:border-cyan-400/55 focus-within:shadow-[0_0_26px_-6px_rgba(0,229,255,0.3)] sm:gap-2"
+          className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-2.5 shadow-lg transition focus-within:border-[#404040]"
         >
           <input
             ref={imageInputRef}
@@ -686,112 +722,117 @@ export default function ChatInput() {
             }}
           />
 
-          {/* Attach Image Button */}
-          <button
-            type="button"
-            onClick={() => imageInputRef.current?.click()}
-            className="flex h-10 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-slate-900/70 text-slate-300 transition hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-200 sm:w-10"
-            aria-label="Attach image to chat"
-            title="Attach JPEG, PNG, or WEBP image (max 4 MB)"
-          >
-            <ImagePlus className="h-4 w-4" />
-          </button>
+          <div className="flex min-w-0 items-end gap-2">
+            <div className="flex shrink-0 items-center gap-1 pb-0.5">
+              {/* Image Attachment */}
+              <button
+                type="button"
+                onClick={() => imageInputRef.current?.click()}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#A3A3A3] transition hover:bg-[#262626] hover:text-[#F5F5F5]"
+                aria-label="Attach image to chat"
+                title="Attach JPEG, PNG, or WEBP image (max 4 MB)"
+              >
+                <ImagePlus className="h-4 w-4" />
+              </button>
 
-          {/* Attach Multimodal Context Button */}
-          <button
-            type="button"
-            onClick={() => void handleToggleContextMenu()}
-            className={`flex h-10 w-9 shrink-0 items-center justify-center rounded-xl border transition sm:w-10 ${
-              contextMenuOpen ||
-              chatMultimodalDraft.document?.id ||
-              chatMultimodalDraft.visionRecord?.id ||
-              chatMultimodalDraft.includeCameraContext
-                ? 'border-cyan-400/50 bg-cyan-500/20 text-cyan-200'
-                : 'border-white/10 bg-slate-900/70 text-slate-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-200'
-            }`}
-            aria-label="Attach document, vision, or camera context"
-            title="Attach document, saved vision analysis, or camera scene context"
-          >
-            <Layers className="h-4 w-4" />
-          </button>
-          {/* Voice Activation Button */}
-          <button
-            type="button"
-            onClick={toggleListening}
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition ${
-              isListening
-                ? 'border-sky-300/70 bg-sky-500/25 text-sky-200 shadow-[0_0_18px_rgba(56,189,248,0.4)]'
-                : !speechRecognitionSupported
-                  ? 'border-white/10 bg-slate-900/50 text-slate-500 hover:border-amber-400/40 hover:text-amber-200'
-                  : 'border-white/10 bg-slate-900/70 text-slate-300 hover:border-cyan-400/40 hover:bg-cyan-500/10 hover:text-cyan-200'
-            }`}
-            aria-label={isListening ? 'Stop voice listening' : 'Start voice listening'}
-            title={
-              !speechRecognitionSupported
-                ? 'Speech recognition unsupported in this browser'
-                : isListening
-                  ? 'Stop listening'
-                  : `Speak command (${settings.recognitionLang || 'en-IN'})`
-            }
-          >
-            {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-          </button>
+              {/* Document / Vision / Camera Context Picker */}
+              <button
+                type="button"
+                onClick={() => void handleToggleContextMenu()}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg transition ${
+                  contextMenuOpen ||
+                  chatMultimodalDraft.document?.id ||
+                  chatMultimodalDraft.visionRecord?.id ||
+                  chatMultimodalDraft.includeCameraContext
+                    ? 'bg-[#262626] text-[#10A37F]'
+                    : 'text-[#A3A3A3] hover:bg-[#262626] hover:text-[#F5F5F5]'
+                }`}
+                aria-label="Attach document, vision, or camera context"
+                title="Attach document, saved vision analysis, or camera scene context"
+              >
+                <Layers className="h-4 w-4" />
+              </button>
+            </div>
 
-          {/* Textarea */}
-          <textarea
-            ref={textareaRef}
-            rows={1}
-            value={chatInput}
-            onChange={(e) => setChatInput(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={`Transmit command to ${settings.assistantName}...`}
-            className="jarvis-scroll max-h-[150px] min-h-[40px] min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
-          />
+            {/* Multiline Textarea */}
+            <textarea
+              ref={textareaRef}
+              rows={1}
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={`Transmit command to ${settings.assistantName}...`}
+              className="jarvis-scroll max-h-[160px] min-h-[38px] min-w-0 flex-1 resize-none bg-transparent px-1.5 py-2 text-[15px] text-[#F5F5F5] placeholder:text-[#737373] focus:outline-none"
+            />
 
-          {/* Stop Speaking Button */}
-          {isSpeakingAudio && (
-            <button
-              type="button"
-              onClick={stopSpeaking}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-amber-400/45 bg-amber-500/15 px-3 text-xs font-semibold text-amber-200 transition hover:border-amber-300/70 hover:bg-amber-500/25"
-              aria-label="Stop speaking"
-              title="Stop spoken response"
-            >
-              <VolumeX className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Mute</span>
-            </button>
-          )}
+            <div className="flex shrink-0 items-center gap-1.5 pb-0.5">
+              {/* Voice Input Toggle */}
+              <button
+                type="button"
+                onClick={toggleListening}
+                className={`flex h-9 w-9 items-center justify-center rounded-lg border transition ${
+                  isListening
+                    ? 'border-sky-400/60 bg-sky-500/15 text-sky-300'
+                    : !speechRecognitionSupported
+                      ? 'border-transparent text-[#737373] hover:bg-[#262626]'
+                      : 'border-transparent text-[#A3A3A3] hover:bg-[#262626] hover:text-[#F5F5F5]'
+                }`}
+                aria-label={isListening ? 'Stop voice listening' : 'Start voice listening'}
+                title={
+                  !speechRecognitionSupported
+                    ? 'Speech recognition unsupported in this browser'
+                    : isListening
+                      ? 'Stop listening'
+                      : `Speak command (${settings.recognitionLang || 'en-IN'})`
+                }
+              >
+                {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
+              </button>
 
-          {/* Stop Generation / Listening Button */}
-          {(isThinking || isListening) && (
-            <button
-              type="button"
-              onClick={isListening ? stopListening : stopResponse}
-              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-rose-400/45 bg-rose-500/15 px-3 text-xs font-semibold text-rose-200 transition hover:border-rose-300/70 hover:bg-rose-500/25"
-              aria-label={isListening ? 'Stop listening' : 'Stop response'}
-              title={isListening ? 'Stop listening' : 'Stop AI generation'}
-            >
-              <Square className="h-3.5 w-3.5 fill-current" />
-              <span className="hidden sm:inline">Stop</span>
-            </button>
-          )}
+              {isSpeakingAudio && (
+                <button
+                  type="button"
+                  onClick={stopSpeaking}
+                  className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#303030] bg-[#262626] px-2.5 text-xs font-medium text-[#F59E0B] transition hover:border-[#F59E0B]/50"
+                  aria-label="Stop speaking"
+                  title="Stop spoken response"
+                >
+                  <VolumeX className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Mute</span>
+                </button>
+              )}
 
-          {/* Send Message Button */}
-          <button
-            type="submit"
-            disabled={(!chatInput.trim() && !hasMultimodalAttachments) || isThinking}
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-cyan-500 to-blue-600 px-3.5 text-xs font-semibold text-white shadow-[0_0_20px_rgba(0,229,255,0.28)] transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
-            aria-label="Send message"
-          >
-            <Send className="h-4 w-4" />
-            <span className="hidden sm:inline">Send</span>
-          </button>
+              {(isThinking || isListening) && (
+                <button
+                  type="button"
+                  onClick={isListening ? stopListening : stopResponse}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#303030] bg-[#262626] px-2.5 text-xs font-medium text-[#F5F5F5] transition hover:border-[#EF4444]/50 hover:text-[#EF4444]"
+                  aria-label={isListening ? 'Stop listening' : 'Stop response'}
+                  title={isListening ? 'Stop listening' : 'Stop generation'}
+                >
+                  <Square className="h-3.5 w-3.5 fill-current" />
+                  <span className="hidden sm:inline">Stop</span>
+                </button>
+              )}
+
+              {/* Send Button */}
+              <button
+                type="submit"
+                disabled={(!chatInput.trim() && !hasMultimodalAttachments) || isThinking}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#10A37F] text-white transition hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:bg-[#262626] disabled:text-[#737373]"
+                aria-label="Send message"
+                title="Send message"
+              >
+                <ArrowUp className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </form>
 
-        <div className="mt-1.5 flex items-center justify-between px-1 font-mono text-[10px] text-slate-500">
-          <span>Enter to send · Shift+Enter for new line</span>
+        <div className="mt-2 flex items-center justify-between px-1 text-[11px] text-[#737373]">
+          <span>Enter to send · Shift + Enter for new line</span>
           <span className="hidden sm:inline">
-            {settings.voiceResponsesEnabled ? 'Voice Output: On' : 'Voice Output: Muted'} ·{' '}
+            {settings.voiceResponsesEnabled ? 'Voice output on' : 'Voice output muted'} ·{' '}
             {settings.recognitionLang || 'en-IN'}
           </span>
         </div>

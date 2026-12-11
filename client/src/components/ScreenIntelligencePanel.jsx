@@ -228,15 +228,15 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
   };
 
   return (
-    <div className="glass-panel space-y-4 rounded-2xl border border-cyan-400/25 p-5">
+    <div className="space-y-4 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
       {/* Status & Controls Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#303030] pb-3">
         <div>
-          <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#10A37F] uppercase">
             <Monitor className="h-4 w-4" />
             <span>Screen Capture Control</span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-[#A3A3A3]">
             User-initiated only. Live stream stays local and stops immediately when captured or cancelled.
           </p>
         </div>
@@ -244,12 +244,12 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
         <span
           className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
             captureState === 'STREAMING'
-              ? 'border-rose-400/45 bg-rose-500/20 text-rose-200'
+              ? 'border-[#EF4444]/45 bg-[#EF4444]/15 text-red-200'
               : captureState === 'CAPTURED'
-                ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200'
+                ? 'border-[#10A37F]/45 bg-[#10A37F]/15 text-[#10A37F]'
                 : captureState === 'UNSUPPORTED'
-                  ? 'border-amber-400/45 bg-amber-500/15 text-amber-200'
-                  : 'border-white/15 bg-slate-900 text-slate-300'
+                  ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-amber-200'
+                  : 'border-[#303030] bg-[#262626] text-[#A3A3A3]'
           }`}
         >
           {captureState}
@@ -257,9 +257,9 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
       </div>
 
       {error && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-100">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-100">
           <span className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
             {error}
           </span>
           <button type="button" onClick={() => setError('')} aria-label="Dismiss error">
@@ -269,8 +269,8 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
       )}
 
       {!supported ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/8 px-5 py-8 text-center">
-          <MonitorOff className="h-8 w-8 text-amber-300" />
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#F59E0B]/30 bg-[#F59E0B]/8 px-5 py-8 text-center">
+          <MonitorOff className="h-8 w-8 text-[#F59E0B]" />
           <p className="mt-2 text-sm font-medium text-amber-100">
             Screen Capture Unavailable
           </p>
@@ -286,7 +286,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
               <button
                 type="button"
                 onClick={handleStartCapture}
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_16px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
               >
                 <Monitor className="h-4 w-4" />
                 <span>Start Screen Capture</span>
@@ -296,7 +296,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
                 <button
                   type="button"
                   onClick={handleCaptureScreenshot}
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-4 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-500/30"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
                 >
                   <Camera className="h-4 w-4" />
                   <span>Capture Screenshot</span>
@@ -304,7 +304,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
                 <button
                   type="button"
                   onClick={handleStopCapture}
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-400/45 bg-rose-500/18 px-3.5 py-2.5 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/28"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#EF4444]/45 bg-[#EF4444]/15 px-3.5 py-2.5 text-xs font-medium text-red-100 transition hover:bg-[#EF4444]/25"
                 >
                   <Square className="h-3.5 w-3.5" />
                   <span>Stop Capture</span>
@@ -316,7 +316,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
               <button
                 type="button"
                 onClick={handleRetake}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900/70 px-3.5 py-2.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/35 hover:text-cyan-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3.5 py-2.5 text-xs font-medium text-[#F5F5F5] transition hover:bg-[#303030]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Retake Screenshot</span>
@@ -326,10 +326,10 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
 
           {/* Live Video Preview (when streaming) */}
           <div className={captureState === 'STREAMING' ? 'block' : 'hidden'}>
-            <div className="overflow-hidden rounded-2xl border border-rose-400/35 bg-black/80 p-2">
-              <div className="mb-1.5 flex items-center justify-between px-2 font-mono text-[10px] text-rose-200">
+            <div className="overflow-hidden rounded-2xl border border-[#EF4444]/40 bg-black/80 p-2">
+              <div className="mb-1.5 flex items-center justify-between px-2 font-mono text-[10px] text-red-200">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF4444]" />
                   LIVE LOCAL PREVIEW (NOT UPLOADED)
                 </span>
                 <span>{sourceInfo}</span>
@@ -347,10 +347,10 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
           {/* Captured Still Preview & Confirmation Form */}
           {capturedPreviewUrl && (
             <form onSubmit={handleAnalyzeScreenshot} className="space-y-3.5">
-              <div className="overflow-hidden rounded-2xl border border-cyan-400/25 bg-slate-950/85 p-3">
-                <div className="mb-2 flex items-center justify-between px-1 font-mono text-[11px] text-cyan-200">
+              <div className="overflow-hidden rounded-2xl border border-[#303030] bg-[#171717] p-3">
+                <div className="mb-2 flex items-center justify-between px-1 font-mono text-[11px] text-[#10A37F]">
                   <span>Captured Screenshot Ready for Review</span>
-                  <span className="text-slate-400">
+                  <span className="text-[#A3A3A3]">
                     {Math.round((capturedBlob?.size || 0) / 1024)} KB · {capturedBlob?.type}
                   </span>
                 </div>
@@ -362,7 +362,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
               </div>
 
               <div className="space-y-2">
-                <label className="block font-mono text-[11px] tracking-wider text-cyan-300 uppercase">
+                <label className="block text-xs font-medium text-[#A3A3A3]">
                   Question for Jarvis Screen Intelligence
                 </label>
                 <input
@@ -370,7 +370,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="Ask about errors, code, UI elements, or architecture on screen..."
-                  className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/85 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#303030] bg-[#171717] px-4 py-2.5 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {SCREEN_PROMPTS.map((q) => (
@@ -378,7 +378,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
                       key={q}
                       type="button"
                       onClick={() => setPrompt(q)}
-                      className="rounded-lg border border-white/10 bg-slate-950/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/35 hover:text-cyan-200"
+                      className="rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] text-[#A3A3A3] transition hover:border-[#10A37F]/50 hover:text-[#F5F5F5]"
                     >
                       {q}
                     </button>
@@ -387,15 +387,15 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
               </div>
 
               {/* Explicit Confirmation Gate */}
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-cyan-400/25 bg-cyan-500/8 px-3.5 py-3 text-xs text-cyan-100">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#10A37F]/35 bg-[#10A37F]/10 px-3.5 py-3 text-xs text-[#F5F5F5]">
                 <input
                   type="checkbox"
                   checked={confirmUpload}
                   onChange={(e) => setConfirmUpload(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded accent-cyan-400"
+                  className="mt-0.5 h-4 w-4 rounded accent-[#10A37F]"
                 />
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-300" />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#10A37F]" />
                   <span>
                     I have reviewed this captured screenshot and confirm sending it to Jarvis for Gemini Vision analysis.
                   </span>
@@ -406,7 +406,7 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
                 <button
                   type="submit"
                   disabled={!confirmUpload || isAnalyzing}
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-5 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {isAnalyzing ? (
                     <>
@@ -425,8 +425,8 @@ export default function ScreenIntelligencePanel({ onAnalysisComplete }) {
           )}
 
           {captureState === 'IDLE' && !capturedPreviewUrl && (
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/8 bg-slate-950/55 px-4 py-3 text-xs text-slate-400">
-              <CheckSquare className="h-4 w-4 shrink-0 text-cyan-400/70" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3 text-xs text-[#A3A3A3]">
+              <CheckSquare className="h-4 w-4 shrink-0 text-[#10A37F]" />
               <span>
                 Click <strong>Start Screen Capture</strong> to pick a screen, app window, or browser tab cleanly via your browser prompt.
               </span>

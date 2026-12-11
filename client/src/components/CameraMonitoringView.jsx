@@ -474,40 +474,40 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
   };
 
   const voiceCommandControls = (
-    <div className="rounded-2xl border border-sky-400/25 bg-slate-950/70 p-3.5 space-y-2.5">
+    <div className="space-y-2.5 rounded-2xl border border-[#303030] bg-[#171717] p-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div className="font-mono text-[10px] uppercase tracking-wider text-sky-200">Voice Camera Commands</div>
-          <p className="mt-0.5 text-[10px] text-slate-400">Microphone starts only after you click Listen. Ask about visible objects, recent changes, or the current scene; answers use existing observations.</p>
+          <div className="font-mono text-[10px] uppercase tracking-wider text-[#10A37F]">Voice Camera Commands</div>
+          <p className="mt-0.5 text-[10px] text-[#A3A3A3]">Microphone starts only after you click Listen. Ask about visible objects, recent changes, or the current scene; answers use existing observations.</p>
         </div>
         <button
           type="button"
           disabled={!speechRecognitionSupported}
           onClick={() => assistantStatus === ASSISTANT_STATES.LISTENING ? stopListening() : startListening('CAMERA')}
           aria-label={assistantStatus === ASSISTANT_STATES.LISTENING ? 'Stop camera command listening' : 'Listen for camera commands'}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-sky-400/35 bg-sky-500/10 px-3 py-2 text-xs text-sky-100 hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3 py-2 text-xs text-[#F5F5F5] hover:bg-[#303030] disabled:cursor-not-allowed disabled:opacity-45"
         >
-          {assistantStatus === ASSISTANT_STATES.LISTENING ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
+          {assistantStatus === ASSISTANT_STATES.LISTENING ? <MicOff className="h-3.5 w-3.5 text-[#EF4444]" /> : <Mic className="h-3.5 w-3.5 text-[#10A37F]" />}
           {assistantStatus === ASSISTANT_STATES.LISTENING ? 'Stop Listening' : 'Listen for Commands'}
         </button>
       </div>
 
       {!speechRecognitionSupported && (
-        <p role="status" className="text-xs text-amber-200">Speech recognition is not supported here. Use the camera controls below or try a supported browser.</p>
+        <p role="status" className="text-xs text-[#F59E0B]">Speech recognition is not supported here. Use the camera controls below or try a supported browser.</p>
       )}
       {voiceError && (
-        <p role="alert" className="text-xs text-rose-200">
+        <p role="alert" className="text-xs text-[#EF4444]">
           {voiceError}{voicePermissionDenied ? ' Microphone access was not granted; no camera action was taken.' : ''}
         </p>
       )}
       {voiceVisionNotice && (
-        <div role="status" className="flex items-start justify-between gap-2 rounded-lg border border-cyan-400/20 bg-cyan-500/5 px-3 py-2 text-xs text-cyan-100">
+        <div role="status" className="flex items-start justify-between gap-2 rounded-lg border border-[#10A37F]/35 bg-[#10A37F]/10 px-3 py-2 text-xs text-[#F5F5F5]">
           <span>{voiceVisionNotice}</span>
           <button type="button" onClick={clearVoiceVisionNotice} aria-label="Dismiss camera voice status"><X className="h-3.5 w-3.5" /></button>
         </div>
       )}
       {pendingVoiceVisionCommand && (
-        <div role="alertdialog" aria-label="Camera monitoring confirmation" aria-modal="false" className="rounded-xl border border-amber-400/40 bg-amber-500/10 p-3">
+        <div role="alertdialog" aria-label="Camera monitoring confirmation" aria-modal="false" className="rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/10 p-3">
           <p className="text-xs font-semibold text-amber-100">
             {pendingVoiceVisionCommand.action === 'ASK_SCENE'
               ? 'To answer this scene question, Jarvis needs to start camera monitoring.'
@@ -521,14 +521,14 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
               type="button"
               disabled={!supported}
               onClick={() => void confirmPendingVoiceVisionCommand()}
-              className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-100 hover:bg-emerald-500/25 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg bg-[#10A37F] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Confirm &amp; Start Monitoring
             </button>
             <button
               type="button"
               onClick={cancelPendingVoiceVisionCommand}
-              className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-200 hover:bg-white/5"
+              className="rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5]"
             >
               Cancel
             </button>
@@ -627,20 +627,20 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
     <div className="space-y-4">
       {voiceCommandControls}
       {/* Header Status */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-3">
         <div>
-          <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
+          <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-[#10A37F] uppercase">
             <Activity className="h-4 w-4" />
             <span>Controlled Scene Monitoring</span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-[#A3A3A3]">
             Bounded interval sampling ({MIN_SAMPLING_INTERVAL_MS / 1000}s+ min). No background storage or autonomous actions.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {isProcessingFrame && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-cyan-400/45 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[10px] text-cyan-200">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#10A37F]/45 bg-[#10A37F]/15 px-2.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
               <Loader2 className="h-3 w-3 animate-spin" />
               <span>PROCESSING FRAME</span>
             </span>
@@ -648,16 +648,16 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
           <span
             className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
               monitorState === 'MONITORING'
-                ? 'border-rose-400/50 bg-rose-500/20 text-rose-100'
+                ? 'border-[#EF4444]/50 bg-[#EF4444]/15 text-red-100'
                 : monitorState === 'PAUSED'
-                  ? 'border-amber-400/45 bg-amber-500/15 text-amber-200'
+                  ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-amber-200'
                   : monitorState === 'LIMIT_REACHED'
-                    ? 'border-amber-400/50 bg-amber-500/20 text-amber-100'
-                    : 'border-white/15 bg-slate-900 text-slate-300'
+                    ? 'border-[#F59E0B]/50 bg-[#F59E0B]/15 text-amber-100'
+                    : 'border-[#303030] bg-[#262626] text-[#A3A3A3]'
             }`}
           >
             {monitorState === 'MONITORING' && (
-              <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF4444]" />
             )}
             <span>{monitorState === 'MONITORING' ? 'MONITORING ACTIVE' : monitorState}</span>
           </span>
@@ -665,9 +665,9 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
       </div>
 
       {error && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-100">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-100">
           <span className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
             <span>{error}</span>
           </span>
           <button type="button" onClick={clearError} aria-label="Dismiss monitor error">
@@ -677,8 +677,8 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
       )}
 
       {limitNotice && (
-        <div className="flex items-start gap-2 rounded-xl border border-amber-400/35 bg-amber-500/12 px-3.5 py-2.5 text-xs text-amber-100">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+        <div className="flex items-start gap-2 rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-3.5 py-2.5 text-xs text-amber-100">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
           <span>{limitNotice}</span>
         </div>
       )}
@@ -692,7 +692,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             <button
               type="button"
               onClick={startMonitoring}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100 shadow-[0_0_16px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               <Play className="h-3.5 w-3.5" />
               <span>Start Monitoring</span>
@@ -703,7 +703,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             <button
               type="button"
               onClick={stopMonitoring}
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-400/45 bg-rose-500/18 px-3.5 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/28"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#EF4444]/45 bg-[#EF4444]/15 px-3.5 py-2 text-xs font-medium text-red-100 transition hover:bg-[#EF4444]/25"
             >
               <Square className="h-3.5 w-3.5" />
               <span>Cancel Camera Request</span>
@@ -714,7 +714,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             <button
               type="button"
               onClick={pauseMonitoring}
-              className="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/18 px-3.5 py-2 text-xs font-semibold text-amber-100 transition hover:bg-amber-500/28"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#F59E0B]/50 bg-[#F59E0B]/15 px-3.5 py-2 text-xs font-medium text-amber-100 transition hover:bg-[#F59E0B]/25"
             >
               <Pause className="h-3.5 w-3.5" />
               <span>Pause Monitoring</span>
@@ -725,7 +725,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             <button
               type="button"
               onClick={resumeMonitoring}
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-3.5 py-2 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-500/30"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               <Play className="h-3.5 w-3.5" />
               <span>Resume Monitoring</span>
@@ -736,7 +736,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             <button
               type="button"
               onClick={stopMonitoring}
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-400/45 bg-rose-500/18 px-3.5 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/28"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#EF4444]/45 bg-[#EF4444]/15 px-3.5 py-2 text-xs font-medium text-red-100 transition hover:bg-[#EF4444]/25"
             >
               <Square className="h-3.5 w-3.5" />
               <span>Stop Monitoring</span>
@@ -745,13 +745,13 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 font-mono text-[11px] text-slate-300">
+          <label className="flex items-center gap-2 font-mono text-[11px] text-[#A3A3A3]">
             <span>Interval:</span>
             <select
               aria-label="Sampling interval"
               value={samplingIntervalMs}
               onChange={(e) => setSamplingIntervalMs(Number(e.target.value))}
-              className="rounded-lg border border-white/15 bg-slate-950 px-2.5 py-1 text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none"
+              className="rounded-lg border border-[#303030] bg-[#171717] px-2.5 py-1 text-xs text-[#10A37F] focus:border-[#10A37F] focus:outline-none"
             >
               {INTERVAL_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -761,7 +761,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             </select>
           </label>
 
-          <span className="font-mono text-[11px] text-slate-400">
+          <span className="font-mono text-[11px] text-[#A3A3A3]">
             Obs: {completedCount}/{effectiveMaxObs}
             {skippedFrames > 0 ? ` · Skipped: ${skippedFrames}` : ''}
           </span>
@@ -774,12 +774,12 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
           monitorState === 'MONITORING' || monitorState === 'PAUSED' ? 'block' : 'hidden'
         }
       >
-        <div className="overflow-hidden rounded-2xl border border-rose-400/35 bg-black/80 p-2">
-          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 px-2 font-mono text-[10px] text-rose-200">
+        <div className="overflow-hidden rounded-2xl border border-[#EF4444]/40 bg-black/80 p-2">
+          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 px-2 font-mono text-[10px] text-red-200">
             <span className="flex items-center gap-1.5">
               <span
                 className={`h-2 w-2 rounded-full ${
-                  monitorState === 'MONITORING' ? 'animate-pulse bg-rose-400' : 'bg-amber-400'
+                  monitorState === 'MONITORING' ? 'animate-pulse bg-[#EF4444]' : 'bg-[#F59E0B]'
                 }`}
               />
               {monitorState === 'PAUSED'
@@ -801,31 +801,31 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
 
       {/* Latest Scene Intelligence Card */}
       {latestObservation && (
-        <div className="rounded-2xl border border-cyan-400/25 bg-slate-950/75 p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+        <div className="space-y-3 rounded-2xl border border-[#303030] bg-[#171717] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-2.5">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <Eye className="h-4 w-4" />
               <span>Live Scene Intelligence</span>
             </div>
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#A3A3A3]">
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3 w-3" />
                 Last Analysis: {formatMessageTime(latestObservation.timestamp)}
               </span>
               {isLatestStale && (
-                <span className="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-amber-200">
+                <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1.5 py-0.5 text-amber-200">
                   STALE ({Math.round((latestAgeMs || 0) / 1000)}s ago)
                 </span>
               )}
             </div>
           </div>
 
-          <p className="text-xs leading-relaxed text-slate-100 sm:text-sm">
+          <p className="text-xs leading-relaxed text-[#F5F5F5] sm:text-sm">
             {latestObservation.description || latestObservation.summary}
           </p>
 
           {!latestObservation.hasPreviousBaseline && (
-            <div className="font-mono text-[10px] text-cyan-300/80">
+            <div className="font-mono text-[10px] text-[#10A37F]">
               Baseline observation established — future ticks will report newly appeared/removed objects.
             </div>
           )}
@@ -833,15 +833,15 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
           {/* New vs Persistent vs Removed Objects */}
           <div className="grid gap-2.5 sm:grid-cols-2">
             {latestObservation.newlyObservedObjects?.length > 0 && (
-              <div className="rounded-xl border border-emerald-400/30 bg-emerald-500/8 p-2.5 space-y-1">
-                <div className="font-mono text-[10px] text-emerald-300 uppercase">
+              <div className="space-y-1 rounded-xl border border-[#10A37F]/35 bg-[#10A37F]/10 p-2.5">
+                <div className="font-mono text-[10px] text-[#10A37F] uppercase">
                   New Observations ({latestObservation.newlyObservedObjects.length})
                 </div>
                 <div className="flex flex-wrap gap-1">
                   {latestObservation.newlyObservedObjects.map((o, i) => (
                     <span
                       key={i}
-                      className="rounded border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 text-[11px] text-emerald-100"
+                      className="rounded border border-[#10A37F]/40 bg-[#10A37F]/15 px-2 py-0.5 text-[11px] text-[#F5F5F5]"
                     >
                       + {o}
                     </span>
@@ -851,8 +851,8 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             )}
 
             {latestObservation.persistentObjects?.length > 0 && (
-              <div className="rounded-xl border border-white/10 bg-slate-900/70 p-2.5 space-y-1">
-                <div className="font-mono text-[10px] text-slate-400 uppercase">
+              <div className="space-y-1 rounded-xl border border-[#303030] bg-[#1E1E1E] p-2.5">
+                <div className="font-mono text-[10px] text-[#A3A3A3] uppercase">
                   {latestObservation.hasPreviousBaseline
                     ? `Persistent Objects (${latestObservation.persistentObjects.length})`
                     : `Observed Objects (${latestObservation.persistentObjects.length})`}
@@ -861,7 +861,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
                   {latestObservation.persistentObjects.map((o, i) => (
                     <span
                       key={i}
-                      className="rounded border border-white/12 bg-slate-950/75 px-2 py-0.5 text-[11px] text-slate-200"
+                      className="rounded border border-[#303030] bg-[#262626] px-2 py-0.5 text-[11px] text-[#F5F5F5]"
                     >
                       {o}
                     </span>
@@ -872,29 +872,29 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
           </div>
 
           {latestObservation.disappearedObjects?.length > 0 && (
-            <div className="text-[11px] text-slate-400">
+            <div className="text-[11px] text-[#A3A3A3]">
               No longer visible: {latestObservation.disappearedObjects.join(', ')}
             </div>
           )}
 
           {latestObservation.sceneChanges && latestObservation.hasPreviousBaseline && (
-            <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/8 px-3 py-2 text-xs text-cyan-100">
+            <div className="rounded-xl border border-[#10A37F]/30 bg-[#10A37F]/10 px-3 py-2 text-xs text-[#F5F5F5]">
               <strong>Scene Changes:</strong> {latestObservation.sceneChanges}
             </div>
           )}
 
           {latestObservation.visibleText && (
-            <div className="rounded-xl border border-white/10 bg-slate-900/75 p-2.5">
-              <div className="font-mono text-[10px] text-cyan-300 uppercase">Readable Text</div>
-              <pre className="mt-1 whitespace-pre-wrap font-mono text-[11px] text-slate-200">
+            <div className="rounded-xl border border-[#303030] bg-[#1E1E1E] p-2.5">
+              <div className="font-mono text-[10px] text-[#10A37F] uppercase">Readable Text</div>
+              <pre className="mt-1 whitespace-pre-wrap font-mono text-[11px] text-[#F5F5F5]">
                 {latestObservation.visibleText}
               </pre>
             </div>
           )}
 
           {latestObservation.limitations?.length > 0 && (
-            <div className="rounded-xl border border-amber-400/25 bg-amber-500/8 p-2.5 text-xs text-amber-100">
-              <span className="font-mono text-[10px] text-amber-300 uppercase">
+            <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-2.5 text-xs text-amber-100">
+              <span className="font-mono text-[10px] text-[#F59E0B] uppercase">
                 Uncertainties:{' '}
               </span>
               {latestObservation.limitations.join(' · ')}
@@ -904,9 +904,9 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
       )}
 
       {/* Temporal Scene Understanding & Synthesis (7D-C) */}
-      <div className="rounded-2xl border border-cyan-400/20 bg-slate-950/65 p-4 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-[#303030] bg-[#171717] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
             <Sparkles className="h-3.5 w-3.5" />
             <span>Temporal Scene Understanding</span>
           </div>
@@ -914,7 +914,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             type="button"
             disabled={completedCount === 0 || isSynthesizingTemporal}
             onClick={() => synthesizeTemporalBrief(staleThresholdMs)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-cyan-500/18 px-3 py-1.5 font-mono text-[11px] font-semibold text-cyan-100 transition hover:bg-cyan-500/28 disabled:opacity-45"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#10A37F] px-3 py-1.5 font-mono text-[11px] font-medium text-white transition hover:bg-[#0E8F70] disabled:opacity-45"
           >
             {isSynthesizingTemporal ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -928,29 +928,29 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
         </div>
 
         {!temporalSummary ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#737373]">
             Temporal scene summary builds automatically as sampled frames are observed across time.
           </p>
         ) : (
           <div className="space-y-2.5 text-xs">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-[#A3A3A3]">
               <span>Observations: {temporalSummary.observationCount}</span>
               {temporalSummary.isStale && (
-                <span className="rounded border border-amber-400/45 bg-amber-500/15 px-1.5 py-0.5 text-amber-200">
+                <span className="rounded border border-[#F59E0B]/45 bg-[#F59E0B]/15 px-1.5 py-0.5 text-amber-200">
                   STALE TEMPORAL SUMMARY
                 </span>
               )}
               {temporalSummary.model && <span>Source: {temporalSummary.model}</span>}
             </div>
 
-            <p className="leading-relaxed text-slate-100">{temporalSummary.summary}</p>
+            <p className="leading-relaxed text-[#F5F5F5]">{temporalSummary.summary}</p>
 
             {temporalSummary.directObservations?.length > 0 && (
-              <div className="rounded-xl border border-white/10 bg-slate-900/70 p-2.5 space-y-1">
-                <div className="font-mono text-[10px] text-cyan-300 uppercase">
+              <div className="space-y-1 rounded-xl border border-[#303030] bg-[#1E1E1E] p-2.5">
+                <div className="font-mono text-[10px] text-[#10A37F] uppercase">
                   Direct Observations
                 </div>
-                <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-slate-200">
+                <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-[#F5F5F5]">
                   {temporalSummary.directObservations.slice(-4).map((obsLine, i) => (
                     <li key={i}>{obsLine}</li>
                   ))}
@@ -959,11 +959,11 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             )}
 
             {temporalSummary.inferredExplanations?.length > 0 && (
-              <div className="rounded-xl border border-blue-400/25 bg-blue-500/8 p-2.5 space-y-1">
-                <div className="font-mono text-[10px] text-blue-300 uppercase">
+              <div className="space-y-1 rounded-xl border border-[#303030] bg-[#1E1E1E] p-2.5">
+                <div className="font-mono text-[10px] text-[#A3A3A3] uppercase">
                   Cautious Explanations (Inference)
                 </div>
-                <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-blue-100">
+                <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-[#A3A3A3]">
                   {temporalSummary.inferredExplanations.map((infLine, i) => (
                     <li key={i}>{infLine}</li>
                   ))}
@@ -972,8 +972,8 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             )}
 
             {temporalSummary.uncertainties?.length > 0 && (
-              <div className="rounded-xl border border-amber-400/25 bg-amber-500/8 p-2.5 text-[11px] text-amber-100">
-                <strong className="font-mono text-[10px] text-amber-300 uppercase">
+              <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/10 p-2.5 text-[11px] text-amber-100">
+                <strong className="font-mono text-[10px] text-[#F59E0B] uppercase">
                   Uncertainties:{' '}
                 </strong>
                 {temporalSummary.uncertainties.join(' · ')}
@@ -1012,8 +1012,8 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
       />
 
       {/* Camera Scene Questions */}
-      <div className="rounded-2xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
-        <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+      <div className="space-y-3 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+        <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
           <MessageSquare className="h-3.5 w-3.5" />
           <span>Camera Scene Questions</span>
         </div>
@@ -1025,7 +1025,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
                 key={q}
                 type="button"
                 onClick={() => setSceneQuestion(q)}
-                className="rounded-lg border border-white/10 bg-slate-900/75 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/35 hover:text-cyan-200"
+                className="rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] text-[#A3A3A3] transition hover:border-[#10A37F]/50 hover:text-[#F5F5F5]"
               >
                 {q}
               </button>
@@ -1039,12 +1039,12 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
               onChange={(e) => setSceneQuestion(e.target.value)}
               placeholder="Ask about visible objects, setup, readable text, or changes..."
               aria-label="Ask camera scene question"
-              className="min-w-0 flex-1 rounded-xl border border-cyan-400/20 bg-slate-950 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="min-w-0 flex-1 rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2 text-xs text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
             />
             <button
               type="submit"
               disabled={!sceneQuestion.trim() || isAskingScene}
-              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/30 disabled:opacity-45"
+              className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:opacity-45"
             >
               {isAskingScene ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1061,27 +1061,27 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             {sceneAnswers.map((item) => (
               <div
                 key={item.id}
-                className={`rounded-xl border p-3 text-xs space-y-1.5 ${
+                className={`space-y-1.5 rounded-xl border p-3 text-xs ${
                   item.isError
-                    ? 'border-rose-400/35 bg-rose-500/10 text-rose-100'
+                    ? 'border-[#EF4444]/35 bg-[#EF4444]/10 text-red-100'
                     : item.isStale || !item.hasRecentObservation
-                      ? 'border-amber-400/35 bg-amber-500/10 text-amber-100'
-                      : 'border-cyan-400/20 bg-slate-900/75 text-slate-200'
+                      ? 'border-[#F59E0B]/35 bg-[#F59E0B]/10 text-amber-100'
+                      : 'border-[#303030] bg-[#171717] text-[#F5F5F5]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
-                  <span className="text-cyan-300">Q: {item.question}</span>
+                  <span className="text-[#10A37F]">Q: {item.question}</span>
                   <div className="flex items-center gap-1.5">
                     {!item.hasRecentObservation ? (
-                      <span className="rounded bg-amber-500/25 px-1.5 py-0.5 text-amber-100">
+                      <span className="rounded bg-[#F59E0B]/25 px-1.5 py-0.5 text-amber-100">
                         NO RECENT FRAME
                       </span>
                     ) : item.isStale ? (
-                      <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-amber-200">
+                      <span className="rounded bg-[#F59E0B]/20 px-1.5 py-0.5 text-amber-200">
                         STALE CONTEXT
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 text-emerald-300">
+                      <span className="inline-flex items-center gap-1 text-[#10A37F]">
                         <Sparkles className="h-2.5 w-2.5" />
                         RECENT
                       </span>
@@ -1103,9 +1103,9 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
       </div>
 
       {/* Bounded Session History (no raw frames saved) */}
-      <div className="rounded-2xl border border-white/10 bg-slate-950/65 p-4 space-y-2.5">
+      <div className="space-y-2.5 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
             <History className="h-3.5 w-3.5" />
             <span>
               Session Observations ({observations.length}/{effectiveMaxObs})
@@ -1115,7 +1115,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             <button
               type="button"
               onClick={handleClearSessionHistory}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 font-mono text-[10px] text-slate-300 hover:border-rose-400/40 hover:text-rose-200"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 font-mono text-[10px] text-[#A3A3A3] hover:border-[#EF4444]/40 hover:text-red-300"
             >
               <Trash2 className="h-3 w-3" />
               <span>Clear Session</span>
@@ -1124,7 +1124,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
         </div>
 
         {observations.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#737373]">
             No monitoring observations yet. Click Start Monitoring to begin controlled interval sampling.
           </p>
         ) : (
@@ -1132,23 +1132,23 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
             {observations.map((obs) => (
               <div
                 key={obs.id}
-                className="rounded-xl border border-white/10 bg-slate-900/70 p-2.5 text-xs space-y-1"
+                className="space-y-1 rounded-xl border border-[#303030] bg-[#171717] p-2.5 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px]">
-                  <span className="text-slate-400">{formatMessageTime(obs.timestamp)}</span>
+                  <span className="text-[#A3A3A3]">{formatMessageTime(obs.timestamp)}</span>
                   <span
                     className={`rounded border px-1.5 py-0.5 ${
                       obs.status === 'COMPLETED'
-                        ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200'
-                        : 'border-rose-400/35 bg-rose-500/10 text-rose-200'
+                        ? 'border-[#10A37F]/35 bg-[#10A37F]/12 text-[#10A37F]'
+                        : 'border-[#EF4444]/35 bg-[#EF4444]/10 text-red-200'
                     }`}
                   >
                     {obs.status}
                   </span>
                 </div>
-                <p className="text-slate-200">{obs.description || obs.summary}</p>
+                <p className="text-[#F5F5F5]">{obs.description || obs.summary}</p>
                 {obs.objects?.length > 0 && (
-                  <div className="font-mono text-[10px] text-slate-400">
+                  <div className="font-mono text-[10px] text-[#737373]">
                     Objects: {obs.objects.join(', ')}
                   </div>
                 )}

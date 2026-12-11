@@ -262,10 +262,10 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
   };
 
   return (
-    <div className="glass-panel space-y-4 rounded-2xl border border-cyan-400/25 p-5">
+    <div className="space-y-4 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
       {/* Mode Switcher: Single Snapshot (7D-A) vs Controlled Monitoring (7D-B) */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
-        <div className="flex rounded-xl border border-white/10 bg-slate-900/80 p-1">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-3">
+        <div className="flex rounded-xl border border-[#303030] bg-[#171717] p-1">
           <button
             type="button"
             onClick={() => {
@@ -273,8 +273,8 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-[11px] transition ${
               cameraMode === 'SNAPSHOT'
-                ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#262626] font-semibold text-[#10A37F]'
+                : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
             }`}
           >
             <Camera className="h-3.5 w-3.5" />
@@ -290,8 +290,8 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
             }}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-[11px] transition ${
               cameraMode === 'MONITOR'
-                ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                : 'text-slate-400 hover:text-white'
+                ? 'bg-[#262626] font-semibold text-[#10A37F]'
+                : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
             }`}
           >
             <Activity className="h-3.5 w-3.5" />
@@ -310,13 +310,13 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
       ) : (
       <>
       {/* Camera Status Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#303030] pb-3">
         <div>
-          <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-cyan-300 uppercase">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#10A37F] uppercase">
             <Video className="h-4 w-4" />
             <span>Camera Snapshot Control</span>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="mt-0.5 text-xs text-[#A3A3A3]">
             Explicit user permission only. No continuous recording or upload before your confirmation.
           </p>
         </div>
@@ -324,25 +324,25 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
         <span
           className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
             cameraState === 'STREAMING'
-              ? 'border-rose-400/50 bg-rose-500/20 text-rose-100'
+              ? 'border-[#EF4444]/50 bg-[#EF4444]/15 text-red-100'
               : cameraState === 'CAPTURED'
-                ? 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200'
+                ? 'border-[#10A37F]/45 bg-[#10A37F]/15 text-[#10A37F]'
                 : cameraState === 'UNSUPPORTED'
-                  ? 'border-amber-400/45 bg-amber-500/15 text-amber-200'
-                  : 'border-white/15 bg-slate-900 text-slate-300'
+                  ? 'border-[#F59E0B]/45 bg-[#F59E0B]/15 text-amber-200'
+                  : 'border-[#303030] bg-[#262626] text-[#A3A3A3]'
           }`}
         >
           {cameraState === 'STREAMING' && (
-            <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF4444]" />
           )}
           <span>{cameraState === 'STREAMING' ? 'CAMERA ACTIVE' : cameraState}</span>
         </span>
       </div>
 
       {error && (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-100">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-100">
           <span className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
             <span>{error}</span>
           </span>
           <button type="button" onClick={() => setError('')} aria-label="Dismiss camera error">
@@ -352,8 +352,8 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
       )}
 
       {!supported ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-500/8 px-5 py-8 text-center">
-          <VideoOff className="h-8 w-8 text-amber-300" />
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#F59E0B]/30 bg-[#F59E0B]/8 px-5 py-8 text-center">
+          <VideoOff className="h-8 w-8 text-[#F59E0B]" />
           <p className="mt-2 text-sm font-medium text-amber-100">Camera API Unavailable</p>
           <p className="mt-1 max-w-md text-xs text-amber-200/80">
             This browser or non-HTTPS context does not expose <code>navigator.mediaDevices.getUserMedia</code>. Open in Chrome or Edge on <code>localhost</code>/HTTPS, or upload a photo via Image Analysis.
@@ -367,7 +367,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
               <button
                 type="button"
                 onClick={handleStartCamera}
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_16px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
               >
                 <Video className="h-4 w-4" />
                 <span>Start Camera</span>
@@ -377,7 +377,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
                 <button
                   type="button"
                   onClick={handleCaptureSnapshot}
-                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-4 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-500/30"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
                 >
                   <Camera className="h-4 w-4" />
                   <span>Capture Snapshot</span>
@@ -385,7 +385,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
                 <button
                   type="button"
                   onClick={handleStopCamera}
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-400/45 bg-rose-500/18 px-3.5 py-2.5 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/28"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#EF4444]/45 bg-[#EF4444]/15 px-3.5 py-2.5 text-xs font-medium text-red-100 transition hover:bg-[#EF4444]/25"
                 >
                   <Square className="h-3.5 w-3.5" />
                   <span>Stop Camera</span>
@@ -397,7 +397,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
               <button
                 type="button"
                 onClick={handleRetake}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900/70 px-3.5 py-2.5 text-xs font-medium text-slate-200 transition hover:border-cyan-400/35 hover:text-cyan-100"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3.5 py-2.5 text-xs font-medium text-[#F5F5F5] transition hover:bg-[#303030]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Retake Snapshot</span>
@@ -407,10 +407,10 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
 
           {/* Local Live Camera Preview */}
           <div className={cameraState === 'STREAMING' ? 'block' : 'hidden'}>
-            <div className="overflow-hidden rounded-2xl border border-rose-400/35 bg-black/80 p-2">
-              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 px-2 font-mono text-[10px] text-rose-200">
+            <div className="overflow-hidden rounded-2xl border border-[#EF4444]/40 bg-black/80 p-2">
+              <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2 px-2 font-mono text-[10px] text-red-200">
                 <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF4444]" />
                   LIVE LOCAL CAMERA PREVIEW (NOT UPLOADED)
                 </span>
                 <span>{deviceInfo}</span>
@@ -429,10 +429,10 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
           {/* Captured Snapshot Review & Explicit Upload Confirmation */}
           {capturedPreviewUrl && (
             <form onSubmit={handleAnalyzeSnapshot} className="space-y-3.5">
-              <div className="overflow-hidden rounded-2xl border border-cyan-400/25 bg-slate-950/85 p-3">
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[11px] text-cyan-200">
+              <div className="overflow-hidden rounded-2xl border border-[#303030] bg-[#171717] p-3">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[11px] text-[#10A37F]">
                   <span>Captured Snapshot Preview</span>
-                  <span className="text-slate-400">
+                  <span className="text-[#A3A3A3]">
                     {capturedDims ? `${capturedDims.width}×${capturedDims.height} · ` : ''}
                     {Math.round((capturedBlob?.size || 0) / 1024)} KB · {capturedBlob?.type}
                   </span>
@@ -445,7 +445,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
               </div>
 
               <div className="space-y-2">
-                <label className="block font-mono text-[11px] tracking-wider text-cyan-300 uppercase">
+                <label className="block text-xs font-medium text-[#A3A3A3]">
                   Question for Jarvis Camera Vision
                 </label>
                 <input
@@ -453,7 +453,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="Ask Jarvis about objects, labels, scenes, or details in this snapshot..."
-                  className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/85 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className="w-full rounded-xl border border-[#303030] bg-[#171717] px-4 py-2.5 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
                 />
                 <div className="flex flex-wrap gap-1.5">
                   {CAMERA_PROMPTS.map((q) => (
@@ -461,7 +461,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
                       key={q}
                       type="button"
                       onClick={() => setPrompt(q)}
-                      className="rounded-lg border border-white/10 bg-slate-950/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/35 hover:text-cyan-200"
+                      className="rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] text-[#A3A3A3] transition hover:border-[#10A37F]/50 hover:text-[#F5F5F5]"
                     >
                       {q}
                     </button>
@@ -469,15 +469,15 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-cyan-400/25 bg-cyan-500/8 px-3.5 py-3 text-xs text-cyan-100">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-[#10A37F]/35 bg-[#10A37F]/10 px-3.5 py-3 text-xs text-[#F5F5F5]">
                 <input
                   type="checkbox"
                   checked={confirmUpload}
                   onChange={(e) => setConfirmUpload(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded accent-cyan-400"
+                  className="mt-0.5 h-4 w-4 rounded accent-[#10A37F]"
                 />
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-cyan-300" />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-[#10A37F]" />
                   <span>
                     I have reviewed this captured snapshot and confirm sending it to Jarvis for Gemini Vision analysis.
                   </span>
@@ -488,7 +488,7 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
                 <button
                   type="submit"
                   disabled={!confirmUpload || isAnalyzing}
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-5 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {isAnalyzing ? (
                     <>
@@ -507,8 +507,8 @@ export default function CameraVisionPanel({ onAnalysisComplete, monitorConfig = 
           )}
 
           {cameraState === 'IDLE' && !capturedPreviewUrl && (
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/8 bg-slate-950/55 px-4 py-3 text-xs text-slate-400">
-              <CheckSquare className="h-4 w-4 shrink-0 text-cyan-400/70" />
+            <div className="flex items-center gap-2.5 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3 text-xs text-[#A3A3A3]">
+              <CheckSquare className="h-4 w-4 shrink-0 text-[#10A37F]" />
               <span>
                 Click <strong>Start Camera</strong> to authorize local camera preview, capture a single frame, review it, and confirm upload before analysis.
               </span>

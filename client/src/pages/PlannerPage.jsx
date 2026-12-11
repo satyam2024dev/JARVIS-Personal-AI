@@ -217,22 +217,22 @@ export default function PlannerPage() {
         className="mx-auto max-w-6xl space-y-6 pb-8"
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
               Personalized Timeboxing Core
             </div>
-            <h1 className="mt-1 flex items-center gap-2.5 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
-              <CalendarDays className="h-6 w-6 text-cyan-400" />
+            <h1 className="mt-1 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+              <CalendarDays className="h-6 w-6 text-[#10A37F]" />
               <span>AI Daily Planner</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+            <p className="mt-1 text-xs text-[#A3A3A3] sm:text-sm">
               Plan {dayOffset === 0 ? 'Today' : 'Tomorrow'} ({dateKey}) · {completedCount}/{items.length} blocks done.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex rounded-xl border border-white/10 bg-slate-900/70 p-1">
+            <div className="flex rounded-xl border border-[#303030] bg-[#1E1E1E] p-1">
               {[0, 1].map((offset) => (
                 <button
                   key={offset}
@@ -241,10 +241,10 @@ export default function PlannerPage() {
                     setDayOffset(offset);
                     loadPlanner(getTargetDateKey(offset, timezone));
                   }}
-                  className={`rounded-lg px-3 py-1 font-mono text-xs transition ${
+                  className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
                     dayOffset === offset
-                      ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#262626] text-[#10A37F]'
+                      : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
                   }`}
                 >
                   {offset === 0 ? 'Today' : 'Tomorrow'}
@@ -255,7 +255,7 @@ export default function PlannerPage() {
             <button
               type="button"
               onClick={() => setShowAddForm((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-cyan-500/18 px-3.5 py-2 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/28"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#10A37F] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               <Plus className="h-4 w-4" />
               <span>Add Task Block</span>
@@ -264,21 +264,21 @@ export default function PlannerPage() {
         </div>
 
         {/* AI Generator Controls */}
-        <div className="glass-panel rounded-2xl border border-cyan-400/25 p-5">
+        <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
           <div className="flex flex-col gap-3 sm:flex-row">
             <input
               type="text"
               value={goalPrompt}
               onChange={(e) => setGoalPrompt(e.target.value)}
               placeholder='Optional focus goal, e.g. "Prepare Java collections and finish DSA practice"'
-              className="min-w-0 flex-1 rounded-xl border border-cyan-400/20 bg-slate-950/85 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="min-w-0 flex-1 rounded-xl border border-[#303030] bg-[#171717] px-4 py-2.5 text-sm text-[#F5F5F5] placeholder-[#737373] transition focus:border-[#10A37F] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 disabled={isGenerating}
                 onClick={() => handleGenerateAiPlan('PLAN')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2.5 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/30 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#10A37F] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:opacity-50"
               >
                 {isGenerating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                 <span>Generate AI Plan</span>
@@ -287,7 +287,7 @@ export default function PlannerPage() {
                 type="button"
                 disabled={isGenerating}
                 onClick={() => handleGenerateAiPlan('RESCHEDULE')}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/12 px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/22 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/12 px-4 py-2.5 text-xs font-medium text-amber-200 transition hover:bg-[#F59E0B]/20 disabled:opacity-50"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Reschedule Unfinished</span>
@@ -295,8 +295,8 @@ export default function PlannerPage() {
             </div>
           </div>
           {plan?.summary && (
-            <p className="mt-3 text-xs text-cyan-200/90">
-              <strong>{plan.aiRecommendations?.focusTheme || 'Focus'}:</strong> {plan.summary}
+            <p className="mt-3 text-xs text-[#A3A3A3]">
+              <strong className="text-[#F5F5F5]">{plan.aiRecommendations?.focusTheme || 'Focus'}:</strong> {plan.summary}
             </p>
           )}
         </div>
@@ -309,7 +309,7 @@ export default function PlannerPage() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               onSubmit={handleAddManualItem}
-              className="glass-panel overflow-hidden rounded-2xl border border-cyan-400/30 p-5"
+              className="overflow-hidden rounded-2xl border border-[#10A37F]/40 bg-[#1E1E1E] p-5"
             >
               <div className="grid gap-3 sm:grid-cols-4">
                 <input
@@ -318,24 +318,24 @@ export default function PlannerPage() {
                   value={newItem.title}
                   onChange={(e) => setNewItem((s) => ({ ...s, title: e.target.value }))}
                   placeholder="Schedule block title"
-                  className="rounded-xl border border-cyan-400/20 bg-slate-950 px-3.5 py-2 text-sm text-white sm:col-span-2"
+                  className="rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none sm:col-span-2"
                 />
                 <input
                   type="time"
                   value={newItem.startTime}
                   onChange={(e) => setNewItem((s) => ({ ...s, startTime: e.target.value }))}
-                  className="rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                 />
                 <input
                   type="time"
                   value={newItem.endTime}
                   onChange={(e) => setNewItem((s) => ({ ...s, endTime: e.target.value }))}
-                  className="rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                 />
                 <select
                   value={newItem.priority}
                   onChange={(e) => setNewItem((s) => ({ ...s, priority: e.target.value }))}
-                  className="rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                 >
                   {PRIORITIES.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
@@ -346,44 +346,44 @@ export default function PlannerPage() {
                   value={newItem.estimatedMinutes}
                   onChange={(e) => setNewItem((s) => ({ ...s, estimatedMinutes: e.target.value }))}
                   placeholder="Minutes"
-                  className="rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white"
+                  className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                 />
                 <input
                   type="text"
                   value={newItem.notes}
                   onChange={(e) => setNewItem((s) => ({ ...s, notes: e.target.value }))}
                   placeholder="Optional notes"
-                  className="rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white sm:col-span-2"
+                  className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none sm:col-span-2"
                 />
               </div>
               <div className="mt-3 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowAddForm(false)} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-300">Cancel</button>
-                <button type="submit" className="rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-4 py-1.5 text-xs font-semibold text-cyan-100">Add Block</button>
+                <button type="button" onClick={() => setShowAddForm(false)} className="rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5]">Cancel</button>
+                <button type="submit" className="rounded-lg bg-[#10A37F] px-4 py-1.5 text-xs font-medium text-white hover:bg-[#0E8F70]">Add Block</button>
               </div>
             </motion.form>
           )}
         </AnimatePresence>
 
         {error && (
-          <div className="flex items-center justify-between rounded-2xl border border-rose-500/35 bg-rose-500/12 px-4 py-3 text-xs text-rose-100">
-            <span className="flex items-center gap-2"><AlertCircle className="h-4 w-4" />{error}</span>
+          <div className="flex items-center justify-between rounded-2xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-3 text-xs text-red-100">
+            <span className="flex items-center gap-2"><AlertCircle className="h-4 w-4 text-[#EF4444]" />{error}</span>
             <button type="button" onClick={() => setError('')}><X className="h-4 w-4" /></button>
           </div>
         )}
 
         {isLoading ? (
-          <div className="flex justify-center py-12"><Loader2 className="h-7 w-7 animate-spin text-cyan-400" /></div>
+          <div className="flex justify-center py-12"><Loader2 className="h-7 w-7 animate-spin text-[#10A37F]" /></div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-12">
             {/* Scheduled Plan Blocks (7 cols) */}
             <div className="space-y-4 lg:col-span-7">
-              <div className="glass-panel rounded-2xl border border-cyan-400/18 p-5">
-                <h2 className="font-display text-sm font-semibold tracking-wider text-white uppercase">
+              <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
+                <h2 className="text-sm font-semibold text-[#F5F5F5]">
                   Active Schedule ({items.length})
                 </h2>
 
                 {items.length === 0 ? (
-                  <p className="py-8 text-center text-xs text-slate-400">
+                  <p className="py-8 text-center text-xs text-[#A3A3A3]">
                     No blocks scheduled for {dateKey} yet. Add a block manually or adopt AI suggestions.
                   </p>
                 ) : (
@@ -391,17 +391,17 @@ export default function PlannerPage() {
                     {items.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-slate-950/65 p-3.5"
+                        className="flex items-start justify-between gap-3 rounded-xl border border-[#303030] bg-[#171717] p-3.5"
                       >
                         <div className="flex min-w-0 flex-1 items-start gap-3">
                           <button
                             type="button"
                             onClick={() => handleToggleItemDone(item)}
-                            className="mt-0.5 text-cyan-300 hover:text-emerald-300"
+                            className="mt-0.5 text-[#737373] hover:text-[#10A37F]"
                             aria-label="Toggle completed"
                           >
                             {item.status === 'COMPLETED' ? (
-                              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                              <CheckCircle2 className="h-4 w-4 text-[#10A37F]" />
                             ) : (
                               <Circle className="h-4 w-4" />
                             )}
@@ -413,25 +413,25 @@ export default function PlannerPage() {
                                 {item.priority}
                               </span>
                               {(item.startTime || item.endTime) && (
-                                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-cyan-300">
+                                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#10A37F]">
                                   <Clock className="h-3 w-3" /> {item.startTime}{item.endTime ? `–${item.endTime}` : ''}
                                 </span>
                               )}
-                              <span className="font-mono text-[10px] text-slate-400">
+                              <span className="font-mono text-[10px] text-[#A3A3A3]">
                                 {item.estimatedMinutes} min
                               </span>
                             </div>
-                            <div className={`mt-1 text-sm font-medium ${item.status === 'COMPLETED' ? 'text-slate-500 line-through' : 'text-white'}`}>
+                            <div className={`mt-1 text-sm font-medium ${item.status === 'COMPLETED' ? 'text-[#737373] line-through' : 'text-[#F5F5F5]'}`}>
                               {item.title}
                             </div>
-                            {item.notes && <p className="mt-0.5 text-xs text-slate-400">{item.notes}</p>}
+                            {item.notes && <p className="mt-0.5 text-xs text-[#A3A3A3]">{item.notes}</p>}
                           </div>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteItemId(item.id)}
-                          className="rounded-lg p-1 text-slate-400 hover:bg-rose-500/15 hover:text-rose-300"
+                          className="rounded-lg p-1 text-[#737373] hover:bg-[#EF4444]/15 hover:text-red-300"
                           aria-label="Delete item"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -444,13 +444,13 @@ export default function PlannerPage() {
 
               {/* AI Suggestions (Non-Destructive) */}
               {aiSuggestions.length > 0 && (
-                <div className="glass-panel rounded-2xl border border-cyan-400/25 p-5">
+                <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
                   <div className="flex items-center justify-between">
-                    <h2 className="flex items-center gap-2 font-display text-sm font-semibold tracking-wider text-cyan-200 uppercase">
-                      <Sparkles className="h-4 w-4 text-cyan-400" />
+                    <h2 className="flex items-center gap-2 text-sm font-semibold text-[#F5F5F5]">
+                      <Sparkles className="h-4 w-4 text-[#10A37F]" />
                       <span>AI Schedule Suggestions</span>
                     </h2>
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[10px] text-[#737373]">
                       Suggestions only · click + to add
                     </span>
                   </div>
@@ -459,25 +459,25 @@ export default function PlannerPage() {
                     {aiSuggestions.map((sug, idx) => (
                       <div
                         key={`${sug.title}-${idx}`}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/15 bg-cyan-500/6 px-3.5 py-2.5 text-xs"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-xs"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-mono text-[10px] text-cyan-300">
+                            <span className="font-mono text-[10px] text-[#10A37F]">
                               {sug.startTime || '--:--'}–{sug.endTime || '--:--'} ({sug.estimatedMinutes}m)
                             </span>
                             <span className={`rounded border px-1.5 py-0.5 font-mono text-[9px] ${PRIORITY_BADGES[sug.priority] || PRIORITY_BADGES.MEDIUM}`}>
                               {sug.priority}
                             </span>
                           </div>
-                          <div className="mt-0.5 font-medium text-white">{sug.title}</div>
-                          {sug.notes && <div className="text-[11px] text-slate-400">{sug.notes}</div>}
+                          <div className="mt-0.5 font-medium text-[#F5F5F5]">{sug.title}</div>
+                          {sug.notes && <div className="text-[11px] text-[#A3A3A3]">{sug.notes}</div>}
                         </div>
 
                         <button
                           type="button"
                           onClick={() => handleAdoptAiBlock(sug)}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-cyan-400/40 bg-cyan-500/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#10A37F] px-2.5 py-1 text-[11px] font-medium text-white hover:bg-[#0E8F70]"
                         >
                           <Plus className="h-3 w-3" /> Add
                         </button>
@@ -491,16 +491,16 @@ export default function PlannerPage() {
             {/* Side Context: Overdue Tasks, AI Priority Hints & Reminders (5 cols) */}
             <div className="space-y-4 lg:col-span-5">
               {overdueTasks.length > 0 && (
-                <div className="glass-panel rounded-2xl border border-rose-400/35 p-4">
-                  <h3 className="flex items-center gap-2 font-display text-xs font-bold tracking-wider text-rose-200 uppercase">
-                    <AlertTriangle className="h-4 w-4 text-rose-400" />
+                <div className="rounded-2xl border border-[#EF4444]/35 bg-[#1E1E1E] p-4">
+                  <h3 className="flex items-center gap-2 text-xs font-semibold text-red-200 uppercase">
+                    <AlertTriangle className="h-4 w-4 text-[#EF4444]" />
                     <span>Overdue Tasks ({overdueTasks.length})</span>
                   </h3>
                   <div className="mt-3 space-y-2">
                     {overdueTasks.slice(0, 6).map((t) => (
-                      <div key={t.id} className="rounded-xl border border-rose-500/20 bg-rose-500/6 p-2.5 text-xs">
-                        <div className="font-medium text-white">{t.title}</div>
-                        <div className="mt-0.5 font-mono text-[10px] text-rose-300">
+                      <div key={t.id} className="rounded-xl border border-[#EF4444]/25 bg-[#171717] p-2.5 text-xs">
+                        <div className="font-medium text-[#F5F5F5]">{t.title}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-red-300">
                           Due: {formatDateTime(t.dueDate)} · {t.priority}
                         </div>
                       </div>
@@ -510,38 +510,38 @@ export default function PlannerPage() {
               )}
 
               {aiPriorities.length > 0 && (
-                <div className="glass-panel rounded-2xl border border-cyan-400/20 p-4">
-                  <h3 className="font-display text-xs font-bold tracking-wider text-white uppercase">
+                <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+                  <h3 className="text-xs font-semibold text-[#F5F5F5] uppercase">
                     AI Priority Recommendations
                   </h3>
                   <div className="mt-3 space-y-2">
                     {aiPriorities.map((p, idx) => (
-                      <div key={`${p.title}-${idx}`} className="rounded-xl border border-white/10 bg-slate-950/60 p-2.5 text-xs">
+                      <div key={`${p.title}-${idx}`} className="rounded-xl border border-[#303030] bg-[#171717] p-2.5 text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-white">{p.title}</span>
+                          <span className="font-medium text-[#F5F5F5]">{p.title}</span>
                           <span className={`rounded border px-1.5 py-0.5 font-mono text-[9px] ${PRIORITY_BADGES[p.suggestedPriority] || PRIORITY_BADGES.MEDIUM}`}>
                             {p.suggestedPriority}
                           </span>
                         </div>
-                        {p.reason && <p className="mt-1 text-[11px] text-slate-400">{p.reason}</p>}
+                        {p.reason && <p className="mt-1 text-[11px] text-[#A3A3A3]">{p.reason}</p>}
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              <div className="glass-panel rounded-2xl border border-cyan-400/15 p-4">
-                <h3 className="font-display text-xs font-bold tracking-wider text-white uppercase">
+              <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+                <h3 className="text-xs font-semibold text-[#F5F5F5] uppercase">
                   Reminders for {dateKey} ({dayReminders.length})
                 </h3>
                 {dayReminders.length === 0 ? (
-                  <p className="mt-2 text-xs text-slate-500">No active reminders scheduled for this date.</p>
+                  <p className="mt-2 text-xs text-[#737373]">No active reminders scheduled for this date.</p>
                 ) : (
                   <div className="mt-3 space-y-2">
                     {dayReminders.map((r) => (
-                      <div key={r.id} className="rounded-xl border border-white/8 bg-slate-950/60 p-2.5 text-xs">
-                        <div className="font-medium text-white">{r.title}</div>
-                        <div className="mt-0.5 font-mono text-[10px] text-cyan-300">
+                      <div key={r.id} className="rounded-xl border border-[#303030] bg-[#171717] p-2.5 text-xs">
+                        <div className="font-medium text-[#F5F5F5]">{r.title}</div>
+                        <div className="mt-0.5 font-mono text-[10px] text-[#10A37F]">
                           {formatDateTime(r.dueAt)} · {r.priority}
                         </div>
                       </div>
@@ -562,12 +562,12 @@ export default function PlannerPage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
           >
-            <div className="glass-panel w-full max-w-sm rounded-2xl border border-rose-400/40 p-6">
-              <h3 className="font-display text-base font-bold text-white uppercase">Remove Schedule Block?</h3>
-              <p className="mt-1 text-xs text-slate-400">This removes the item from your daily schedule without affecting linked tasks.</p>
+            <div className="w-full max-w-sm rounded-2xl border border-[#EF4444]/40 bg-[#1E1E1E] p-6">
+              <h3 className="text-base font-semibold text-[#F5F5F5]">Remove Schedule Block?</h3>
+              <p className="mt-1 text-xs text-[#A3A3A3]">This removes the item from your daily schedule without affecting linked tasks.</p>
               <div className="mt-5 flex justify-end gap-2">
-                <button type="button" onClick={() => setConfirmDeleteItemId(null)} className="rounded-xl border border-white/15 px-4 py-2 text-xs text-slate-300">Cancel</button>
-                <button type="button" onClick={handleConfirmDeleteItem} className="rounded-xl border border-rose-400/50 bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-100">Delete</button>
+                <button type="button" onClick={() => setConfirmDeleteItemId(null)} className="rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs text-[#A3A3A3]">Cancel</button>
+                <button type="button" onClick={handleConfirmDeleteItem} className="rounded-xl bg-[#EF4444] px-4 py-2 text-xs font-medium text-white hover:bg-red-600">Delete</button>
               </div>
             </div>
           </motion.div>

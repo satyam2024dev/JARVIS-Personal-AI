@@ -1,27 +1,27 @@
 import { AnimatePresence, motion } from 'framer-motion';
 
 const STATUS_STYLE_MAP = {
-  READY: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-  COMPLETE: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-  COMPLETED: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-  EXTRACTED: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
-  HIGH: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-  MEDIUM: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-  LOW: 'border-slate-400/35 bg-slate-500/15 text-slate-300',
-  URGENT: 'border-rose-400/40 bg-rose-500/20 text-rose-200',
-  PROCESSING: 'border-cyan-400/40 bg-cyan-500/20 text-cyan-200',
-  PENDING: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-  NEEDS_OCR: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-  PARTIAL_OCR_NEEDED: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-  PARTIAL: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-  FAILED: 'border-rose-400/40 bg-rose-500/20 text-rose-200',
-  IDLE: 'border-white/15 bg-slate-900/80 text-slate-400',
-  SKIPPED: 'border-white/15 bg-slate-900/70 text-slate-400',
+  READY: 'border-[#10A37F]/40 bg-[#10A37F]/15 text-[#10A37F]',
+  COMPLETE: 'border-[#10A37F]/40 bg-[#10A37F]/15 text-[#10A37F]',
+  COMPLETED: 'border-[#10A37F]/40 bg-[#10A37F]/15 text-[#10A37F]',
+  EXTRACTED: 'border-[#10A37F]/40 bg-[#10A37F]/15 text-[#10A37F]',
+  HIGH: 'border-[#10A37F]/40 bg-[#10A37F]/15 text-[#10A37F]',
+  MEDIUM: 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-amber-200',
+  LOW: 'border-[#303030] bg-[#262626] text-[#A3A3A3]',
+  URGENT: 'border-[#EF4444]/40 bg-[#EF4444]/20 text-red-200',
+  PROCESSING: 'border-[#10A37F]/45 bg-[#10A37F]/20 text-[#10A37F]',
+  PENDING: 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-amber-200',
+  NEEDS_OCR: 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-amber-200',
+  PARTIAL_OCR_NEEDED: 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-amber-200',
+  PARTIAL: 'border-[#F59E0B]/40 bg-[#F59E0B]/15 text-amber-200',
+  FAILED: 'border-[#EF4444]/40 bg-[#EF4444]/20 text-red-200',
+  IDLE: 'border-[#303030] bg-[#262626] text-[#A3A3A3]',
+  SKIPPED: 'border-[#303030] bg-[#262626] text-[#737373]',
 };
 
 export function DocumentStatusBadge({ value, prefix = '' }) {
   const normalized = String(value || 'IDLE').toUpperCase();
-  const styles = STATUS_STYLE_MAP[normalized] || 'border-cyan-400/30 bg-cyan-500/10 text-cyan-200';
+  const styles = STATUS_STYLE_MAP[normalized] || 'border-[#10A37F]/35 bg-[#10A37F]/12 text-[#10A37F]';
 
   return (
     <span
@@ -43,11 +43,11 @@ export function PageReferenceChips({ pages = [], label = 'Pages' }) {
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <span className="font-mono text-[10px] text-slate-400 uppercase">{label}:</span>
+      <span className="font-mono text-[10px] text-[#737373] uppercase">{label}:</span>
       {cleanPages.map((p) => (
         <span
           key={p}
-          className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200"
+          className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]"
         >
           p.{p}
         </span>
@@ -77,15 +77,15 @@ export function DocumentConfirmModal({
           aria-label={title}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-4 backdrop-blur-sm"
         >
-          <div className="glass-panel w-full max-w-sm rounded-2xl border border-rose-400/40 p-6">
-            <h3 className="font-display text-base font-bold text-white uppercase">{title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{description}</p>
+          <div className="w-full max-w-sm rounded-2xl border border-[#EF4444]/40 bg-[#1E1E1E] p-6">
+            <h3 className="text-base font-semibold text-[#F5F5F5]">{title}</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#A3A3A3]">{description}</p>
             <div className="mt-5 flex justify-end gap-2">
               <button
                 type="button"
                 disabled={isBusy}
                 onClick={onCancel}
-                className="rounded-xl border border-white/15 px-4 py-2 text-xs text-slate-300 transition hover:bg-white/5 disabled:opacity-50"
+                className="rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs text-[#A3A3A3] transition hover:text-[#F5F5F5] disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -93,7 +93,7 @@ export function DocumentConfirmModal({
                 type="button"
                 disabled={isBusy}
                 onClick={onConfirm}
-                className="rounded-xl border border-rose-400/50 bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/35 disabled:opacity-50"
+                className="rounded-xl bg-[#EF4444] px-4 py-2 text-xs font-medium text-white transition hover:bg-red-600 disabled:opacity-50"
               >
                 {isBusy ? 'Processing...' : confirmLabel}
               </button>

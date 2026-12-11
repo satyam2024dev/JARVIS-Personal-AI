@@ -49,15 +49,15 @@ export default function HistoryPage() {
         animate={{ opacity: 1, y: 0 }}
         className="mx-auto max-w-4xl space-y-6 pb-8"
       >
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
               Session Logs
             </div>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
               Transmission History
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#A3A3A3]">
               Your persistent JARVIS conversations stored securely in MongoDB.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function HistoryPage() {
             <button
               type="button"
               onClick={clearAllHistory}
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2 text-xs font-medium text-rose-200 transition hover:border-rose-300/60 hover:bg-rose-500/20"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3.5 py-2 text-xs font-medium text-red-200 transition hover:bg-[#EF4444]/20"
             >
               <Trash2 className="h-3.5 w-3.5" />
               Clear All History
@@ -77,27 +77,27 @@ export default function HistoryPage() {
         {/* Search Bar */}
         {conversations.length > 0 && (
           <div className="relative">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search saved conversations..."
-              className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/65 py-2.5 pr-4 pl-10 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/55 focus:outline-none"
+              className="w-full rounded-xl border border-[#303030] bg-[#1E1E1E] py-2.5 pr-4 pl-10 text-sm text-[#F5F5F5] placeholder:text-[#737373] transition focus:border-[#10A37F] focus:outline-none"
             />
           </div>
         )}
 
         {/* Empty State */}
         {filtered.length === 0 ? (
-          <div className="glass-panel flex flex-col items-center justify-center rounded-2xl px-6 py-14 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#303030] bg-[#1E1E1E] px-6 py-14 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#10A37F]">
               <Clock className="h-6 w-6" />
             </div>
-            <h2 className="mt-4 font-display text-xl font-semibold tracking-wide text-white uppercase">
+            <h2 className="mt-4 text-lg font-semibold text-[#F5F5F5]">
               {conversations.length === 0 ? 'No Transmissions Logged' : 'No Matching Sessions'}
             </h2>
-            <p className="mt-1.5 max-w-md text-sm text-slate-400">
+            <p className="mt-1.5 max-w-md text-sm text-[#A3A3A3]">
               {conversations.length === 0
                 ? 'Your conversation history is currently empty. Start a new chat in the workspace to begin.'
                 : 'Try adjusting your search query to locate a previous session.'}
@@ -108,7 +108,7 @@ export default function HistoryPage() {
                 startNewConversation();
                 navigate('/');
               }}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/25"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               Open Command Workspace
               <ArrowRight className="h-3.5 w-3.5" />
@@ -123,7 +123,7 @@ export default function HistoryPage() {
               return (
                 <div
                   key={conv.id}
-                  className="glass-panel-subtle flex flex-col justify-between gap-4 rounded-2xl p-4 transition hover:border-cyan-400/35 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-4 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4 transition hover:border-[#404040] sm:flex-row sm:items-center"
                 >
                   <div className="min-w-0 flex-1">
                     {isEditing ? (
@@ -138,12 +138,12 @@ export default function HistoryPage() {
                           }}
                           autoFocus
                           maxLength={120}
-                          className="w-full rounded-lg border border-cyan-400/45 bg-slate-950 px-3 py-1.5 text-sm text-white focus:outline-none"
+                          className="w-full rounded-lg border border-[#10A37F] bg-[#171717] px-3 py-1.5 text-sm text-[#F5F5F5] focus:outline-none"
                         />
                         <button
                           type="button"
                           onClick={() => handleSaveRename(conv.id)}
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-400/40 bg-cyan-500/15 text-cyan-200 hover:bg-cyan-500/25"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#10A37F] text-white hover:bg-[#0E8F70]"
                           aria-label="Save title"
                         >
                           <Check className="h-4 w-4" />
@@ -151,7 +151,7 @@ export default function HistoryPage() {
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-slate-400 hover:text-white"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#303030] text-[#A3A3A3] hover:text-[#F5F5F5]"
                           aria-label="Cancel rename"
                         >
                           <X className="h-4 w-4" />
@@ -159,20 +159,20 @@ export default function HistoryPage() {
                       </div>
                     ) : (
                       <div className="flex items-center gap-2.5">
-                        <MessageSquare className="h-4 w-4 shrink-0 text-cyan-400" />
-                        <h3 className="truncate text-sm font-semibold text-white">{conv.title}</h3>
-                        <span className="shrink-0 rounded border border-white/10 bg-white/5 px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                        <MessageSquare className="h-4 w-4 shrink-0 text-[#10A37F]" />
+                        <h3 className="truncate text-sm font-semibold text-[#F5F5F5]">{conv.title}</h3>
+                        <span className="shrink-0 rounded-full border border-[#303030] bg-[#262626] px-2 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
                           {count} msgs
                         </span>
                       </div>
                     )}
 
                     {conv.lastMessagePreview && (
-                      <p className="mt-1.5 line-clamp-1 text-xs text-slate-400">
+                      <p className="mt-1.5 line-clamp-1 text-xs text-[#A3A3A3]">
                         {conv.lastMessagePreview}
                       </p>
                     )}
-                    <div className="mt-1.5 font-mono text-[10px] text-slate-500">
+                    <div className="mt-1.5 font-mono text-[10px] text-[#737373]">
                       {formatDateTime(conv.updatedAt) ? `Updated ${formatDateTime(conv.updatedAt)}` : 'Recently updated'}
                     </div>
                   </div>
@@ -181,7 +181,7 @@ export default function HistoryPage() {
                     <button
                       type="button"
                       onClick={() => handleResume(conv.id)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/15 px-3 py-1.5 text-xs font-medium text-cyan-100 transition hover:bg-cyan-500/25"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#10A37F] px-3 py-1.5 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
                     >
                       Open
                       <ArrowRight className="h-3.5 w-3.5" />
@@ -192,7 +192,7 @@ export default function HistoryPage() {
                         setEditingId(conv.id);
                         setEditingTitle(conv.title);
                       }}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:border-cyan-400/40 hover:bg-cyan-500/15 hover:text-cyan-200"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#A3A3A3] transition hover:text-[#F5F5F5]"
                       aria-label={`Rename ${conv.title}`}
                     >
                       <Pencil className="h-3.5 w-3.5" />
@@ -200,7 +200,7 @@ export default function HistoryPage() {
                     <button
                       type="button"
                       onClick={() => deleteConversation(conv.id)}
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:border-rose-400/40 hover:bg-rose-500/15 hover:text-rose-200"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#A3A3A3] transition hover:border-[#EF4444]/40 hover:bg-[#EF4444]/15 hover:text-red-300"
                       aria-label={`Delete ${conv.title}`}
                     >
                       <Trash2 className="h-3.5 w-3.5" />

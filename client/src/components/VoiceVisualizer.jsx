@@ -1,12 +1,6 @@
-import { motion } from 'framer-motion';
 import { ASSISTANT_STATES } from '../services/assistantConfig';
 
-const BAR_COUNT = 21;
-const BAR_FACTORS = Array.from({ length: BAR_COUNT }, (_, i) => {
-  const center = (BAR_COUNT - 1) / 2;
-  const dist = Math.abs(i - center) / center;
-  return 1 - dist * 0.65;
-});
+const BAR_FACTORS = [0.45, 0.72, 0.92, 0.65, 1.0, 0.8, 0.55, 0.9, 0.7, 0.5, 0.85, 0.6, 0.42];
 
 export default function VoiceVisualizer({
   status = ASSISTANT_STATES.ONLINE,
@@ -17,82 +11,40 @@ export default function VoiceVisualizer({
   const isSpeaking = status === ASSISTANT_STATES.SPEAKING;
   const isThinking = status === ASSISTANT_STATES.THINKING;
   const isError = status === ASSISTANT_STATES.ERROR;
+  const isActive = isListening || isSpeaking || isThinking;
 
-  const maxHeight = compact ? 24 : 38;
+  const maxHeight = compact ? 18 : 26;
 
   return (
     <div
-      className={`flex items-center justify-center gap-[3px] sm:gap-1 ${
-        compact ? 'h-7' : 'h-11'
-      } ${className}`}
+      className={`flex items-center justify-center gap-[3px] ${compact ? 'h-5' : 'h-7'} ${className}`}
       aria-label={`Audio visualizer: ${status.toLowerCase()}`}
     >
       {BAR_FACTORS.map((factor, idx) => {
-        let animateProps;
-        let transitionProps;
-
-        if (isListening) {
-          const peak = Math.max(8, Math.round(maxHeight * factor));
-          animateProps = {
-            height: [6, peak, Math.max(8, peak * 0.45), peak * 0.9, 6],
-            opacity: [0.55, 1, 0.75, 0.95, 0.55],
-          };
-          transitionProps = {
-            duration: 0.75 + (idx % 4) * 0.14,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: idx * 0.03,
-          };
-        } else if (isSpeaking) {
-          const peak = Math.max(10, Math.round(maxHeight * 0.95 * factor));
-          animateProps = {
-            height: [5, peak * 0.85, 8, peak, 5],
-            opacity: [0.6, 1, 0.65, 1, 0.6],
-          };
-          transitionProps = {
-            duration: 0.62 + (idx % 3) * 0.12,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: Math.abs(idx - 10) * 0.035,
-          };
-        } else if (isThinking) {
-          animateProps = {
-            height: [4, Math.round(maxHeight * 0.48 * factor), 4],
-            opacity: [0.3, 0.85, 0.3],
-          };
-          transitionProps = {
-            duration: 1.1,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: idx * 0.045,
-          };
-        } else {
-          animateProps = {
-            height: [3, Math.round(4 + 4 * factor), 3],
-            opacity: [0.28, 0.48, 0.28],
-          };
-          transitionProps = {
-            duration: 2.6,
-            repeat: Infinity,
-            ease: 'easeInOut',
-            delay: idx * 0.05,
-          };
-        }
+        const heightPx = isActive
+          ? Math.max(6, Math.round(maxHeight * factor))
+          : Math.max(4, Math.round(7 * factor));
+        const barColor = isError
+          ? 'bg-[#EF4444]'
+          : isListening
+            ? 'bg-sky-400'
+            : isThinking
+              ? 'bg-[#F59E0B]'
+              : isSpeaking
+                ? 'bg-[#10A37F]'
+                : 'bg-[#404040]';
 
         return (
-          <motion.span
+          <span
             key={idx}
-            className={`w-[2.5px] rounded-full sm:w-[3px] ${
-              isError
-                ? 'bg-gradient-to-t from-rose-600/80 to-rose-300/80'
-                : isSpeaking
-                  ? 'bg-gradient-to-t from-cyan-500 via-sky-300 to-emerald-300 shadow-[0_0_8px_rgba(0,229,255,0.45)]'
-                  : isListening
-                    ? 'bg-gradient-to-t from-blue-600 via-cyan-400 to-sky-200 shadow-[0_0_8px_rgba(56,189,248,0.5)]'
-                    : 'bg-gradient-to-t from-blue-600/70 to-cyan-400/80'
+            className={`w-[2.5px] rounded-full transition-colors duration-200 ${barColor} ${
+              isActive ? 'animate-voice-bar' : 'opacity-65'
             }`}
-            animate={animateProps}
-            transition={transitionProps}
+            style={{
+              height: `${heightPx}px`,
+              animationDelay: isActive ? `${idx * 65}ms` : undefined,
+              animationDuration: isSpeaking ? '680ms' : isListening ? '760ms' : '1100ms',
+            }}
           />
         );
       })}

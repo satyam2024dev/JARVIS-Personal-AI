@@ -82,11 +82,11 @@ export default function DocumentExtractionTab({
   return (
     <div className="space-y-4">
       {/* Control Panel */}
-      <div className="rounded-xl border border-cyan-400/20 bg-slate-950/65 p-4 space-y-3">
+      <div className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Database className="h-4 w-4 text-cyan-400" />
-            <span className="font-mono text-xs font-semibold text-white uppercase">
+            <Database className="h-4 w-4 text-[#10A37F]" />
+            <span className="font-mono text-xs font-semibold text-[#F5F5F5] uppercase">
               Structured Data Extraction
             </span>
             <DocumentStatusBadge value={status} />
@@ -98,7 +98,7 @@ export default function DocumentExtractionTab({
                 type="button"
                 disabled={busy}
                 onClick={onRefreshExtraction}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-900/80 px-3 py-1.5 text-xs text-slate-200 transition hover:border-cyan-400/40 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#F5F5F5] transition hover:bg-[#303030] disabled:opacity-50"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 <span>Refresh</span>
@@ -109,7 +109,7 @@ export default function DocumentExtractionTab({
                 type="button"
                 disabled={busy}
                 onClick={onRequestResetExtraction}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3 py-1.5 text-xs text-rose-100 transition hover:bg-rose-500/22 disabled:opacity-45"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3 py-1.5 text-xs text-red-100 transition hover:bg-[#EF4444]/20 disabled:opacity-45"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset Extraction</span>
@@ -120,7 +120,7 @@ export default function DocumentExtractionTab({
               type="button"
               disabled={busy || selectedCategories.length === 0}
               onClick={() => onRunExtraction(selectedCategories)}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-1.5 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {busy ? (
                 <>
@@ -144,14 +144,14 @@ export default function DocumentExtractionTab({
         {/* Category Selector Chips */}
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[10px] text-slate-400 uppercase">
+            <span className="font-mono text-[10px] text-[#737373] uppercase">
               Target Categories ({selectedCategories.length}/{DOCUMENT_EXTRACTION_CATEGORIES.length})
             </span>
             <button
               type="button"
               disabled={busy}
               onClick={selectAllCategories}
-              className="font-mono text-[10px] text-cyan-300 hover:underline disabled:opacity-50"
+              className="font-mono text-[10px] text-[#10A37F] hover:underline disabled:opacity-50"
             >
               Select All
             </button>
@@ -169,8 +169,8 @@ export default function DocumentExtractionTab({
                   onClick={() => toggleCategory(cat.value)}
                   className={`rounded-lg border px-2.5 py-1 font-mono text-[11px] transition ${
                     checked
-                      ? 'border-cyan-400/55 bg-cyan-500/20 text-cyan-100'
-                      : 'border-white/10 bg-slate-900/65 text-slate-400 hover:text-white'
+                      ? 'border-[#10A37F] bg-[#10A37F]/15 text-[#10A37F]'
+                      : 'border-[#303030] bg-[#262626] text-[#A3A3A3] hover:text-[#F5F5F5]'
                   } disabled:opacity-55`}
                 >
                   {cat.label}
@@ -184,14 +184,14 @@ export default function DocumentExtractionTab({
           <div
             className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-xs ${
               status === 'PARTIAL' || status === 'COMPLETED'
-                ? 'border-amber-400/40 bg-amber-500/12 text-amber-100'
-                : 'border-rose-500/40 bg-rose-500/12 text-rose-100'
+                ? 'border-[#F59E0B]/40 bg-[#F59E0B]/12 text-amber-100'
+                : 'border-[#EF4444]/40 bg-[#EF4444]/10 text-red-100'
             }`}
           >
             {status === 'FAILED' ? (
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
             ) : (
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" />
             )}
             <span>{extraction.errorMessage}</span>
           </div>
@@ -199,9 +199,9 @@ export default function DocumentExtractionTab({
       </div>
 
       {!hasAnyResults ? (
-        <div className="rounded-xl border border-white/10 bg-slate-950/60 px-4 py-10 text-center">
-          <Database className="mx-auto h-7 w-7 text-slate-600" />
-          <p className="mt-2 text-xs text-slate-400">
+        <div className="rounded-xl border border-[#303030] bg-[#171717] px-4 py-10 text-center">
+          <Database className="mx-auto h-7 w-7 text-[#737373]" />
+          <p className="mt-2 text-xs text-[#A3A3A3]">
             Choose categories above and run Structured Extraction to pull verified entities, dates,
             metrics, definitions, action items, tables, and key-value fields.
           </p>
@@ -209,9 +209,9 @@ export default function DocumentExtractionTab({
       ) : (
         <div className="space-y-4">
           {/* Status & Meta Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-950/60 px-4 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#303030] bg-[#171717] px-4 py-2.5 text-xs">
             <PageReferenceChips pages={extraction.sourcePageReferences} label="Source Pages" />
-            <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-slate-400">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-[#737373]">
               {extraction.model && <span>Model: {extraction.model}</span>}
               {extraction.chunkCount > 0 && <span>Chunks: {extraction.chunkCount}</span>}
               {extraction.extractedAt && <span>Updated: {formatDateTime(extraction.extractedAt)}</span>}
@@ -219,13 +219,13 @@ export default function DocumentExtractionTab({
           </div>
 
           {/* A. Entities */}
-          <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <section className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <Users className="h-3.5 w-3.5" />
               <span>Entities ({totalEntities})</span>
             </div>
             {totalEntities === 0 ? (
-              <p className="text-xs text-slate-500">No entities found in extracted pages.</p>
+              <p className="text-xs text-[#737373]">No entities found in extracted pages.</p>
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {ENTITY_GROUP_LABELS.map(({ key, label }) => {
@@ -234,25 +234,25 @@ export default function DocumentExtractionTab({
                   return (
                     <div
                       key={key}
-                      className="rounded-xl border border-white/10 bg-slate-900/70 p-3 space-y-2"
+                      className="space-y-2 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3"
                     >
-                      <div className="font-mono text-[10px] font-semibold text-cyan-200 uppercase">
+                      <div className="font-mono text-[10px] font-semibold text-[#10A37F] uppercase">
                         {label} ({items.length})
                       </div>
                       <div className="space-y-1.5">
                         {items.map((item, idx) => (
                           <div
                             key={`${item.name}-${idx}`}
-                            className="rounded-lg border border-white/5 bg-slate-950/75 p-2 text-xs space-y-1"
+                            className="space-y-1 rounded-lg border border-[#303030] bg-[#171717] p-2 text-xs"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-1.5">
-                              <span className="font-semibold text-white">{item.name}</span>
+                              <span className="font-semibold text-[#F5F5F5]">{item.name}</span>
                               <div className="flex items-center gap-1.5">
                                 <DocumentStatusBadge value={item.confidence} />
                                 <PageReferenceChips pages={item.sourcePages} label="Pg" />
                               </div>
                             </div>
-                            <p className="text-[11px] text-slate-400">&ldquo;{item.evidence}&rdquo;</p>
+                            <p className="text-[11px] text-[#A3A3A3]">&ldquo;{item.evidence}&rdquo;</p>
                           </div>
                         ))}
                       </div>
@@ -264,34 +264,34 @@ export default function DocumentExtractionTab({
           </section>
 
           {/* B. Dates & Milestones */}
-          <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <section className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <Calendar className="h-3.5 w-3.5" />
               <span>Dates & Milestones ({dates.length})</span>
             </div>
             {dates.length === 0 ? (
-              <p className="text-xs text-slate-500">No dates or milestones extracted.</p>
+              <p className="text-xs text-[#737373]">No dates or milestones extracted.</p>
             ) : (
               <div className="grid gap-2.5 md:grid-cols-2">
                 {dates.map((d, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-white/10 bg-slate-900/70 p-3 text-xs space-y-1.5"
+                    className="space-y-1.5 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono font-semibold text-cyan-200">{d.date}</span>
+                      <span className="font-mono font-semibold text-[#10A37F]">{d.date}</span>
                       <div className="flex items-center gap-1.5">
                         <DocumentStatusBadge value={d.kind} />
                         <DocumentStatusBadge value={d.confidence} />
-                        <span className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                        <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                           p.{d.sourcePage}
                         </span>
                       </div>
                     </div>
-                    <p className="text-slate-200">
+                    <p className="text-[#F5F5F5]">
                       {d.deadline || d.milestone || d.event || d.description}
                     </p>
-                    <p className="text-[11px] text-slate-400">&ldquo;{d.evidence}&rdquo;</p>
+                    <p className="text-[11px] text-[#A3A3A3]">&ldquo;{d.evidence}&rdquo;</p>
                   </div>
                 ))}
               </div>
@@ -299,45 +299,45 @@ export default function DocumentExtractionTab({
           </section>
 
           {/* C. Numerical & Financial Metrics */}
-          <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <section className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <BarChart2 className="h-3.5 w-3.5" />
               <span>Metrics & Financials ({metrics.length})</span>
             </div>
             {metrics.length === 0 ? (
-              <p className="text-xs text-slate-500">No numerical or financial metrics extracted.</p>
+              <p className="text-xs text-[#737373]">No numerical or financial metrics extracted.</p>
             ) : (
               <div className="grid gap-2.5 md:grid-cols-2">
                 {metrics.map((m, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-white/10 bg-slate-900/70 p-3 text-xs space-y-1.5"
+                    className="space-y-1.5 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-semibold text-white">{m.metricName}</span>
+                      <span className="font-semibold text-[#F5F5F5]">{m.metricName}</span>
                       <div className="flex items-center gap-1.5">
                         <DocumentStatusBadge value={m.confidence} />
-                        <span className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                        <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                           p.{m.sourcePage}
                         </span>
                       </div>
                     </div>
-                    <div className="flex flex-wrap items-center gap-2 font-mono text-sm font-bold text-cyan-300">
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-sm font-bold text-[#10A37F]">
                       <span>{m.value}</span>
-                      {m.unit && <span className="text-xs font-normal text-slate-300">{m.unit}</span>}
+                      {m.unit && <span className="text-xs font-normal text-[#A3A3A3]">{m.unit}</span>}
                       {m.currency && (
-                        <span className="rounded border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-200">
+                        <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 text-[10px] text-[#10A37F]">
                           {m.currency}
                         </span>
                       )}
                       {m.period && (
-                        <span className="rounded border border-white/15 px-1.5 py-0.5 text-[10px] text-slate-300">
+                        <span className="rounded border border-[#303030] px-1.5 py-0.5 text-[10px] text-[#A3A3A3]">
                           {m.period}
                         </span>
                       )}
                     </div>
-                    {m.context && <p className="text-slate-300">{m.context}</p>}
-                    <p className="text-[11px] text-slate-400">&ldquo;{m.evidence}&rdquo;</p>
+                    {m.context && <p className="text-[#A3A3A3]">{m.context}</p>}
+                    <p className="text-[11px] text-[#737373]">&ldquo;{m.evidence}&rdquo;</p>
                   </div>
                 ))}
               </div>
@@ -346,71 +346,71 @@ export default function DocumentExtractionTab({
 
           {/* D & E. Definitions & Action Items */}
           <div className="grid gap-4 lg:grid-cols-2">
-            <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-2.5">
-              <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+            <section className="space-y-2.5 rounded-xl border border-[#303030] bg-[#171717] p-4">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
                 <BookMarked className="h-3.5 w-3.5" />
                 <span>Definitions ({definitions.length})</span>
               </div>
               {definitions.length === 0 ? (
-                <p className="text-xs text-slate-500">No explicit definitions extracted.</p>
+                <p className="text-xs text-[#737373]">No explicit definitions extracted.</p>
               ) : (
                 <div className="space-y-2">
                   {definitions.map((d, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-white/10 bg-slate-900/70 p-3 text-xs space-y-1"
+                      className="space-y-1 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-cyan-200">{d.term}</span>
+                        <span className="font-semibold text-[#10A37F]">{d.term}</span>
                         <div className="flex items-center gap-1.5">
                           {d.category && (
-                            <span className="font-mono text-[10px] text-slate-400">
+                            <span className="font-mono text-[10px] text-[#737373]">
                               {d.category}
                             </span>
                           )}
                           <DocumentStatusBadge value={d.confidence} />
-                          <span className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                          <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                             p.{d.sourcePage}
                           </span>
                         </div>
                       </div>
-                      <p className="text-slate-200">{d.definition}</p>
-                      <p className="text-[11px] text-slate-400">&ldquo;{d.evidence}&rdquo;</p>
+                      <p className="text-[#F5F5F5]">{d.definition}</p>
+                      <p className="text-[11px] text-[#A3A3A3]">&ldquo;{d.evidence}&rdquo;</p>
                     </div>
                   ))}
                 </div>
               )}
             </section>
 
-            <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-2.5">
-              <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+            <section className="space-y-2.5 rounded-xl border border-[#303030] bg-[#171717] p-4">
+              <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
                 <CheckSquare className="h-3.5 w-3.5" />
                 <span>Action Items ({actionItems.length})</span>
               </div>
               {actionItems.length === 0 ? (
-                <p className="text-xs text-slate-500">No explicit action items extracted.</p>
+                <p className="text-xs text-[#737373]">No explicit action items extracted.</p>
               ) : (
                 <div className="space-y-2">
                   {actionItems.map((act, idx) => (
                     <div
                       key={idx}
-                      className="rounded-xl border border-white/10 bg-slate-900/70 p-3 text-xs space-y-1.5"
+                      className="space-y-1.5 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3 text-xs"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-white">{act.task}</span>
+                        <span className="font-semibold text-[#F5F5F5]">{act.task}</span>
                         <div className="flex items-center gap-1.5">
                           {act.priority && <DocumentStatusBadge value={act.priority} />}
                           <DocumentStatusBadge value={act.confidence} />
-                          <span className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                          <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                             p.{act.sourcePage}
                           </span>
                         </div>
                       </div>
-                      <div className="flex flex-wrap gap-3 font-mono text-[10px] text-slate-300">
+                      <div className="flex flex-wrap gap-3 font-mono text-[10px] text-[#A3A3A3]">
                         <span>Owner: {act.responsiblePerson || 'Not specified'}</span>
                         <span>Deadline: {act.deadline || 'Not specified'}</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">&ldquo;{act.evidence}&rdquo;</p>
+                      <p className="text-[11px] text-[#737373]">&ldquo;{act.evidence}&rdquo;</p>
                     </div>
                   ))}
                 </div>
@@ -419,22 +419,22 @@ export default function DocumentExtractionTab({
           </div>
 
           {/* F. Tables */}
-          <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <section className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <TableIcon className="h-3.5 w-3.5" />
               <span>Extracted Tables ({tables.length})</span>
             </div>
             {tables.length === 0 ? (
-              <p className="text-xs text-slate-500">No structured tables extracted.</p>
+              <p className="text-xs text-[#737373]">No structured tables extracted.</p>
             ) : (
               <div className="space-y-3">
                 {tables.map((tbl, tIdx) => (
                   <div
                     key={tIdx}
-                    className="rounded-xl border border-white/10 bg-slate-900/70 p-3 space-y-2"
+                    className="space-y-2 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold text-white">
+                      <span className="text-xs font-semibold text-[#F5F5F5]">
                         {tbl.title || `Table ${tIdx + 1}`}
                       </span>
                       <div className="flex items-center gap-2">
@@ -443,22 +443,22 @@ export default function DocumentExtractionTab({
                       </div>
                     </div>
 
-                    <div className="jarvis-scroll overflow-x-auto rounded-lg border border-white/10">
+                    <div className="jarvis-scroll overflow-x-auto rounded-lg border border-[#303030]">
                       <table className="w-full border-collapse text-left text-xs">
                         {Array.isArray(tbl.headers) && tbl.headers.length > 0 && (
-                          <thead className="bg-cyan-500/12 font-mono text-[11px] text-cyan-200 uppercase">
+                          <thead className="bg-[#262626] font-mono text-[11px] text-[#10A37F] uppercase">
                             <tr>
                               {tbl.headers.map((h, hIdx) => (
-                                <th key={hIdx} className="border-b border-white/10 px-3 py-2">
+                                <th key={hIdx} className="border-b border-[#303030] px-3 py-2">
                                   {h}
                                 </th>
                               ))}
                             </tr>
                           </thead>
                         )}
-                        <tbody className="divide-y divide-white/10 text-slate-200">
+                        <tbody className="divide-y divide-[#303030] text-[#F5F5F5]">
                           {(tbl.rows || []).map((row, rIdx) => (
-                            <tr key={rIdx} className="hover:bg-white/5">
+                            <tr key={rIdx} className="hover:bg-[#262626]/50">
                               {row.map((cell, cIdx) => (
                                 <td key={cIdx} className="px-3 py-2 whitespace-nowrap">
                                   {cell}
@@ -469,7 +469,7 @@ export default function DocumentExtractionTab({
                         </tbody>
                       </table>
                     </div>
-                    <p className="text-[11px] text-slate-400">Evidence: &ldquo;{tbl.evidence}&rdquo;</p>
+                    <p className="text-[11px] text-[#A3A3A3]">Evidence: &ldquo;{tbl.evidence}&rdquo;</p>
                   </div>
                 ))}
               </div>
@@ -477,33 +477,33 @@ export default function DocumentExtractionTab({
           </section>
 
           {/* G. Key-Value Pairs */}
-          <section className="rounded-xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <section className="space-y-3 rounded-xl border border-[#303030] bg-[#171717] p-4">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <KeyRound className="h-3.5 w-3.5" />
               <span>Key-Value Fields ({keyValues.length})</span>
             </div>
             {keyValues.length === 0 ? (
-              <p className="text-xs text-slate-500">No key-value pairs extracted.</p>
+              <p className="text-xs text-[#737373]">No key-value pairs extracted.</p>
             ) : (
               <div className="grid gap-2.5 sm:grid-cols-2">
                 {keyValues.map((kv, idx) => (
                   <div
                     key={idx}
-                    className="rounded-xl border border-white/10 bg-slate-900/70 p-3 text-xs space-y-1"
+                    className="space-y-1 rounded-xl border border-[#303030] bg-[#1E1E1E] p-3 text-xs"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] text-cyan-300 uppercase">
+                      <span className="font-mono text-[11px] text-[#10A37F] uppercase">
                         {kv.fieldName}
                       </span>
                       <div className="flex items-center gap-1.5">
                         <DocumentStatusBadge value={kv.confidence} />
-                        <span className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                        <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                           p.{kv.sourcePage}
                         </span>
                       </div>
                     </div>
-                    <div className="font-semibold text-white">{kv.value}</div>
-                    <p className="text-[11px] text-slate-400">&ldquo;{kv.evidence}&rdquo;</p>
+                    <div className="font-semibold text-[#F5F5F5]">{kv.value}</div>
+                    <p className="text-[11px] text-[#A3A3A3]">&ldquo;{kv.evidence}&rdquo;</p>
                   </div>
                 ))}
               </div>

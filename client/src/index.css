@@ -2,36 +2,77 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Rajdhani", "Inter", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-jarvis-void: #03060f;
-  --color-jarvis-navy: #070d1b;
-  --color-jarvis-surface: #0b1426;
-  --color-jarvis-cyan: #00e5ff;
-  --color-jarvis-blue: #2563eb;
+  --color-mg-main: #171717;
+  --color-mg-sidebar: #111111;
+  --color-mg-chat: #1E1E1E;
+  --color-mg-surface: #262626;
+  --color-mg-border: #303030;
+  --color-mg-text: #F5F5F5;
+  --color-mg-secondary: #A3A3A3;
+  --color-mg-muted: #737373;
+  --color-mg-accent: #10A37F;
+  --color-mg-accent-hover: #0E8F70;
 }
 
 :root {
   color-scheme: dark;
-  --jarvis-accent: #00e5ff;
-  --jarvis-accent-secondary: #2563eb;
-  --jarvis-accent-rgb: 0, 229, 255;
-  --jarvis-glow: rgba(0, 229, 255, 0.25);
+
+  /* Midnight Graphite Semantic Tokens */
+  --bg-main: #171717;
+  --bg-sidebar: #111111;
+  --bg-chat: #1E1E1E;
+  --bg-surface: #262626;
+  --bg-elevated: #2A2A2A;
+  --border-subtle: #303030;
+  --border-strong: #404040;
+
+  --text-primary: #F5F5F5;
+  --text-secondary: #A3A3A3;
+  --text-muted: #737373;
+
+  --accent-primary: #10A37F;
+  --accent-hover: #0E8F70;
+  --accent-rgb: 16, 163, 127;
+
+  --status-error: #EF4444;
+  --status-warning: #F59E0B;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  --jarvis-accent: #10A37F;
+  --jarvis-accent-secondary: #0E8F70;
+  --jarvis-accent-rgb: 16, 163, 127;
+  --jarvis-glow: rgba(16, 163, 127, 0.18);
 }
 
 [data-accent="cobalt"] {
-  --jarvis-accent: #38bdf8;
-  --jarvis-accent-secondary: #3b82f6;
+  --accent-primary: #38BDF8;
+  --accent-hover: #0EA5E9;
+  --accent-rgb: 56, 189, 248;
+  --jarvis-accent: #38BDF8;
+  --jarvis-accent-secondary: #0EA5E9;
   --jarvis-accent-rgb: 56, 189, 248;
-  --jarvis-glow: rgba(56, 189, 248, 0.28);
+  --jarvis-glow: rgba(56, 189, 248, 0.18);
 }
 
 [data-accent="nebula"] {
-  --jarvis-accent: #22d3ee;
-  --jarvis-accent-secondary: #6366f1;
-  --jarvis-accent-rgb: 34, 211, 238;
-  --jarvis-glow: rgba(99, 102, 241, 0.28);
+  --accent-primary: #2DD4BF;
+  --accent-hover: #14B8A6;
+  --accent-rgb: 45, 212, 191;
+  --jarvis-accent: #2DD4BF;
+  --jarvis-accent-secondary: #14B8A6;
+  --jarvis-accent-rgb: 45, 212, 191;
+  --jarvis-glow: rgba(45, 212, 191, 0.18);
 }
 
 * {
@@ -47,47 +88,68 @@ body,
   overflow-x: hidden;
   margin: 0;
   padding: 0;
-  background-color: #03060f;
-  color: #e2e8f0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle futuristic HUD background grid */
+/* Accessible keyboard focus indicators */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Minimalist subtle dot backdrop option (replaces gaming HUD grid) */
 .hud-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(var(--jarvis-accent-rgb), 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(var(--jarvis-accent-rgb), 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Glassmorphism panels */
+/* Refined Midnight Graphite surfaces (preserved class names for existing consumers) */
 .glass-panel {
-  background: linear-gradient(145deg, rgba(11, 20, 38, 0.78), rgba(6, 11, 23, 0.88));
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(var(--jarvis-accent-rgb), 0.14);
-  box-shadow:
-    0 12px 40px -12px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  background-color: var(--bg-chat);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
 }
 
 .glass-panel-subtle {
-  background: rgba(9, 16, 32, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(var(--jarvis-accent-rgb), 0.11);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Accent utilities driven by CSS custom properties */
+/* Reusable semantic surfaces */
+.mg-surface {
+  background-color: var(--bg-chat);
+  border: 1px solid var(--border-subtle);
+}
+
+.mg-surface-secondary {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.mg-btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.mg-btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+/* Accent utilities */
 .jarvis-accent-text {
-  color: var(--jarvis-accent);
+  color: var(--accent-primary);
 }
 
 .jarvis-accent-glow {
-  box-shadow: 0 0 24px -4px var(--jarvis-glow);
+  box-shadow: 0 0 20px -6px var(--jarvis-glow);
 }
 
-/* Custom thin dark scrollbar */
+/* Thin minimal graphite scrollbar */
 .jarvis-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -98,10 +160,106 @@ body,
 }
 
 .jarvis-scroll::-webkit-scrollbar-thumb {
-  background: rgba(var(--jarvis-accent-rgb), 0.18);
+  background: #363636;
   border-radius: 9999px;
 }
 
 .jarvis-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--jarvis-accent-rgb), 0.36);
+  background: #4b4b4b;
+}
+
+/* Lightweight CSS Orb Keyframes */
+@keyframes orbFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.015);
+  }
+}
+
+@keyframes orbBreathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes orbSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes orbWave {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@keyframes voiceBarPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-orb-float {
+  animation: orbFloat 4.2s ease-in-out infinite;
+}
+
+.animate-orb-breathe {
+  animation: orbBreathe 2.8s ease-in-out infinite;
+}
+
+.animate-orb-spin {
+  animation: orbSpin 14s linear infinite;
+}
+
+.animate-orb-spin-fast {
+  animation: orbSpin 4.5s linear infinite;
+}
+
+.animate-orb-spin-reverse {
+  animation: orbSpinReverse 18s linear infinite;
+}
+
+.animate-orb-wave {
+  animation: orbWave 1.6s ease-out infinite;
+}
+
+.animate-voice-bar {
+  animation: voiceBarPulse 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-float,
+  .animate-orb-breathe,
+  .animate-orb-spin,
+  .animate-orb-spin-fast,
+  .animate-orb-spin-reverse,
+  .animate-orb-wave,
+  .animate-voice-bar {
+    animation: none !important;
+  }
 }

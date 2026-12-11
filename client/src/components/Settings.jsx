@@ -93,23 +93,23 @@ export default function Settings() {
         className="mx-auto max-w-4xl space-y-6 pb-8"
       >
         {/* Page Heading */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
               System Preferences
             </div>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
               Assistant Configuration
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
-              Customize identity, vocal profile, holographic avatar, and HUD theme locally.
+            <p className="mt-1 text-sm text-[#A3A3A3]">
+              Customize identity, vocal profile, assistant orb, and workspace preferences locally.
             </p>
           </div>
 
           <button
             type="button"
             onClick={resetSettings}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-slate-900/70 px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#303030] bg-[#1E1E1E] px-3.5 py-2 text-xs font-medium text-[#A3A3A3] transition hover:border-[#404040] hover:bg-[#262626] hover:text-[#F5F5F5]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Defaults
@@ -117,10 +117,10 @@ export default function Settings() {
         </div>
 
         {/* Identity Section */}
-        <section className="glass-panel rounded-2xl p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-2.5">
-            <Cpu className="h-4 w-4 text-cyan-400" />
-            <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+            <Cpu className="h-4 w-4 text-[#10A37F]" />
+            <h2 className="text-base font-semibold text-[#F5F5F5]">
               Core Identity
             </h2>
           </div>
@@ -129,7 +129,7 @@ export default function Settings() {
             <div>
               <label
                 htmlFor="assistant-name"
-                className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
               >
                 Assistant Name
               </label>
@@ -145,17 +145,17 @@ export default function Settings() {
                   }
                 }}
                 placeholder="J.A.R.V.I.S."
-                className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder:text-[#737373] transition focus:border-[#10A37F] focus:outline-none"
               />
-              <p className="mt-1 text-[11px] text-slate-500">
-                Updates the HUD header, sidebar branding, and assistant responses.
+              <p className="mt-1 text-[11px] text-[#737373]">
+                Updates the workspace header, sidebar branding, and assistant responses.
               </p>
             </div>
 
             <div>
               <label
                 htmlFor="operator-name"
-                className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
               >
                 Operator Display Name
               </label>
@@ -171,9 +171,9 @@ export default function Settings() {
                   }
                 }}
                 placeholder="Local Operator"
-                className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder:text-[#737373] transition focus:border-[#10A37F] focus:outline-none"
               />
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-[#737373]">
                 Displayed in welcome greetings and the sidebar profile badge.
               </p>
             </div>
@@ -181,11 +181,11 @@ export default function Settings() {
         </section>
 
         {/* Voice Selection & Speech Controls */}
-        <section className="glass-panel rounded-2xl p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <Volume2 className="h-4 w-4 text-cyan-400" />
-              <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+              <Volume2 className="h-4 w-4 text-[#10A37F]" />
+              <h2 className="text-base font-semibold text-[#F5F5F5]">
                 Voice Assistant Controls
               </h2>
             </div>
@@ -194,7 +194,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={restoreVoiceDefaults}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs font-medium text-[#A3A3A3] transition hover:border-[#404040] hover:text-[#F5F5F5]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Restore Voice Defaults
@@ -203,7 +203,7 @@ export default function Settings() {
               <button
                 type="button"
                 onClick={triggerVoicePreview}
-                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/12 px-3 py-1.5 text-xs font-medium text-cyan-200 transition hover:border-cyan-300/60 hover:bg-cyan-500/20"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#10A37F]/40 bg-[#10A37F]/15 px-3 py-1.5 text-xs font-medium text-[#10A37F] transition hover:bg-[#10A37F]/25"
               >
                 {isSpeakingAudio ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
                 {isSpeakingAudio ? 'Stop Voice Test' : 'Test Voice Output'}
@@ -212,21 +212,21 @@ export default function Settings() {
           </div>
 
           {/* Active Resolved Browser Voice Banner */}
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/20 bg-cyan-500/8 px-4 py-2.5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#10A37F]/30 bg-[#10A37F]/10 px-4 py-2.5">
             <div className="min-w-0">
-              <div className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
+              <div className="font-mono text-[10px] tracking-wider text-[#10A37F] uppercase">
                 Active Speech Voice
               </div>
-              <div className="truncate text-sm font-medium text-slate-100">
+              <div className="truncate text-sm font-medium text-[#F5F5F5]">
                 {selectedVoiceInfo?.voice
                   ? `${selectedVoiceInfo.voice.name} (${selectedVoiceInfo.voice.lang})`
                   : 'OS / Browser Default Synthesizer'}
               </div>
-              <div className="text-[11px] text-slate-400">
+              <div className="text-[11px] text-[#A3A3A3]">
                 {selectedVoiceInfo?.reason || 'Using browser default voice settings.'}
               </div>
             </div>
-            <span className="shrink-0 rounded-full border border-cyan-400/35 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-cyan-200 uppercase">
+            <span className="shrink-0 rounded-full border border-[#303030] bg-[#171717] px-2.5 py-1 font-mono text-[10px] text-[#10A37F] uppercase">
               {selectedVoiceInfo?.mode === 'CUSTOM'
                 ? 'Custom Voice'
                 : selectedVoiceInfo?.mode === 'AUTO_FEMALE_EN_IN'
@@ -239,12 +239,12 @@ export default function Settings() {
 
           {/* Toggle Switches */}
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">
+                <div className="text-sm font-medium text-[#F5F5F5]">
                   Enable Voice Responses (Text-to-Speech)
                 </div>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#A3A3A3]">
                   Speak completed J.A.R.V.I.S. replies aloud using browser speech synthesis.
                 </div>
               </div>
@@ -257,8 +257,8 @@ export default function Settings() {
                 }
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors ${
                   settings.voiceResponsesEnabled
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -269,12 +269,12 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">
+                <div className="text-sm font-medium text-[#F5F5F5]">
                   Auto-Submit Recognized Speech
                 </div>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#A3A3A3]">
                   When off, spoken text fills the chat box so you can review it before pressing Send.
                 </div>
               </div>
@@ -285,8 +285,8 @@ export default function Settings() {
                 onClick={() => updateSettings({ autoSubmitVoice: !settings.autoSubmitVoice })}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors ${
                   settings.autoSubmitVoice
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -303,16 +303,16 @@ export default function Settings() {
             <div>
               <label
                 htmlFor="recognition-lang"
-                className="mb-1.5 flex items-center gap-1.5 font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-[#A3A3A3]"
               >
-                <Mic className="h-3.5 w-3.5 text-cyan-400" />
+                <Mic className="h-3.5 w-3.5 text-[#10A37F]" />
                 Recognition Language
               </label>
               <select
                 id="recognition-lang"
                 value={settings.recognitionLang || 'en-IN'}
                 onChange={(e) => updateSettings({ recognitionLang: e.target.value })}
-                className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/60 focus:outline-none"
+                className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
               >
                 {RECOGNITION_LANGUAGES.map((lang) => (
                   <option key={lang.code} value={lang.code}>
@@ -325,7 +325,7 @@ export default function Settings() {
             <div>
               <label
                 htmlFor="speech-voice"
-                className="mb-1.5 block font-mono text-xs tracking-wider text-slate-300 uppercase"
+                className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
               >
                 Browser Speech Voice
               </label>
@@ -334,7 +334,7 @@ export default function Settings() {
                 value={settings.speechVoiceURI || ''}
                 onChange={(e) => updateSettings({ speechVoiceURI: e.target.value })}
                 disabled={!speechSynthesisSupported}
-                className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/60 focus:outline-none disabled:opacity-50"
+                className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none disabled:opacity-50"
               >
                 <option value="">Auto (Warm Female · en-IN / Best Available)</option>
                 {availableVoices.map((voice) => (
@@ -347,11 +347,11 @@ export default function Settings() {
           </div>
 
           {/* Speech Rate & Pitch Sliders */}
-          <div className="mt-5 grid gap-5 border-t border-white/8 pt-4 sm:grid-cols-2">
+          <div className="mt-5 grid gap-5 border-t border-[#303030] pt-4 sm:grid-cols-2">
             <div>
-              <div className="mb-1.5 flex justify-between font-mono text-xs text-slate-300">
+              <div className="mb-1.5 flex justify-between font-mono text-xs text-[#A3A3A3]">
                 <span>SPEECH RATE</span>
-                <span className="text-cyan-300">{settings.voiceRate.toFixed(2)}x</span>
+                <span className="text-[#10A37F]">{settings.voiceRate.toFixed(2)}x</span>
               </div>
               <input
                 type="range"
@@ -360,14 +360,14 @@ export default function Settings() {
                 step="0.05"
                 value={settings.voiceRate}
                 onChange={(e) => updateSettings({ voiceRate: parseFloat(e.target.value) })}
-                className="w-full accent-cyan-400"
+                className="w-full accent-[#10A37F]"
               />
             </div>
 
             <div>
-              <div className="mb-1.5 flex justify-between font-mono text-xs text-slate-300">
+              <div className="mb-1.5 flex justify-between font-mono text-xs text-[#A3A3A3]">
                 <span>VOCAL PITCH</span>
-                <span className="text-cyan-300">{settings.voicePitch.toFixed(2)}</span>
+                <span className="text-[#10A37F]">{settings.voicePitch.toFixed(2)}</span>
               </div>
               <input
                 type="range"
@@ -376,7 +376,7 @@ export default function Settings() {
                 step="0.05"
                 value={settings.voicePitch}
                 onChange={(e) => updateSettings({ voicePitch: parseFloat(e.target.value) })}
-                className="w-full accent-cyan-400"
+                className="w-full accent-[#10A37F]"
               />
             </div>
           </div>
@@ -384,16 +384,16 @@ export default function Settings() {
           {voiceError && (
             <div
               role="alert"
-              className="mt-4 flex items-start justify-between gap-2 rounded-xl border border-rose-400/35 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-200"
+              className="mt-4 flex items-start justify-between gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-200"
             >
               <div className="flex items-start gap-2">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
                 <span>{voiceError}</span>
               </div>
               <button
                 type="button"
                 onClick={clearVoiceError}
-                className="rounded p-0.5 text-rose-300 hover:bg-rose-500/20 hover:text-white"
+                className="rounded p-0.5 text-red-300 hover:bg-[#EF4444]/20 hover:text-white"
                 aria-label="Dismiss voice error"
               >
                 <X className="h-3.5 w-3.5" />
@@ -401,8 +401,8 @@ export default function Settings() {
             </div>
           )}
 
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/8 bg-slate-950/50 px-4 py-2.5">
-            <span className="font-mono text-[11px] text-slate-400">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#303030] bg-[#171717] px-4 py-2.5">
+            <span className="font-mono text-[11px] text-[#A3A3A3]">
               {isSpeakingAudio
                 ? 'Speaking test sample aloud...'
                 : `STT: ${speechRecognitionSupported ? 'Browser Ready' : 'Unsupported'} · TTS: ${
@@ -419,23 +419,23 @@ export default function Settings() {
         </section>
 
         {/* Avatar Customization Placeholder & Live Preview */}
-        <section className="glass-panel rounded-2xl p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-2.5">
-            <Sliders className="h-4 w-4 text-cyan-400" />
-            <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+            <Sliders className="h-4 w-4 text-[#10A37F]" />
+            <h2 className="text-base font-semibold text-[#F5F5F5]">
               Avatar Core Customization
             </h2>
           </div>
 
           <div className="grid items-center gap-6 md:grid-cols-[180px_1fr]">
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-cyan-400/15 bg-slate-950/60 p-4">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#303030] bg-[#171717] p-4">
               <AssistantOrb
                 status={isSpeakingAudio ? ASSISTANT_STATES.SPEAKING : ASSISTANT_STATES.ONLINE}
                 avatarStyle={settings.avatarStyle}
                 size="md"
                 assistantName={settings.assistantName}
               />
-              <span className="mt-3 font-mono text-[10px] tracking-widest text-slate-400 uppercase">
+              <span className="mt-3 font-mono text-[10px] tracking-widest text-[#737373] uppercase">
                 Live Core Preview
               </span>
             </div>
@@ -450,35 +450,35 @@ export default function Settings() {
                     onClick={() => updateSettings({ avatarStyle: style.id })}
                     className={`flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left transition ${
                       selected
-                        ? 'border-cyan-400/60 bg-cyan-500/12'
-                        : 'border-white/10 bg-slate-950/50 hover:border-cyan-400/30'
+                        ? 'border-[#10A37F]/70 bg-[#10A37F]/12'
+                        : 'border-[#303030] bg-[#171717] hover:border-[#404040] hover:bg-[#262626]/50'
                     }`}
                   >
                     <div>
-                      <div className="text-sm font-semibold text-white">{style.name}</div>
-                      <div className="text-xs text-slate-400">{style.description}</div>
+                      <div className="text-sm font-medium text-[#F5F5F5]">{style.name}</div>
+                      <div className="text-xs text-[#A3A3A3]">{style.description}</div>
                     </div>
                     {selected && (
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400 text-slate-950">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#10A37F] text-white">
                         <Check className="h-3 w-3 stroke-[3]" />
                       </span>
                     )}
                   </button>
                 );
               })}
-              <p className="pt-1 font-mono text-[11px] text-slate-500">
-                Custom 3D/WebGL avatar uploads reserved for future phase expansion.
+              <p className="pt-1 text-[11px] text-[#737373]">
+                Select the visual presence rendered in the chat greeting and loading indicator.
               </p>
             </div>
           </div>
         </section>
 
         {/* AI Memory & Personalization */}
-        <section className="glass-panel rounded-2xl p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <Brain className="h-4 w-4 text-cyan-400" />
-              <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+              <Brain className="h-4 w-4 text-[#10A37F]" />
+              <h2 className="text-base font-semibold text-[#F5F5F5]">
                 AI Memory & Personalization
               </h2>
             </div>
@@ -486,7 +486,7 @@ export default function Settings() {
             <button
               type="button"
               onClick={() => navigate('/memory')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/12 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:border-cyan-300 hover:bg-cyan-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#10A37F]/40 bg-[#10A37F]/15 px-3 py-1.5 text-xs font-medium text-[#10A37F] transition hover:bg-[#10A37F]/25"
             >
               <span>Manage Individual Memories</span>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -494,10 +494,10 @@ export default function Settings() {
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">Enable AI Memory</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-medium text-[#F5F5F5]">Enable AI Memory</div>
+                <div className="text-xs text-[#A3A3A3]">
                   Allow {settings.assistantName} to recall relevant long-term preferences and project facts during chat.
                 </div>
               </div>
@@ -510,8 +510,8 @@ export default function Settings() {
                 }
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors ${
                   settings.memoryEnabled !== false
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -522,10 +522,10 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">Automatic Memory Detection</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-medium text-[#F5F5F5]">Automatic Memory Detection</div>
+                <div className="text-xs text-[#A3A3A3]">
                   Automatically detect durable facts and preferences after completed chat exchanges.
                 </div>
               </div>
@@ -539,8 +539,8 @@ export default function Settings() {
                 }
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                   settings.autoExtractMemory !== false && settings.memoryEnabled !== false
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -553,10 +553,10 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">Review Memories Before Saving</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-medium text-[#F5F5F5]">Review Memories Before Saving</div>
+                <div className="text-xs text-[#A3A3A3]">
                   Show suggested memories in chat for manual approval before storing them in MongoDB.
                 </div>
               </div>
@@ -574,8 +574,8 @@ export default function Settings() {
                   settings.reviewMemoriesBeforeSaving &&
                   settings.memoryEnabled !== false &&
                   settings.autoExtractMemory !== false
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -590,10 +590,10 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/20 bg-rose-500/5 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EF4444]/30 bg-[#EF4444]/8 px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-rose-100">Clear All Memories</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-medium text-red-100">Clear All Memories</div>
+                <div className="text-xs text-[#A3A3A3]">
                   Permanently wipe every stored long-term memory associated with your account.
                 </div>
               </div>
@@ -602,7 +602,7 @@ export default function Settings() {
                 <button
                   type="button"
                   onClick={() => setConfirmClearMemories(true)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/15 px-3.5 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/15 px-3.5 py-2 text-xs font-medium text-red-200 transition hover:bg-[#EF4444]/25"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>Clear All Memories</span>
@@ -613,7 +613,7 @@ export default function Settings() {
                     type="button"
                     onClick={() => setConfirmClearMemories(false)}
                     disabled={isClearingMemories}
-                    className="rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/5"
+                    className="rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5]"
                   >
                     Cancel
                   </button>
@@ -621,7 +621,7 @@ export default function Settings() {
                     type="button"
                     onClick={handleClearAllMemories}
                     disabled={isClearingMemories}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/60 bg-rose-500/30 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-500/45 disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#EF4444] px-3 py-1.5 text-xs font-medium text-white hover:bg-red-600 disabled:opacity-50"
                   >
                     {isClearingMemories && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                     <span>Confirm Erase</span>
@@ -631,7 +631,7 @@ export default function Settings() {
             </div>
 
             {memoryActionMessage && (
-              <div className="rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2.5 text-xs text-cyan-100">
+              <div className="rounded-xl border border-[#10A37F]/35 bg-[#10A37F]/10 px-3.5 py-2.5 text-xs text-[#F5F5F5]">
                 {memoryActionMessage}
               </div>
             )}
@@ -639,19 +639,19 @@ export default function Settings() {
         </section>
 
         {/* Notifications & Proactive Preferences */}
-        <section className="glass-panel rounded-2xl p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-2.5">
-            <Bell className="h-4 w-4 text-cyan-400" />
-            <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+            <Bell className="h-4 w-4 text-[#10A37F]" />
+            <h2 className="text-base font-semibold text-[#F5F5F5]">
               Notifications & Proactive Alerts
             </h2>
           </div>
 
           <div className="space-y-3">
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">In-App Notification Center</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-medium text-[#F5F5F5]">In-App Notification Center</div>
+                <div className="text-xs text-[#A3A3A3]">
                   Receive real-time reminder alerts and proactive updates in your workspace.
                 </div>
               </div>
@@ -664,8 +664,8 @@ export default function Settings() {
                 }
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors ${
                   settings.notificationsEnabled !== false
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -676,11 +676,11 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">Toast Popups</div>
-                <div className="text-xs text-slate-400">
-                  Display temporary floating HUD alerts when reminders or plans update.
+                <div className="text-sm font-medium text-[#F5F5F5]">Toast Popups</div>
+                <div className="text-xs text-[#A3A3A3]">
+                  Display temporary floating alerts when reminders or plans update.
                 </div>
               </div>
               <button
@@ -694,8 +694,8 @@ export default function Settings() {
                 }
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors ${
                   settings.toastNotificationsEnabled !== false
-                    ? 'border-cyan-300/60 bg-cyan-500/80'
-                    : 'border-white/15 bg-slate-800'
+                    ? 'border-[#10A37F] bg-[#10A37F]'
+                    : 'border-[#303030] bg-[#262626]'
                 }`}
               >
                 <span
@@ -706,11 +706,11 @@ export default function Settings() {
               </button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">Browser Desktop Notifications</div>
-                <div className="text-xs text-slate-400">
-                  Permission status: <span className="font-mono text-cyan-300">{browserNotifPermission}</span>
+                <div className="text-sm font-medium text-[#F5F5F5]">Browser Desktop Notifications</div>
+                <div className="text-xs text-[#A3A3A3]">
+                  Permission status: <span className="font-mono text-[#10A37F]">{browserNotifPermission}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -718,7 +718,7 @@ export default function Settings() {
                   <button
                     type="button"
                     onClick={requestBrowserNotifications}
-                    className="rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25"
+                    className="rounded-lg border border-[#10A37F]/40 bg-[#10A37F]/15 px-3 py-1.5 text-xs font-medium text-[#10A37F] hover:bg-[#10A37F]/25"
                   >
                     Allow Permission
                   </button>
@@ -735,8 +735,8 @@ export default function Settings() {
                   }
                   className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                     settings.browserNotificationsEnabled && browserNotifPermission === 'granted'
-                      ? 'border-cyan-300/60 bg-cyan-500/80'
-                      : 'border-white/15 bg-slate-800'
+                      ? 'border-[#10A37F] bg-[#10A37F]'
+                      : 'border-[#303030] bg-[#262626]'
                   }`}
                 >
                   <span
@@ -750,17 +750,17 @@ export default function Settings() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
               <div>
-                <div className="text-sm font-medium text-slate-100">Default Scheduling Timezone</div>
-                <div className="text-xs text-slate-400">
+                <div className="text-sm font-medium text-[#F5F5F5]">Default Scheduling Timezone</div>
+                <div className="text-xs text-[#A3A3A3]">
                   Used for reminders, daily planner schedules, and analytics grouping.
                 </div>
               </div>
               <select
                 value={settings.defaultTimezone || 'Asia/Kolkata'}
                 onChange={(e) => updateSettings({ defaultTimezone: e.target.value })}
-                className="rounded-xl border border-cyan-400/25 bg-slate-900 px-3 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                className="rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
               >
                 <option value="Asia/Kolkata">Asia/Kolkata (IST)</option>
                 <option value="UTC">UTC</option>
@@ -774,11 +774,11 @@ export default function Settings() {
         </section>
 
         {/* Theme Preferences */}
-        <section className="glass-panel rounded-2xl p-5 sm:p-6">
+        <section className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-2.5">
-            <Palette className="h-4 w-4 text-cyan-400" />
-            <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
-              HUD Theme Preferences
+            <Palette className="h-4 w-4 text-[#10A37F]" />
+            <h2 className="text-base font-semibold text-[#F5F5F5]">
+              Workspace Theme Preferences
             </h2>
           </div>
 
@@ -792,30 +792,30 @@ export default function Settings() {
                   onClick={() => updateSettings({ themeAccent: accent.id })}
                   className={`flex items-center justify-between rounded-xl border px-4 py-3 text-left transition ${
                     selected
-                      ? 'border-cyan-400/60 bg-cyan-500/12'
-                      : 'border-white/10 bg-slate-950/50 hover:border-white/25'
+                      ? 'border-[#10A37F]/70 bg-[#10A37F]/12'
+                      : 'border-[#303030] bg-[#171717] hover:border-[#404040]'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <span
-                      className="h-5 w-5 rounded-full border border-white/25 shadow-md"
+                      className="h-5 w-5 rounded-full border border-white/20"
                       style={{
                         background: `linear-gradient(135deg, ${accent.primary}, ${accent.secondary})`,
                       }}
                     />
-                    <span className="text-sm font-medium text-slate-100">{accent.name}</span>
+                    <span className="text-sm font-medium text-[#F5F5F5]">{accent.name}</span>
                   </div>
-                  {selected && <Check className="h-4 w-4 text-cyan-300" />}
+                  {selected && <Check className="h-4 w-4 text-[#10A37F]" />}
                 </button>
               );
             })}
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 bg-slate-950/50 px-4 py-3">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-[#303030] bg-[#171717] px-4 py-3">
             <div>
-              <div className="text-sm font-medium text-slate-100">Holographic HUD Grid</div>
-              <div className="text-xs text-slate-400">
-                Toggle subtle tactical coordinate grid lines in the workspace background.
+              <div className="text-sm font-medium text-[#F5F5F5]">Subtle Surface Dot Grid</div>
+              <div className="text-xs text-[#A3A3A3]">
+                Toggle subtle background dot matrix texture across workspace panels.
               </div>
             </div>
             <button
@@ -825,8 +825,8 @@ export default function Settings() {
               onClick={() => updateSettings({ showHudGrid: !settings.showHudGrid })}
               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border transition-colors ${
                 settings.showHudGrid
-                  ? 'border-cyan-300/60 bg-cyan-500/80'
-                  : 'border-white/15 bg-slate-800'
+                  ? 'border-[#10A37F] bg-[#10A37F]'
+                  : 'border-[#303030] bg-[#262626]'
               }`}
             >
               <span

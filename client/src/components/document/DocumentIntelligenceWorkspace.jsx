@@ -471,9 +471,9 @@ export default function DocumentIntelligenceWorkspace() {
   return (
     <div className="space-y-5">
       {error && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-500/35 bg-rose-500/12 px-4 py-3 text-xs text-rose-100">
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-3 text-xs text-red-100">
           <span className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
             <span>{error}</span>
           </span>
           <button type="button" onClick={() => setError('')} aria-label="Dismiss document error">
@@ -502,19 +502,19 @@ export default function DocumentIntelligenceWorkspace() {
 
         {/* Right: Unified 5-Tab Document Workspace (8 cols) */}
         <div className="min-w-0 lg:col-span-8">
-          <div className="glass-panel rounded-2xl border border-cyan-400/20 p-5 space-y-4">
+          <div className="space-y-4 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
             {isLoadingDoc ? (
-              <div className="flex items-center justify-center py-20 text-xs text-slate-300">
-                <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-cyan-400" />
+              <div className="flex items-center justify-center py-20 text-xs text-[#A3A3A3]">
+                <Loader2 className="mr-2.5 h-5 w-5 animate-spin text-[#10A37F]" />
                 Loading document intelligence workspace...
               </div>
             ) : !selectedDoc ? (
-              <div className="py-16 text-center space-y-2.5">
-                <FileText className="mx-auto h-10 w-10 text-cyan-400/50" />
-                <h2 className="font-display text-lg font-bold text-white uppercase">
+              <div className="space-y-2.5 py-16 text-center">
+                <FileText className="mx-auto h-10 w-10 text-[#10A37F]/70" />
+                <h2 className="text-lg font-semibold text-[#F5F5F5]">
                   Document Intelligence Workspace
                 </h2>
-                <p className="mx-auto max-w-md text-xs leading-relaxed text-slate-400">
+                <p className="mx-auto max-w-md text-xs leading-relaxed text-[#A3A3A3]">
                   Upload a PDF, DOCX, or TXT document or choose an existing item from your Document
                   Library to run OCR, generate AI summaries, ask grounded questions, and extract
                   structured records.
@@ -523,14 +523,14 @@ export default function DocumentIntelligenceWorkspace() {
             ) : (
               <>
                 {/* Selected Document Header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#303030] pb-3.5">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded border border-blue-400/35 bg-blue-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-blue-200">
+                      <span className="rounded border border-[#303030] bg-[#262626] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#F5F5F5]">
                         {selectedDoc.fileType}
                       </span>
                       <DocumentStatusBadge value={selectedDoc.processingStatus} />
-                      <h2 className="truncate font-display text-lg font-bold text-white">
+                      <h2 className="truncate text-lg font-semibold text-[#F5F5F5]">
                         {selectedDoc.fileName}
                       </h2>
                     </div>
@@ -541,7 +541,7 @@ export default function DocumentIntelligenceWorkspace() {
                 <div
                   role="tablist"
                   aria-label="Document workspace sections"
-                  className="jarvis-scroll flex gap-1.5 overflow-x-auto rounded-xl border border-white/10 bg-slate-950/70 p-1"
+                  className="jarvis-scroll flex gap-1.5 overflow-x-auto rounded-xl border border-[#303030] bg-[#171717] p-1"
                 >
                   {WORKSPACE_TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -555,8 +555,8 @@ export default function DocumentIntelligenceWorkspace() {
                         onClick={() => setActiveTab(tab.id)}
                         className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-[11px] transition ${
                           isActive
-                            ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                            : 'text-slate-400 hover:text-white'
+                            ? 'bg-[#262626] font-semibold text-[#10A37F]'
+                            : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
                         }`}
                       >
                         <Icon className="h-3.5 w-3.5" />

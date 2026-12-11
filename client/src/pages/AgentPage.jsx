@@ -363,16 +363,16 @@ export default function AgentPage() {
         className="mx-auto max-w-6xl space-y-6 pb-8"
       >
         {/* Header Banner */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
               Autonomous Orchestration Engine
             </div>
-            <h1 className="mt-1 flex items-center gap-2.5 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
-              <Bot className="h-6 w-6 text-cyan-400" />
+            <h1 className="mt-1 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+              <Bot className="h-6 w-6 text-[#10A37F]" />
               <span>Agent Workspace</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+            <p className="mt-1 text-xs text-[#A3A3A3] sm:text-sm">
               Plan and execute multi-step desktop, workspace file, Git/npm command, and Playwright workflows with strict permission gates.
             </p>
           </div>
@@ -382,14 +382,14 @@ export default function AgentPage() {
               <button
                 type="button"
                 onClick={stopSpeaking}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 py-2 text-xs font-medium text-amber-200 transition hover:bg-[#F59E0B]/25"
               >
                 <VolumeX className="h-3.5 w-3.5" />
                 <span>Stop Voice</span>
               </button>
             )}
             {capabilities && (
-              <div className="rounded-xl border border-cyan-400/20 bg-slate-900/70 px-3 py-1.5 font-mono text-[11px] text-cyan-200">
+              <div className="rounded-xl border border-[#303030] bg-[#1E1E1E] px-3 py-1.5 font-mono text-[11px] text-[#A3A3A3]">
                 {capabilities.applications?.filter((a) => a.available).length || 0} Apps ·{' '}
                 {capabilities.commands?.length || 0} Commands
               </div>
@@ -403,13 +403,13 @@ export default function AgentPage() {
             e.preventDefault();
             submitAgentPrompt(prompt, 'TEXT');
           }}
-          className="glass-panel rounded-2xl border border-cyan-400/25 p-5"
+          className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5"
         >
-          <label className="mb-2 flex items-center justify-between font-mono text-[11px] tracking-wider text-cyan-300 uppercase">
+          <label className="mb-2 flex items-center justify-between text-xs font-medium text-[#10A37F]">
             <span>New Autonomous Objective</span>
             {isListeningVoice && (
-              <span className="flex items-center gap-1.5 text-rose-300">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+              <span className="flex items-center gap-1.5 text-[#EF4444]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-[#EF4444]" />
                 Listening...
               </span>
             )}
@@ -421,17 +421,17 @@ export default function AgentPage() {
               value={isListeningVoice && voiceTranscript ? voiceTranscript : prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder='e.g. "Jarvis, create folder demo-app and check Git status"'
-              className="min-w-0 flex-1 rounded-xl border border-cyan-400/20 bg-slate-950/85 px-4 py-3 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="min-w-0 flex-1 rounded-xl border border-[#303030] bg-[#171717] px-4 py-3 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
             />
             <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={toggleVoiceCommand}
                 title={isListeningVoice ? 'Stop listening' : 'Voice agent command'}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-3 text-xs font-semibold transition ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 py-3 text-xs font-medium transition ${
                   isListeningVoice
-                    ? 'border-rose-400/60 bg-rose-500/20 text-rose-100'
-                    : 'border-cyan-400/30 bg-slate-900/70 text-cyan-200 hover:border-cyan-400/60 hover:bg-cyan-500/15'
+                    ? 'border-[#EF4444]/60 bg-[#EF4444]/20 text-red-100'
+                    : 'border-[#303030] bg-[#262626] text-[#A3A3A3] hover:text-[#F5F5F5]'
                 }`}
               >
                 {isListeningVoice ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -441,7 +441,7 @@ export default function AgentPage() {
               <button
                 type="submit"
                 disabled={isSubmitting || !prompt.trim()}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-5 py-3 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30 disabled:opacity-45"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10A37F] px-5 py-3 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:opacity-45"
               >
                 {isSubmitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -459,9 +459,9 @@ export default function AgentPage() {
                 key={sample}
                 type="button"
                 onClick={() => setPrompt(sample)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-slate-950/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/35 hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] text-[#A3A3A3] transition hover:border-[#10A37F]/50 hover:text-[#F5F5F5]"
               >
-                <Terminal className="h-3 w-3 text-cyan-400" />
+                <Terminal className="h-3 w-3 text-[#10A37F]" />
                 <span>{sample}</span>
               </button>
             ))}
@@ -469,9 +469,9 @@ export default function AgentPage() {
         </form>
 
         {error && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-500/35 bg-rose-500/12 px-4 py-3 text-xs text-rose-100">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-3 text-xs text-red-100">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
               <span>{error}</span>
             </div>
             <button type="button" onClick={() => setError('')} aria-label="Dismiss error">
@@ -485,23 +485,23 @@ export default function AgentPage() {
           {/* Active Task Timeline (Left/Main 8 cols) */}
           <div className="space-y-4 lg:col-span-8">
             {isLoading ? (
-              <div className="glass-panel flex items-center justify-center rounded-2xl p-12">
-                <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
+              <div className="flex items-center justify-center rounded-2xl border border-[#303030] bg-[#1E1E1E] p-12">
+                <Loader2 className="h-7 w-7 animate-spin text-[#10A37F]" />
               </div>
             ) : !selectedTask ? (
-              <div className="glass-panel flex flex-col items-center justify-center rounded-2xl px-6 py-14 text-center">
-                <Cpu className="h-10 w-10 text-cyan-400/70" />
-                <h2 className="mt-3 font-display text-lg font-semibold text-white uppercase">
+              <div className="flex flex-col items-center justify-center rounded-2xl border border-[#303030] bg-[#1E1E1E] px-6 py-14 text-center">
+                <Cpu className="h-10 w-10 text-[#10A37F]" />
+                <h2 className="mt-3 text-lg font-semibold text-[#F5F5F5]">
                   No Agent Missions Selected
                 </h2>
-                <p className="mt-1 max-w-md text-xs text-slate-400 sm:text-sm">
+                <p className="mt-1 max-w-md text-xs text-[#A3A3A3] sm:text-sm">
                   Describe a multi-step file, application, developer command, or Playwright browser objective above to deploy Jarvis.
                 </p>
               </div>
             ) : (
-              <div className="glass-panel rounded-2xl border border-cyan-400/20 p-5 sm:p-6">
+              <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
                 {/* Task Header */}
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#303030] pb-4">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <span
@@ -511,18 +511,18 @@ export default function AgentPage() {
                       >
                         {selectedTask.status}
                       </span>
-                      <span className="rounded-full border border-white/10 bg-slate-900/70 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded-full border border-[#303030] bg-[#262626] px-2 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
                         {selectedTask.metadata?.source || 'TEXT'}
                       </span>
-                      <span className="font-mono text-[11px] text-slate-400">
+                      <span className="font-mono text-[11px] text-[#737373]">
                         {formatMessageTime(selectedTask.createdAt)}
                       </span>
                     </div>
-                    <h2 className="mt-2 text-base font-semibold text-white sm:text-lg">
+                    <h2 className="mt-2 text-base font-semibold text-[#F5F5F5] sm:text-lg">
                       {selectedTask.description}
                     </h2>
                     {selectedTask.plan?.summary && (
-                      <p className="mt-1 text-xs text-slate-400">{selectedTask.plan.summary}</p>
+                      <p className="mt-1 text-xs text-[#A3A3A3]">{selectedTask.plan.summary}</p>
                     )}
                   </div>
 
@@ -531,7 +531,7 @@ export default function AgentPage() {
                       type="button"
                       onClick={handleCancelTask}
                       disabled={actionBusy}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-rose-400/45 bg-rose-500/15 px-3 py-1.5 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/25 disabled:opacity-50"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#EF4444]/45 bg-[#EF4444]/15 px-3 py-1.5 text-xs font-medium text-red-100 transition hover:bg-[#EF4444]/25 disabled:opacity-50"
                     >
                       <Square className="h-3.5 w-3.5" />
                       <span>Cancel Task</span>
@@ -541,27 +541,27 @@ export default function AgentPage() {
 
                 {/* Memory Context Used */}
                 {selectedTask.plan?.memoryContextUsed?.length > 0 && (
-                  <div className="mt-4 rounded-xl border border-cyan-400/15 bg-cyan-500/6 px-3.5 py-2.5 text-xs text-cyan-100">
-                    <div className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
+                  <div className="mt-4 rounded-xl border border-[#10A37F]/30 bg-[#10A37F]/10 px-3.5 py-2.5 text-xs text-[#F5F5F5]">
+                    <div className="font-mono text-[10px] tracking-wider text-[#10A37F] uppercase">
                       Personalized with Phase 4 Memory
                     </div>
-                    <div className="mt-1 text-[11px] text-slate-300">
-                      Workspace: <code className="text-cyan-200">{selectedTask.metadata?.preferredWorkspaceUsed}</code>
+                    <div className="mt-1 text-[11px] text-[#A3A3A3]">
+                      Workspace: <code className="text-[#F5F5F5]">{selectedTask.metadata?.preferredWorkspaceUsed}</code>
                     </div>
                   </div>
                 )}
 
                 {/* Global Error Banner */}
                 {selectedTask.error?.message && (
-                  <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-400/40 bg-rose-500/12 px-3.5 py-2.5 text-xs text-rose-100">
-                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+                  <div className="mt-4 flex items-start gap-2 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-3.5 py-2.5 text-xs text-red-100">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
                     <span>{selectedTask.error.message}</span>
                   </div>
                 )}
 
                 {/* Step Timeline */}
                 <div className="mt-5 space-y-3">
-                  <div className="font-mono text-[11px] tracking-wider text-slate-400 uppercase">
+                  <div className="font-mono text-[11px] tracking-wider text-[#A3A3A3] uppercase">
                     Execution Timeline ({selectedTask.steps?.length || 0} steps)
                   </div>
 
@@ -574,22 +574,22 @@ export default function AgentPage() {
                         key={step.stepIndex}
                         className={`rounded-xl border p-4 transition ${
                           isWaitingApproval
-                            ? 'border-amber-400/50 bg-amber-500/8'
-                            : 'border-white/10 bg-slate-950/65'
+                            ? 'border-[#F59E0B]/50 bg-[#F59E0B]/8'
+                            : 'border-[#303030] bg-[#171717]'
                         }`}
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5">
                             {renderStepStatusIcon(step.status)}
-                            <span className="font-mono text-xs text-slate-400">
+                            <span className="font-mono text-xs text-[#737373]">
                               #{step.stepIndex + 1}
                             </span>
-                            <span className="text-sm font-semibold text-white">{step.title}</span>
+                            <span className="text-sm font-semibold text-[#F5F5F5]">{step.title}</span>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-cyan-200">
-                              <Wrench className="h-2.5 w-2.5" />
+                            <span className="inline-flex items-center gap-1 rounded-md border border-[#303030] bg-[#262626] px-2 py-0.5 font-mono text-[10px] text-[#F5F5F5]">
+                              <Wrench className="h-2.5 w-2.5 text-[#10A37F]" />
                               {step.toolName}
                             </span>
                             <span
@@ -602,23 +602,23 @@ export default function AgentPage() {
                         </div>
 
                         {step.arguments && Object.keys(step.arguments).length > 0 && (
-                          <pre className="jarvis-scroll mt-2.5 overflow-x-auto rounded-lg border border-white/8 bg-black/45 p-2.5 font-mono text-[11px] text-slate-300">
+                          <pre className="jarvis-scroll mt-2.5 overflow-x-auto rounded-lg border border-[#303030] bg-[#111111] p-2.5 font-mono text-[11px] text-[#A3A3A3]">
                             {JSON.stringify(step.arguments, null, 2)}
                           </pre>
                         )}
 
                         {step.error && (
-                          <div className="mt-2.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs text-rose-200">
+                          <div className="mt-2.5 rounded-lg border border-[#EF4444]/35 bg-[#EF4444]/10 px-3 py-2 text-xs text-red-200">
                             {step.error}
                           </div>
                         )}
 
                         {step.result && !step.error && (
-                          <div className="mt-2.5 rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-2.5">
-                            <div className="font-mono text-[10px] text-emerald-300 uppercase">
+                          <div className="mt-2.5 rounded-lg border border-[#10A37F]/25 bg-[#10A37F]/8 p-2.5">
+                            <div className="font-mono text-[10px] text-[#10A37F] uppercase">
                               Output
                             </div>
-                            <pre className="jarvis-scroll mt-1 max-h-40 overflow-auto font-mono text-[11px] text-slate-200">
+                            <pre className="jarvis-scroll mt-1 max-h-40 overflow-auto font-mono text-[11px] text-[#F5F5F5]">
                               {typeof step.result.stdout === 'string' && step.result.stdout
                                 ? step.result.stdout
                                 : JSON.stringify(step.result, null, 2)}
@@ -628,12 +628,12 @@ export default function AgentPage() {
 
                         {/* Trusted Human Approval Card */}
                         {isWaitingApproval && (
-                          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-400/40 bg-slate-950/90 px-4 py-3">
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#F59E0B]/40 bg-[#1E1E1E] px-4 py-3">
                             <div>
-                              <div className="font-mono text-[11px] font-semibold text-amber-300 uppercase">
+                              <div className="font-mono text-[11px] font-semibold text-[#F59E0B] uppercase">
                                 Permission Required · {step.riskLevel}
                               </div>
-                              <p className="mt-0.5 text-xs text-slate-300">
+                              <p className="mt-0.5 text-xs text-[#A3A3A3]">
                                 {step.approvalReason ||
                                   'This operation modifies state and requires explicit approval.'}
                               </p>
@@ -643,7 +643,7 @@ export default function AgentPage() {
                                 type="button"
                                 disabled={actionBusy}
                                 onClick={() => handleRejectStep(step.stepIndex)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/5 disabled:opacity-50"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5] disabled:opacity-50"
                               >
                                 <X className="h-3.5 w-3.5" />
                                 <span>Reject</span>
@@ -652,7 +652,7 @@ export default function AgentPage() {
                                 type="button"
                                 disabled={actionBusy}
                                 onClick={() => handleApproveStep(step.stepIndex)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-amber-400/60 bg-amber-500/25 px-3.5 py-1.5 text-xs font-semibold text-amber-100 hover:bg-amber-500/35 disabled:opacity-50"
+                                className="inline-flex items-center gap-1 rounded-lg bg-[#F59E0B] px-3.5 py-1.5 text-xs font-medium text-black hover:brightness-110 disabled:opacity-50"
                               >
                                 <Check className="h-3.5 w-3.5" />
                                 <span>Approve & Execute</span>
@@ -667,11 +667,11 @@ export default function AgentPage() {
 
                 {/* Final Results Panel */}
                 {selectedTask.status === 'COMPLETED' && selectedTask.results?.finalOutput && (
-                  <div className="mt-5 rounded-xl border border-emerald-400/30 bg-emerald-500/8 p-4">
-                    <div className="font-mono text-[11px] font-semibold tracking-wider text-emerald-300 uppercase">
+                  <div className="mt-5 rounded-xl border border-[#10A37F]/35 bg-[#10A37F]/10 p-4">
+                    <div className="font-mono text-[11px] font-semibold tracking-wider text-[#10A37F] uppercase">
                       Mission Summary
                     </div>
-                    <pre className="mt-1.5 whitespace-pre-wrap font-mono text-xs leading-relaxed text-emerald-100">
+                    <pre className="mt-1.5 whitespace-pre-wrap font-mono text-xs leading-relaxed text-[#F5F5F5]">
                       {selectedTask.results.finalOutput}
                     </pre>
                   </div>
@@ -682,16 +682,16 @@ export default function AgentPage() {
 
           {/* Right Panel: Execution History (4 cols) */}
           <div className="space-y-4 lg:col-span-4">
-            <div className="glass-panel rounded-2xl border border-cyan-400/15 p-4">
+            <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
               <div className="mb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2 font-display text-sm font-semibold tracking-wider text-white uppercase">
-                  <History className="h-4 w-4 text-cyan-400" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F5F5]">
+                  <History className="h-4 w-4 text-[#10A37F]" />
                   <span>Execution History</span>
                 </div>
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-slate-950 px-2 py-1 font-mono text-[10px] text-slate-200 focus:border-cyan-400 focus:outline-none"
+                  className="rounded-lg border border-[#303030] bg-[#262626] px-2 py-1 font-mono text-[10px] text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                 >
                   <option value="ALL">ALL</option>
                   <option value="COMPLETED">COMPLETED</option>
@@ -703,7 +703,7 @@ export default function AgentPage() {
               </div>
 
               {tasks.length === 0 ? (
-                <p className="py-6 text-center text-xs text-slate-500">
+                <p className="py-6 text-center text-xs text-[#737373]">
                   No agent missions recorded yet.
                 </p>
               ) : (
@@ -717,8 +717,8 @@ export default function AgentPage() {
                         onClick={() => handleSelectTask(task)}
                         className={`w-full rounded-xl border p-3 text-left transition ${
                           isSelected
-                            ? 'border-cyan-400/55 bg-cyan-500/14'
-                            : 'border-white/8 bg-slate-950/60 hover:border-cyan-400/30'
+                            ? 'border-[#10A37F]/70 bg-[#10A37F]/12'
+                            : 'border-[#303030] bg-[#171717] hover:border-[#404040]'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
@@ -729,14 +729,14 @@ export default function AgentPage() {
                           >
                             {task.status}
                           </span>
-                          <span className="font-mono text-[10px] text-slate-500">
+                          <span className="font-mono text-[10px] text-[#737373]">
                             {formatMessageTime(task.createdAt)}
                           </span>
                         </div>
-                        <p className="mt-1.5 line-clamp-2 text-xs font-medium text-slate-100">
+                        <p className="mt-1.5 line-clamp-2 text-xs font-medium text-[#F5F5F5]">
                           {task.description}
                         </p>
-                        <div className="mt-1.5 font-mono text-[10px] text-slate-400">
+                        <div className="mt-1.5 font-mono text-[10px] text-[#A3A3A3]">
                           {task.steps?.length || 0} step(s)
                         </div>
                       </button>

@@ -17,15 +17,15 @@ import { createTask, deleteTask, fetchTasks, updateTask } from '../services/task
 import { formatDateTime } from '../utils/dateFormatter';
 
 const PRIORITY_STYLES = {
-  HIGH: 'border-rose-400/40 bg-rose-500/15 text-rose-200',
-  MEDIUM: 'border-amber-400/40 bg-amber-500/12 text-amber-200',
-  LOW: 'border-sky-400/35 bg-sky-500/12 text-sky-200',
+  HIGH: 'border-[#EF4444]/40 bg-[#EF4444]/12 text-red-200',
+  MEDIUM: 'border-[#F59E0B]/40 bg-[#F59E0B]/12 text-amber-200',
+  LOW: 'border-[#303030] bg-[#262626] text-[#A3A3A3]',
 };
 
 const STATUS_STYLES = {
-  COMPLETED: 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200',
-  IN_PROGRESS: 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200',
-  PENDING: 'border-slate-400/30 bg-slate-500/12 text-slate-300',
+  COMPLETED: 'border-[#10A37F]/40 bg-[#10A37F]/12 text-[#10A37F]',
+  IN_PROGRESS: 'border-[#F59E0B]/40 bg-[#F59E0B]/12 text-amber-200',
+  PENDING: 'border-[#303030] bg-[#262626] text-[#A3A3A3]',
 };
 
 function toDateInputValue(iso) {
@@ -210,15 +210,15 @@ export default function TasksPage() {
         className="mx-auto max-w-5xl space-y-6 pb-8"
       >
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
               Operations & Reminders
             </div>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
               Task Management
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#A3A3A3]">
               Manage your personal tasks or ask J.A.R.V.I.S. to create and update them via chat.
             </p>
           </div>
@@ -226,34 +226,34 @@ export default function TasksPage() {
           <button
             type="button"
             onClick={() => setShowCreateForm((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-cyan-500/20 to-blue-600/25 px-4 py-2 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(0,229,255,0.16)] transition hover:border-cyan-300/65 hover:brightness-110"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
           >
-            <Plus className="h-4 w-4 text-cyan-300" />
+            <Plus className="h-4 w-4" />
             {showCreateForm ? 'Close Form' : 'New Task'}
           </button>
         </div>
 
         {/* Summary Cards */}
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <div className="glass-panel-subtle rounded-2xl p-4">
-            <div className="font-mono text-[11px] tracking-wider text-slate-400 uppercase">
+          <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+            <div className="text-xs font-medium text-[#A3A3A3]">
               Total Tasks
             </div>
-            <div className="mt-1 font-display text-3xl font-bold text-white">{summary.total}</div>
+            <div className="mt-1 text-3xl font-semibold text-[#F5F5F5]">{summary.total}</div>
           </div>
-          <div className="glass-panel-subtle rounded-2xl p-4">
-            <div className="font-mono text-[11px] tracking-wider text-amber-300/85 uppercase">
+          <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+            <div className="text-xs font-medium text-[#F59E0B]">
               Pending & Active
             </div>
-            <div className="mt-1 font-display text-3xl font-bold text-amber-200">
+            <div className="mt-1 text-3xl font-semibold text-[#F5F5F5]">
               {summary.pending + summary.inProgress}
             </div>
           </div>
-          <div className="glass-panel-subtle rounded-2xl p-4">
-            <div className="font-mono text-[11px] tracking-wider text-emerald-300/85 uppercase">
+          <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+            <div className="text-xs font-medium text-[#10A37F]">
               Completed
             </div>
-            <div className="mt-1 font-display text-3xl font-bold text-emerald-200">
+            <div className="mt-1 text-3xl font-semibold text-[#F5F5F5]">
               {summary.completed}
             </div>
           </div>
@@ -262,13 +262,13 @@ export default function TasksPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-start justify-between gap-3 rounded-xl border border-rose-400/35 bg-rose-500/12 px-4 py-2.5 text-xs text-rose-200"
+            className="flex items-start justify-between gap-3 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-2.5 text-xs text-red-200"
           >
             <div className="flex items-start gap-2">
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#EF4444]" />
               <span>{error}</span>
             </div>
-            <button type="button" onClick={() => setError('')} className="text-rose-300 hover:text-white">
+            <button type="button" onClick={() => setError('')} className="text-red-300 hover:text-white">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -276,15 +276,15 @@ export default function TasksPage() {
 
         {/* Create Task Form */}
         {showCreateForm && (
-          <form onSubmit={handleCreate} className="glass-panel space-y-4 rounded-2xl p-5">
-            <h2 className="font-display text-lg font-semibold tracking-wider text-white uppercase">
+          <form onSubmit={handleCreate} className="space-y-4 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
+            <h2 className="text-base font-semibold text-[#F5F5F5]">
               Create New Task
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label
                   htmlFor="new-task-title"
-                  className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
+                  className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
                 >
                   Title
                 </label>
@@ -295,14 +295,14 @@ export default function TasksPage() {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="Complete DSA practice..."
-                  className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder:text-[#737373] transition focus:border-[#10A37F] focus:outline-none"
                 />
               </div>
 
               <div className="sm:col-span-2">
                 <label
                   htmlFor="new-task-desc"
-                  className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
+                  className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
                 >
                   Description (Optional)
                 </label>
@@ -313,14 +313,14 @@ export default function TasksPage() {
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
                   placeholder="Add notes or checklist details..."
-                  className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/70 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-600 focus:border-cyan-400/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2 text-sm text-[#F5F5F5] placeholder:text-[#737373] transition focus:border-[#10A37F] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="new-task-due"
-                  className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
+                  className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
                 >
                   Due Date
                 </label>
@@ -329,14 +329,14 @@ export default function TasksPage() {
                   type="date"
                   value={newDueDate}
                   onChange={(e) => setNewDueDate(e.target.value)}
-                  className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] transition focus:border-[#10A37F] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="new-task-priority"
-                  className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-300 uppercase"
+                  className="mb-1.5 block text-xs font-medium text-[#A3A3A3]"
                 >
                   Priority
                 </label>
@@ -344,7 +344,7 @@ export default function TasksPage() {
                   id="new-task-priority"
                   value={newPriority}
                   onChange={(e) => setNewPriority(e.target.value)}
-                  className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/70 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] transition focus:border-[#10A37F] focus:outline-none"
                 >
                   <option value="LOW">LOW</option>
                   <option value="MEDIUM">MEDIUM</option>
@@ -357,14 +357,14 @@ export default function TasksPage() {
               <button
                 type="button"
                 onClick={() => setShowCreateForm(false)}
-                className="rounded-xl border border-white/10 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-white/5"
+                className="rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs font-medium text-[#A3A3A3] hover:text-[#F5F5F5]"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isCreating}
-                className="rounded-xl border border-cyan-400/45 bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-xs font-semibold text-white hover:brightness-110 disabled:opacity-50"
+                className="rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white hover:bg-[#0E8F70] disabled:opacity-50"
               >
                 {isCreating ? 'Saving...' : 'Create Task'}
               </button>
@@ -373,13 +373,13 @@ export default function TasksPage() {
         )}
 
         {/* Filter & Sort Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-400/12 bg-slate-950/45 p-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <select
               aria-label="Filter by status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-xl border border-cyan-400/20 bg-slate-900/80 px-3 py-1.5 font-mono text-xs text-slate-200 focus:border-cyan-400/60 focus:outline-none"
+              className="rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
             >
               <option value="ALL">Status: All</option>
               <option value="PENDING">Pending</option>
@@ -391,7 +391,7 @@ export default function TasksPage() {
               aria-label="Filter by priority"
               value={priorityFilter}
               onChange={(e) => setPriorityFilter(e.target.value)}
-              className="rounded-xl border border-cyan-400/20 bg-slate-900/80 px-3 py-1.5 font-mono text-xs text-slate-200 focus:border-cyan-400/60 focus:outline-none"
+              className="rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
             >
               <option value="ALL">Priority: All</option>
               <option value="HIGH">High</option>
@@ -403,27 +403,27 @@ export default function TasksPage() {
           <button
             type="button"
             onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-slate-900/70 px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] transition hover:text-[#F5F5F5]"
           >
-            <Clock className="h-3.5 w-3.5 text-cyan-400" />
+            <Clock className="h-3.5 w-3.5 text-[#10A37F]" />
             Due Date: {sortOrder === 'asc' ? 'Earliest First' : 'Latest First'}
           </button>
         </div>
 
         {/* Task List */}
         {isLoading ? (
-          <div className="glass-panel rounded-2xl p-10 text-center font-mono text-xs text-slate-400">
+          <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-10 text-center text-xs text-[#A3A3A3]">
             Loading tasks from MongoDB...
           </div>
         ) : tasks.length === 0 ? (
-          <div className="glass-panel flex flex-col items-center justify-center rounded-2xl px-6 py-12 text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-300">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#303030] bg-[#1E1E1E] px-6 py-12 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#10A37F]">
               <ListChecks className="h-6 w-6" />
             </div>
-            <h2 className="mt-4 font-display text-xl font-semibold text-white uppercase">
+            <h2 className="mt-4 text-lg font-semibold text-[#F5F5F5]">
               No Tasks Found
             </h2>
-            <p className="mt-1.5 max-w-md text-sm text-slate-400">
+            <p className="mt-1.5 max-w-md text-sm text-[#A3A3A3]">
               Create a task above or ask J.A.R.V.I.S. in chat (e.g. &quot;Create a task to
               complete my DSA practice tomorrow&quot;).
             </p>
@@ -438,7 +438,7 @@ export default function TasksPage() {
               return (
                 <div
                   key={task.id}
-                  className="glass-panel-subtle rounded-2xl p-4 transition hover:border-cyan-400/35"
+                  className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4 transition hover:border-[#404040]"
                 >
                   {isEditing ? (
                     <div className="space-y-3">
@@ -446,7 +446,7 @@ export default function TasksPage() {
                         type="text"
                         value={editForm.title}
                         onChange={(e) => setEditForm((p) => ({ ...p, title: e.target.value }))}
-                        className="w-full rounded-xl border border-cyan-400/35 bg-slate-950 px-3 py-2 text-sm text-white focus:outline-none"
+                        className="w-full rounded-xl border border-[#10A37F] bg-[#171717] px-3 py-2 text-sm text-[#F5F5F5] focus:outline-none"
                       />
                       <textarea
                         rows={2}
@@ -455,7 +455,7 @@ export default function TasksPage() {
                           setEditForm((p) => ({ ...p, description: e.target.value }))
                         }
                         placeholder="Description..."
-                        className="w-full rounded-xl border border-cyan-400/25 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:outline-none"
+                        className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                       />
                       <div className="grid gap-3 sm:grid-cols-3">
                         <input
@@ -464,14 +464,14 @@ export default function TasksPage() {
                           onChange={(e) =>
                             setEditForm((p) => ({ ...p, dueDate: e.target.value }))
                           }
-                          className="rounded-xl border border-cyan-400/25 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:outline-none"
+                          className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:outline-none"
                         />
                         <select
                           value={editForm.priority}
                           onChange={(e) =>
                             setEditForm((p) => ({ ...p, priority: e.target.value }))
                           }
-                          className="rounded-xl border border-cyan-400/25 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:outline-none"
+                          className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:outline-none"
                         >
                           <option value="LOW">LOW</option>
                           <option value="MEDIUM">MEDIUM</option>
@@ -480,7 +480,7 @@ export default function TasksPage() {
                         <select
                           value={editForm.status}
                           onChange={(e) => setEditForm((p) => ({ ...p, status: e.target.value }))}
-                          className="rounded-xl border border-cyan-400/25 bg-slate-950 px-3 py-2 text-xs text-slate-200 focus:outline-none"
+                          className="rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:outline-none"
                         >
                           <option value="PENDING">PENDING</option>
                           <option value="IN_PROGRESS">IN_PROGRESS</option>
@@ -491,14 +491,14 @@ export default function TasksPage() {
                         <button
                           type="button"
                           onClick={() => setEditingId(null)}
-                          className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-300"
+                          className="rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3]"
                         >
                           Cancel
                         </button>
                         <button
                           type="button"
                           onClick={() => handleSaveEdit(task.id)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/45 bg-cyan-500/20 px-3 py-1.5 text-xs font-semibold text-cyan-100"
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#10A37F] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0E8F70]"
                         >
                           <Check className="h-3.5 w-3.5" />
                           Save
@@ -511,14 +511,14 @@ export default function TasksPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleComplete(task)}
-                          className="mt-0.5 shrink-0 text-cyan-300 transition hover:scale-110"
+                          className="mt-0.5 shrink-0 text-[#10A37F] transition hover:scale-110"
                           aria-label={isCompleted ? 'Mark task as pending' : 'Mark task completed'}
                           title={isCompleted ? 'Mark pending' : 'Mark completed'}
                         >
                           {isCompleted ? (
-                            <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                            <CheckCircle2 className="h-5 w-5 text-[#10A37F]" />
                           ) : (
-                            <Circle className="h-5 w-5 text-slate-400 hover:text-cyan-300" />
+                            <Circle className="h-5 w-5 text-[#737373] hover:text-[#10A37F]" />
                           )}
                         </button>
 
@@ -526,7 +526,7 @@ export default function TasksPage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <h3
                               className={`text-sm font-semibold ${
-                                isCompleted ? 'text-slate-400 line-through' : 'text-white'
+                                isCompleted ? 'text-[#737373] line-through' : 'text-[#F5F5F5]'
                               }`}
                             >
                               {task.title}
@@ -548,14 +548,14 @@ export default function TasksPage() {
                           </div>
 
                           {task.description && (
-                            <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                            <p className="mt-1 text-xs leading-relaxed text-[#A3A3A3]">
                               {task.description}
                             </p>
                           )}
 
-                          <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-[10px] text-slate-500">
+                          <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-[10px] text-[#737373]">
                             {task.dueDate && (
-                              <span className="inline-flex items-center gap-1 text-cyan-300/80">
+                              <span className="inline-flex items-center gap-1 text-[#10A37F]">
                                 <Calendar className="h-3 w-3" />
                                 Due: {new Date(task.dueDate).toLocaleDateString()}
                               </span>
@@ -569,20 +569,20 @@ export default function TasksPage() {
 
                       <div className="flex shrink-0 items-center gap-2 self-end sm:self-start">
                         {isConfirmingDelete ? (
-                          <div className="flex items-center gap-1.5 rounded-xl border border-rose-400/40 bg-rose-500/12 px-2.5 py-1">
-                            <span className="font-mono text-[10px] text-rose-200">Delete?</span>
+                          <div className="flex items-center gap-1.5 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-2.5 py-1">
+                            <span className="font-mono text-[10px] text-red-200">Delete?</span>
                             <button
                               type="button"
                               disabled={deletingId === task.id}
                               onClick={() => handleConfirmDelete(task.id)}
-                              className="rounded bg-rose-500/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-white hover:bg-rose-500"
+                              className="rounded bg-[#EF4444] px-2 py-0.5 font-mono text-[10px] font-medium text-white hover:bg-red-600"
                             >
                               {deletingId === task.id ? '...' : 'Confirm'}
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="rounded px-1.5 py-0.5 font-mono text-[10px] text-slate-300 hover:bg-white/10"
+                              className="rounded px-1.5 py-0.5 font-mono text-[10px] text-[#A3A3A3] hover:text-[#F5F5F5]"
                             >
                               Cancel
                             </button>
@@ -592,7 +592,7 @@ export default function TasksPage() {
                             <button
                               type="button"
                               onClick={() => beginEdit(task)}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:border-cyan-400/40 hover:bg-cyan-500/15 hover:text-cyan-200"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#A3A3A3] transition hover:text-[#F5F5F5]"
                               aria-label={`Edit ${task.title}`}
                             >
                               <Pencil className="h-3.5 w-3.5" />
@@ -600,7 +600,7 @@ export default function TasksPage() {
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(task.id)}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:border-rose-400/40 hover:bg-rose-500/15 hover:text-rose-200"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#A3A3A3] transition hover:border-[#EF4444]/40 hover:bg-[#EF4444]/15 hover:text-red-300"
                               aria-label={`Delete ${task.title}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />

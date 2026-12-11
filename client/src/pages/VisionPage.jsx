@@ -57,13 +57,11 @@ function formatBytes(bytes = 0) {
 export default function VisionPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTabParam = String(searchParams.get('tab') || '').toUpperCase();
-  const initialTab = ['IMAGE', 'SCREEN', 'CAMERA', 'DOCUMENT'].includes(rawTabParam)
+  const activeTab = ['IMAGE', 'SCREEN', 'CAMERA', 'DOCUMENT'].includes(rawTabParam)
     ? rawTabParam
     : 'IMAGE';
 
-  const [activeTab, setActiveTabState] = useState(initialTab); // 'IMAGE' (7A) | 'SCREEN' (7B) | 'DOCUMENT' (7C)
   const setActiveTab = (tab) => {
-    setActiveTabState(tab);
     setSearchParams({ tab: tab.toLowerCase() }, { replace: true });
   };
   const [historyFilter, setHistoryFilter] = useState('ALL');
@@ -265,28 +263,28 @@ export default function VisionPage() {
         className="mx-auto max-w-6xl space-y-6 pb-8"
       >
         {/* Page Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
-              Multimodal Computer Vision · 7A, 7B, 7C & 7D
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
+              Multimodal Computer Vision
             </div>
-            <h1 className="mt-1 flex items-center gap-2.5 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
-              <Eye className="h-6 w-6 text-cyan-400" />
+            <h1 className="mt-1 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+              <Eye className="h-6 w-6 text-[#10A37F]" />
               <span>Vision Workspace</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
-              Analyze uploaded images, screen captures, camera snapshots, or PDF/DOCX/TXT documents cleanly with Gemini Vision.
+            <p className="mt-1 text-xs text-[#A3A3A3] sm:text-sm">
+              Analyze uploaded images, screen captures, camera snapshots, or PDF/DOCX/TXT documents with Gemini Vision.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1 rounded-xl border border-white/10 bg-slate-900/75 p-1">
+          <div className="flex flex-wrap gap-1 rounded-xl border border-[#303030] bg-[#1E1E1E] p-1">
             <button
               type="button"
               onClick={() => setActiveTab('IMAGE')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 activeTab === 'IMAGE'
-                  ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#262626] text-[#10A37F]'
+                  : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
               }`}
             >
               <ImagePlus className="h-3.5 w-3.5" />
@@ -295,10 +293,10 @@ export default function VisionPage() {
             <button
               type="button"
               onClick={() => setActiveTab('SCREEN')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 activeTab === 'SCREEN'
-                  ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#262626] text-[#10A37F]'
+                  : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
               }`}
             >
               <Monitor className="h-3.5 w-3.5" />
@@ -307,10 +305,10 @@ export default function VisionPage() {
             <button
               type="button"
               onClick={() => setActiveTab('CAMERA')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 activeTab === 'CAMERA'
-                  ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#262626] text-[#10A37F]'
+                  : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
               }`}
             >
               <Camera className="h-3.5 w-3.5" />
@@ -319,10 +317,10 @@ export default function VisionPage() {
             <button
               type="button"
               onClick={() => setActiveTab('DOCUMENT')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-mono text-xs transition ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                 activeTab === 'DOCUMENT'
-                  ? 'bg-cyan-500/25 font-semibold text-cyan-100'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#262626] text-[#10A37F]'
+                  : 'text-[#A3A3A3] hover:text-[#F5F5F5]'
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -332,9 +330,9 @@ export default function VisionPage() {
         </div>
 
         {error && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-rose-500/35 bg-rose-500/12 px-4 py-3 text-xs text-rose-100">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-3 text-xs text-red-100">
             <span className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
               {error}
             </span>
             <button type="button" onClick={() => setError('')} aria-label="Dismiss error">
@@ -366,7 +364,7 @@ export default function VisionPage() {
               />
             ) : (
               /* Drag & Drop Upload Card (7A) */
-              <form onSubmit={handleAnalyze} className="glass-panel rounded-2xl border border-cyan-400/20 p-5 space-y-4">
+              <form onSubmit={handleAnalyze} className="space-y-4 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5">
               <div
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -382,8 +380,8 @@ export default function VisionPage() {
                 }}
                 className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-7 text-center transition ${
                   isDragging
-                    ? 'border-cyan-400 bg-cyan-500/12'
-                    : 'border-cyan-400/25 bg-slate-950/60 hover:border-cyan-400/50 hover:bg-cyan-500/5'
+                    ? 'border-[#10A37F] bg-[#10A37F]/10'
+                    : 'border-[#303030] bg-[#171717] hover:border-[#10A37F]/60 hover:bg-[#262626]/40'
                 }`}
               >
                 <input
@@ -393,24 +391,24 @@ export default function VisionPage() {
                   onChange={(e) => handleSelectFile(e.target.files?.[0])}
                   className="hidden"
                 />
-                <UploadCloud className="h-8 w-8 text-cyan-400" />
-                <p className="mt-2 text-sm font-medium text-white">
+                <UploadCloud className="h-8 w-8 text-[#10A37F]" />
+                <p className="mt-2 text-sm font-medium text-[#F5F5F5]">
                   Drag & drop an image here, or click to browse
                 </p>
-                <p className="mt-1 font-mono text-[11px] text-slate-400">
+                <p className="mt-1 font-mono text-[11px] text-[#737373]">
                   JPEG · JPG · PNG · WEBP (Max 4 MB)
                 </p>
               </div>
 
               {/* Selected or Loaded Image Preview */}
               {displayImageSrc && (
-                <div className="overflow-hidden rounded-2xl border border-cyan-400/20 bg-slate-950/80 p-3">
-                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[11px] text-slate-300">
-                    <span className="flex items-center gap-1.5 truncate text-cyan-200">
+                <div className="overflow-hidden rounded-2xl border border-[#303030] bg-[#171717] p-3">
+                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-[11px] text-[#A3A3A3]">
+                    <span className="flex items-center gap-1.5 truncate text-[#10A37F]">
                       <FileImage className="h-3.5 w-3.5 shrink-0" />
                       {selectedFile?.name || activeRecord?.fileName}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-[#737373]">
                       {formatBytes(selectedFile?.size || activeRecord?.fileSizeBytes)} ·{' '}
                       {selectedFile?.type || activeRecord?.mimeType}
                     </span>
@@ -425,7 +423,7 @@ export default function VisionPage() {
 
               {/* Prompt Input + Quick Presets */}
               <div className="space-y-2.5">
-                <label className="block font-mono text-[11px] tracking-wider text-cyan-300 uppercase">
+                <label className="block text-xs font-medium text-[#A3A3A3]">
                   Question or Analysis Instruction
                 </label>
                 <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -434,12 +432,12 @@ export default function VisionPage() {
                     value={prompt}
                     onChange={(e) => setPrompt(e.target.value)}
                     placeholder="Ask Jarvis anything about this image..."
-                    className="min-w-0 flex-1 rounded-xl border border-cyan-400/20 bg-slate-950/85 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="min-w-0 flex-1 rounded-xl border border-[#303030] bg-[#171717] px-4 py-2.5 text-sm text-[#F5F5F5] placeholder-[#737373] transition focus:border-[#10A37F] focus:outline-none"
                   />
                   <button
                     type="submit"
                     disabled={!selectedFile || isAnalyzing}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-5 py-2.5 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(0,229,255,0.16)] transition hover:bg-cyan-500/30 disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#10A37F] px-5 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     {isAnalyzing ? (
                       <>
@@ -461,7 +459,7 @@ export default function VisionPage() {
                       key={q}
                       type="button"
                       onClick={() => setPrompt(q)}
-                      className="rounded-lg border border-white/10 bg-slate-950/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-cyan-400/35 hover:text-cyan-200"
+                      className="rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-[11px] text-[#A3A3A3] transition hover:border-[#10A37F]/50 hover:text-[#F5F5F5]"
                     >
                       {q}
                     </button>
@@ -473,38 +471,38 @@ export default function VisionPage() {
 
             {/* Structured Analysis Result + Follow-up Q&A */}
             {activeRecord && (
-              <div className="glass-panel space-y-5 rounded-2xl border border-cyan-400/25 p-5 sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="space-y-5 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#303030] pb-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-blue-400/35 bg-blue-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-blue-200 uppercase">
+                    <span className="rounded-full border border-[#303030] bg-[#262626] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#F5F5F5] uppercase">
                       {activeRecord.sourceType}
                     </span>
-                    <span className="rounded-full border border-cyan-400/35 bg-cyan-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cyan-200 uppercase">
+                    <span className="rounded-full border border-[#10A37F]/35 bg-[#10A37F]/12 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#10A37F] uppercase">
                       {activeRecord.analysis?.category || 'GENERAL'}
                     </span>
                     {activeRecord.analysis?.detectedApplication && (
-                      <span className="rounded-full border border-white/15 bg-slate-900 px-2.5 py-0.5 font-mono text-[10px] text-slate-200">
+                      <span className="rounded-full border border-[#303030] bg-[#171717] px-2.5 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
                         App: {activeRecord.analysis.detectedApplication}
                       </span>
                     )}
                     {activeRecord.analysis?.confidence && (
-                      <span className="rounded-full border border-white/10 bg-slate-900 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                      <span className="rounded-full border border-[#303030] bg-[#171717] px-2 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
                         Conf: {activeRecord.analysis.confidence}
                       </span>
                     )}
-                    <span className="font-mono text-[11px] text-slate-400">
+                    <span className="font-mono text-[11px] text-[#737373]">
                       {activeRecord.model} · {formatDateTime(activeRecord.createdAt)}
                     </span>
                   </div>
                 </div>
 
                 {activeRecord.analysis?.errorsAndWarnings?.length > 0 && (
-                  <div className="rounded-xl border border-rose-400/35 bg-rose-500/8 p-3.5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-rose-300 uppercase">
+                  <div className="rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 p-3.5 space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#EF4444] uppercase">
                       <AlertTriangle className="h-3.5 w-3.5" />
                       <span>Detected Errors & Warnings</span>
                     </div>
-                    <ul className="list-disc space-y-1 pl-5 font-mono text-xs text-rose-100">
+                    <ul className="list-disc space-y-1 pl-5 font-mono text-xs text-red-100">
                       {activeRecord.analysis.errorsAndWarnings.map((errLine, idx) => (
                         <li key={idx}>{errLine}</li>
                       ))}
@@ -513,18 +511,18 @@ export default function VisionPage() {
                 )}
 
                 {activeRecord.analysis?.summary && (
-                  <div className="rounded-xl border border-cyan-400/20 bg-cyan-500/8 p-3.5 text-sm font-medium text-cyan-100">
+                  <div className="rounded-xl border border-[#10A37F]/35 bg-[#10A37F]/10 p-3.5 text-sm font-medium text-[#F5F5F5]">
                     {activeRecord.analysis.summary}
                   </div>
                 )}
 
                 {activeRecord.analysis?.description &&
                   activeRecord.analysis.description !== activeRecord.analysis.summary && (
-                    <div className="rounded-xl border border-white/10 bg-slate-950/65 p-3.5 space-y-1">
-                      <div className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
+                    <div className="rounded-xl border border-[#303030] bg-[#171717] p-3.5 space-y-1">
+                      <div className="font-mono text-[10px] tracking-wider text-[#10A37F] uppercase">
                         Scene Description
                       </div>
-                      <p className="text-xs leading-relaxed text-slate-200">
+                      <p className="text-xs leading-relaxed text-[#A3A3A3]">
                         {activeRecord.analysis.description}
                       </p>
                     </div>
@@ -532,15 +530,15 @@ export default function VisionPage() {
 
                 {activeRecord.analysis?.objectsDetected?.length > 0 && (
                   <div>
-                    <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-slate-400 uppercase">
-                      <Tag className="h-3 w-3 text-cyan-400" />
+                    <div className="mb-2 flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#A3A3A3] uppercase">
+                      <Tag className="h-3 w-3 text-[#10A37F]" />
                       <span>Detected Objects & Elements</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
                       {activeRecord.analysis.objectsDetected.map((obj, idx) => (
                         <span
                           key={`${obj}-${idx}`}
-                          className="rounded-full border border-white/12 bg-slate-900/75 px-2.5 py-0.5 text-xs text-slate-200"
+                          className="rounded-full border border-[#303030] bg-[#262626] px-2.5 py-0.5 text-xs text-[#F5F5F5]"
                         >
                           {obj}
                         </span>
@@ -550,21 +548,21 @@ export default function VisionPage() {
                 )}
 
                 {activeRecord.analysis?.visibleText && (
-                  <div className="rounded-xl border border-white/10 bg-slate-950/75 p-3.5">
+                  <div className="rounded-xl border border-[#303030] bg-[#171717] p-3.5">
                     <div className="mb-1.5 flex items-center justify-between">
-                      <span className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
+                      <span className="font-mono text-[10px] tracking-wider text-[#10A37F] uppercase">
                         Extracted Visible Text
                       </span>
                       <button
                         type="button"
                         onClick={copyVisibleText}
-                        className="inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] text-slate-300 hover:bg-white/10"
+                        className="inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[10px] text-[#A3A3A3] hover:bg-[#262626] hover:text-[#F5F5F5]"
                       >
-                        {copiedText ? <Check className="h-3 w-3 text-emerald-300" /> : <Copy className="h-3 w-3" />}
+                        {copiedText ? <Check className="h-3 w-3 text-[#10A37F]" /> : <Copy className="h-3 w-3" />}
                         <span>{copiedText ? 'Copied' : 'Copy'}</span>
                       </button>
                     </div>
-                    <pre className="jarvis-scroll max-h-48 overflow-auto whitespace-pre-wrap font-mono text-xs text-slate-200">
+                    <pre className="jarvis-scroll max-h-48 overflow-auto whitespace-pre-wrap font-mono text-xs text-[#F5F5F5]">
                       {activeRecord.analysis.visibleText}
                     </pre>
                   </div>
@@ -572,13 +570,13 @@ export default function VisionPage() {
 
                 {(activeRecord.analysis?.uiOrTechnicalFindings ||
                   activeRecord.analysis?.suggestedFixes?.length > 0) && (
-                  <div className="rounded-xl border border-amber-400/25 bg-amber-500/6 p-4 space-y-2">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-amber-300 uppercase">
+                  <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/8 p-4 space-y-2">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#F59E0B] uppercase">
                       <Wrench className="h-3.5 w-3.5" />
                       <span>Technical / UI Findings & Suggested Fixes</span>
                     </div>
                     {activeRecord.analysis.uiOrTechnicalFindings && (
-                      <p className="text-xs leading-relaxed text-slate-200">
+                      <p className="text-xs leading-relaxed text-[#F5F5F5]">
                         {activeRecord.analysis.uiOrTechnicalFindings}
                       </p>
                     )}
@@ -590,12 +588,12 @@ export default function VisionPage() {
                       </ul>
                     )}
                     {activeRecord.analysis.recommendedNextSteps?.length > 0 && (
-                      <div className="mt-2 border-t border-amber-400/15 pt-2">
-                        <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] text-cyan-200 uppercase">
+                      <div className="mt-2 border-t border-[#F59E0B]/20 pt-2">
+                        <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] text-[#10A37F] uppercase">
                           <ListChecks className="h-3 w-3" />
                           <span>Recommended Next Steps</span>
                         </div>
-                        <ol className="list-decimal space-y-1 pl-5 text-xs text-slate-200">
+                        <ol className="list-decimal space-y-1 pl-5 text-xs text-[#F5F5F5]">
                           {activeRecord.analysis.recommendedNextSteps.map((step, i) => (
                             <li key={i}>{step}</li>
                           ))}
@@ -607,8 +605,8 @@ export default function VisionPage() {
 
                 {/* Uncertainties & Limitations */}
                 {activeRecord.analysis?.limitations?.length > 0 && (
-                  <div className="rounded-xl border border-amber-400/30 bg-amber-500/8 p-3.5 space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-amber-300 uppercase">
+                  <div className="rounded-xl border border-[#F59E0B]/30 bg-[#F59E0B]/8 p-3.5 space-y-1.5">
+                    <div className="flex items-center gap-1.5 font-mono text-[10px] tracking-wider text-[#F59E0B] uppercase">
                       <AlertTriangle className="h-3.5 w-3.5" />
                       <span>Uncertainties & Limitations</span>
                     </div>
@@ -623,7 +621,7 @@ export default function VisionPage() {
                 {/* Suggested Follow-up Questions */}
                 {activeRecord.analysis?.suggestedFollowUps?.length > 0 && (
                   <div className="space-y-1.5">
-                    <div className="font-mono text-[10px] tracking-wider text-slate-400 uppercase">
+                    <div className="font-mono text-[10px] tracking-wider text-[#737373] uppercase">
                       Suggested Follow-Up Questions
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -632,7 +630,7 @@ export default function VisionPage() {
                           key={i}
                           type="button"
                           onClick={() => setFollowUpText(sq)}
-                          className="rounded-lg border border-cyan-400/25 bg-slate-950/75 px-2.5 py-1 text-left text-[11px] text-cyan-200 transition hover:border-cyan-400/55 hover:bg-cyan-500/15"
+                          className="rounded-lg border border-[#303030] bg-[#262626] px-2.5 py-1 text-left text-[11px] text-[#A3A3A3] transition hover:border-[#10A37F]/60 hover:text-[#F5F5F5]"
                         >
                           {sq}
                         </button>
@@ -642,8 +640,8 @@ export default function VisionPage() {
                 )}
 
                 {/* Q&A Follow-Up Thread */}
-                <div className="border-t border-white/10 pt-4 space-y-3">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-cyan-300 uppercase">
+                <div className="border-t border-[#303030] pt-4 space-y-3">
+                  <div className="flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-[#10A37F] uppercase">
                     <MessageSquare className="h-3.5 w-3.5" />
                     <span>Visual Q&A Thread ({activeRecord.exchanges?.length || 0})</span>
                   </div>
@@ -654,11 +652,11 @@ export default function VisionPage() {
                         key={idx}
                         className={`rounded-xl border p-3.5 text-xs leading-relaxed ${
                           ex.role === 'user'
-                            ? 'ml-6 border-cyan-400/30 bg-cyan-500/10 text-cyan-100'
-                            : 'mr-4 border-white/10 bg-slate-950/75 text-slate-200'
+                            ? 'ml-6 border-[#303030] bg-[#262626] text-[#F5F5F5]'
+                            : 'mr-4 border-[#303030] bg-[#171717] text-[#F5F5F5]'
                         }`}
                       >
-                        <div className="mb-1 font-mono text-[9px] text-slate-400 uppercase">
+                        <div className="mb-1 font-mono text-[9px] text-[#737373] uppercase">
                           {ex.role === 'user' ? 'You' : 'Jarvis Vision'}
                         </div>
                         <ReactMarkdown remarkPlugins={[remarkGfm]}>{ex.content}</ReactMarkdown>
@@ -672,12 +670,12 @@ export default function VisionPage() {
                       value={followUpText}
                       onChange={(e) => setFollowUpText(e.target.value)}
                       placeholder="Ask a follow-up question about this image..."
-                      className="min-w-0 flex-1 rounded-xl border border-cyan-400/20 bg-slate-950/85 px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                      className="min-w-0 flex-1 rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2 text-xs text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={isAskingFollowUp || !followUpText.trim()}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-cyan-400/45 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/30 disabled:opacity-45"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white hover:bg-[#0E8F70] disabled:opacity-45"
                     >
                       {isAskingFollowUp ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -694,16 +692,16 @@ export default function VisionPage() {
 
           {/* Right Panel: Visual Analysis History (4 cols) */}
           <div className="lg:col-span-4">
-            <div className="glass-panel rounded-2xl border border-cyan-400/15 p-4">
+            <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2 font-display text-sm font-semibold tracking-wider text-white uppercase">
-                  <History className="h-4 w-4 text-cyan-400" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#F5F5F5]">
+                  <History className="h-4 w-4 text-[#10A37F]" />
                   <span>Analysis History</span>
                 </div>
                 <select
                   value={historyFilter}
                   onChange={(e) => setHistoryFilter(e.target.value)}
-                  className="rounded-lg border border-white/15 bg-slate-950 px-2 py-1 font-mono text-[10px] text-slate-200 focus:border-cyan-400 focus:outline-none"
+                  className="rounded-lg border border-[#303030] bg-[#262626] px-2 py-1 font-mono text-[10px] text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                 >
                   <option value="ALL">ALL</option>
                   <option value="IMAGE_UPLOAD">IMAGES</option>
@@ -714,12 +712,12 @@ export default function VisionPage() {
 
               {isLoadingHistory ? (
                 <div className="flex justify-center py-8">
-                  <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+                  <Loader2 className="h-5 w-5 animate-spin text-[#10A37F]" />
                 </div>
               ) : history.length === 0 ? (
                 <div className="py-10 text-center">
-                  <ImagePlus className="mx-auto h-7 w-7 text-slate-600" />
-                  <p className="mt-2 text-xs text-slate-500">
+                  <ImagePlus className="mx-auto h-7 w-7 text-[#737373]" />
+                  <p className="mt-2 text-xs text-[#737373]">
                     No analyzed images yet. Upload a screenshot or image to begin.
                   </p>
                 </div>
@@ -732,8 +730,8 @@ export default function VisionPage() {
                         key={item.id}
                         className={`flex items-start justify-between gap-2 rounded-xl border p-3 transition ${
                           isSelected
-                            ? 'border-cyan-400/55 bg-cyan-500/14'
-                            : 'border-white/8 bg-slate-950/60 hover:border-cyan-400/30'
+                            ? 'border-[#10A37F]/70 bg-[#10A37F]/12'
+                            : 'border-[#303030] bg-[#171717] hover:border-[#404040]'
                         }`}
                       >
                         <button
@@ -742,24 +740,24 @@ export default function VisionPage() {
                           className="min-w-0 flex-1 text-left"
                         >
                           <div className="flex items-center gap-1.5">
-                            <span className="rounded border border-blue-400/25 bg-blue-500/10 px-1.5 py-0.5 font-mono text-[9px] text-blue-200">
+                            <span className="rounded border border-[#303030] bg-[#262626] px-1.5 py-0.5 font-mono text-[9px] text-[#F5F5F5]">
                               {item.sourceType === 'SCREEN'
                                 ? 'SCREEN'
                                 : item.sourceType === 'CAMERA'
                                   ? 'CAMERA'
                                   : 'IMAGE'}
                             </span>
-                            <span className="rounded border border-cyan-400/25 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[9px] text-cyan-200">
+                            <span className="rounded border border-[#10A37F]/30 bg-[#10A37F]/10 px-1.5 py-0.5 font-mono text-[9px] text-[#10A37F]">
                               {item.analysis?.category || 'GENERAL'}
                             </span>
-                            <span className="truncate font-mono text-[10px] text-slate-400">
+                            <span className="truncate font-mono text-[10px] text-[#737373]">
                               {item.fileName}
                             </span>
                           </div>
-                          <p className="mt-1 line-clamp-2 text-xs font-medium text-slate-100">
+                          <p className="mt-1 line-clamp-2 text-xs font-medium text-[#F5F5F5]">
                             {item.prompt}
                           </p>
-                          <div className="mt-1 font-mono text-[10px] text-slate-500">
+                          <div className="mt-1 font-mono text-[10px] text-[#737373]">
                             {formatDateTime(item.createdAt)} · {item.exchangeCount} msgs
                           </div>
                         </button>
@@ -767,7 +765,7 @@ export default function VisionPage() {
                         <button
                           type="button"
                           onClick={() => setConfirmDeleteId(item.id)}
-                          className="rounded-lg p-1 text-slate-400 hover:bg-rose-500/15 hover:text-rose-300"
+                          className="rounded-lg p-1 text-[#737373] hover:bg-[#EF4444]/15 hover:text-red-300"
                           aria-label="Delete history item"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -792,25 +790,25 @@ export default function VisionPage() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm"
           >
-            <div className="glass-panel w-full max-w-sm rounded-2xl border border-rose-400/40 p-6">
-              <h3 className="font-display text-base font-bold text-white uppercase">
+            <div className="w-full max-w-sm rounded-2xl border border-[#EF4444]/40 bg-[#1E1E1E] p-6">
+              <h3 className="text-base font-semibold text-[#F5F5F5]">
                 Delete Vision Record?
               </h3>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-[#A3A3A3]">
                 This removes the image analysis and follow-up conversation permanently.
               </p>
               <div className="mt-5 flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setConfirmDeleteId(null)}
-                  className="rounded-xl border border-white/15 px-4 py-2 text-xs text-slate-300"
+                  className="rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs text-[#A3A3A3]"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmDelete}
-                  className="rounded-xl border border-rose-400/50 bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-100"
+                  className="rounded-xl bg-[#EF4444] px-4 py-2 text-xs font-medium text-white hover:bg-red-600"
                 >
                   Delete
                 </button>

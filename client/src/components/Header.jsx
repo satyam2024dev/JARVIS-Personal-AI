@@ -1,86 +1,95 @@
-import { Cpu, Menu, Settings as SettingsIcon } from 'lucide-react';
+import { Menu, Settings as SettingsIcon, Trash2 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAssistant } from '../hooks/useAssistant';
 import NotificationCenter from './NotificationCenter';
 import StatusIndicator from './StatusIndicator';
 
 const ROUTE_LABELS = {
-  '/': 'Command Workspace',
-  '/agent': 'Autonomous Agent Workspace',
-  '/tasks': 'Task Management',
-  '/reminders': 'Smart Reminders',
-  '/planner': 'AI Daily Planner',
-  '/productivity': 'Productivity Analytics',
-  '/vision': 'Multimodal Vision Core',
-  '/memory': 'AI Memory Vault',
-  '/history': 'Transmission History',
-  '/settings': 'System Configuration',
+  '/': 'Assistant Chat',
+  '/agent': 'Agent & Automation',
+  '/tasks': 'Tasks',
+  '/reminders': 'Reminders',
+  '/planner': 'Daily Planner',
+  '/productivity': 'Analytics',
+  '/vision': 'Multimodal Studio',
+  '/memory': 'Memory',
+  '/history': 'History',
+  '/settings': 'Settings',
 };
 
 export default function Header() {
-  const { settings, status, setIsMobileMenuOpen } = useAssistant();
+  const {
+    settings,
+    status,
+    activeMessages,
+    clearCurrentConversation,
+    setIsMobileMenuOpen,
+  } = useAssistant();
   const navigate = useNavigate();
   const location = useLocation();
 
-  const currentSection = ROUTE_LABELS[location.pathname] || 'Command Workspace';
+  const currentSection = ROUTE_LABELS[location.pathname] || 'Assistant Chat';
+  const showDeleteChat = location.pathname === '/' && activeMessages.length > 0;
 
   return (
-    <header className="relative z-20 flex h-16 shrink-0 items-center justify-between gap-2 border-b border-cyan-400/12 bg-[#040916]/85 px-3 backdrop-blur-xl sm:px-6">
-      {/* Left: Mobile Menu + Brand Title */}
-      <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+    <header className="relative z-20 flex h-14 shrink-0 items-center justify-between gap-2 border-b border-[#303030] bg-[#171717] px-3 sm:px-5">
+      {/* Left: Mobile Menu + Identity */}
+      <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <button
           type="button"
           onClick={() => setIsMobileMenuOpen(true)}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-slate-900/70 text-cyan-300 transition hover:border-cyan-400/45 hover:bg-cyan-500/10 md:hidden"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#303030] bg-[#1E1E1E] text-[#F5F5F5] transition hover:bg-[#262626] md:hidden"
           aria-label="Open navigation menu"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="h-4 w-4" />
         </button>
 
-        <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 shadow-[0_0_15px_rgba(0,229,255,0.18)] md:hidden">
-            <Cpu className="h-4 w-4" />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="truncate font-display text-base font-bold tracking-[0.16em] text-white uppercase sm:text-lg sm:tracking-[0.18em]">
-                {settings.assistantName || 'J.A.R.V.I.S.'}
-              </span>
-              <span className="hidden shrink-0 rounded border border-cyan-400/20 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-cyan-300 sm:inline-block">
-                HUD v1.0
-              </span>
-            </div>
-            <p className="truncate font-mono text-[10px] tracking-wider text-slate-400 uppercase sm:text-[11px]">
-              {currentSection}
-            </p>
-          </div>
+        <div className="flex min-w-0 items-baseline gap-2.5">
+          <span className="truncate text-sm font-semibold tracking-tight text-[#F5F5F5] sm:text-base">
+            {settings.assistantName || 'J.A.R.V.I.S.'}
+          </span>
+          <span className="hidden text-xs text-[#737373] sm:inline">/</span>
+          <span className="hidden truncate text-xs text-[#A3A3A3] sm:inline">
+            {currentSection}
+          </span>
         </div>
       </div>
 
-      {/* Right: System Status + Phase 1 Indicator + Settings */}
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <div
-          className="hidden items-center gap-1.5 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-1 font-mono text-[10px] tracking-wider text-cyan-200/90 lg:inline-flex"
-          title="Gemini AI Core & MongoDB Conversations Active"
+      {/* Right: Model + Status + Actions */}
+      <div className="flex shrink-0 items-center gap-2">
+        <span
+          className="hidden rounded-md border border-[#303030] bg-[#1E1E1E] px-2 py-1 font-mono text-[11px] text-[#A3A3A3] lg:inline-flex"
+          title="Active Gemini multimodal model"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-          GEMINI AI · MONGODB ACTIVE
-        </div>
+          gemini-3.5-flash-lite
+        </span>
 
         <StatusIndicator status={status} compact />
+
+        {showDeleteChat && (
+          <button
+            type="button"
+            onClick={clearCurrentConversation}
+            className="hidden items-center gap-1.5 rounded-lg border border-[#303030] bg-[#1E1E1E] px-2.5 py-1.5 text-xs font-medium text-[#A3A3A3] transition hover:border-[#EF4444]/40 hover:text-[#EF4444] sm:inline-flex"
+            title="Delete current conversation"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>Delete Chat</span>
+          </button>
+        )}
 
         <NotificationCenter />
 
         <button
           type="button"
           onClick={() => navigate('/settings')}
-          className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border transition ${
+          className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition ${
             location.pathname === '/settings'
-              ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-200 shadow-[0_0_16px_rgba(0,229,255,0.25)]'
-              : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-cyan-400/35 hover:bg-cyan-500/10 hover:text-cyan-200'
+              ? 'border-[#10A37F]/60 bg-[#262626] text-[#10A37F]'
+              : 'border-[#303030] bg-[#1E1E1E] text-[#A3A3A3] hover:bg-[#262626] hover:text-[#F5F5F5]'
           }`}
           aria-label="Open Settings"
-          title="System Settings"
+          title="Settings"
         >
           <SettingsIcon className="h-4 w-4" />
         </button>

@@ -117,14 +117,14 @@ export default function CameraWatchConditionsPanel({
   return (
     <div className="space-y-4">
       {/* Watch Conditions Configurator */}
-      <div className="rounded-2xl border border-white/10 bg-slate-950/65 p-4 space-y-3">
+      <div className="space-y-3 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
             <Eye className="h-3.5 w-3.5" />
             <span>Session Watch Conditions ({watchConditions.length}/10)</span>
           </div>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-slate-400">
-            <ShieldCheck className="h-3 w-3 text-cyan-400" />
+          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#737373]">
+            <ShieldCheck className="h-3 w-3 text-[#10A37F]" />
             Session-scoped · No biometrics
           </span>
         </div>
@@ -135,7 +135,7 @@ export default function CameraWatchConditionsPanel({
               aria-label="Watch condition type"
               value={condType}
               onChange={(e) => setCondType(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-slate-100 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
             >
               {WATCH_CONDITION_TYPES.map((t) => (
                 <option key={t.value} value={t.value}>
@@ -152,7 +152,7 @@ export default function CameraWatchConditionsPanel({
               onChange={(e) => setLabel(e.target.value)}
               placeholder="Rule label (optional)"
               aria-label="Watch rule label"
-              className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
             />
           </div>
 
@@ -165,14 +165,14 @@ export default function CameraWatchConditionsPanel({
               onChange={(e) => setCooldownSec(e.target.value)}
               aria-label="Cooldown seconds"
               title="Cooldown (seconds, min 10)"
-              className="w-full rounded-xl border border-white/15 bg-slate-950 px-3 py-2 text-xs text-cyan-200 focus:border-cyan-400 focus:outline-none"
+              className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs text-[#10A37F] focus:border-[#10A37F] focus:outline-none"
             />
           </div>
 
           <div className="flex gap-1.5 sm:col-span-2">
             <button
               type="submit"
-              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-3 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/30"
+              className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#10A37F] px-3 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>{editingId ? 'Save' : 'Add'}</span>
@@ -181,7 +181,7 @@ export default function CameraWatchConditionsPanel({
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-xl border border-white/15 px-2.5 text-xs text-slate-300"
+                className="rounded-xl border border-[#303030] bg-[#262626] px-2.5 text-xs text-[#A3A3A3]"
               >
                 Cancel
               </button>
@@ -196,21 +196,21 @@ export default function CameraWatchConditionsPanel({
                 onChange={(e) => setTargetObject(e.target.value)}
                 placeholder="Optional target object or text keyword (e.g., coffee mug, laptop, READY)"
                 aria-label="Watch target keyword"
-                className="w-full rounded-xl border border-white/10 bg-slate-950/90 px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-1.5 text-xs text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
               />
             </div>
           )}
         </form>
 
         {formError && (
-          <div className="flex items-center gap-2 rounded-xl border border-rose-500/35 bg-rose-500/12 px-3 py-2 text-[11px] text-rose-100">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-rose-300" />
+          <div className="flex items-center gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3 py-2 text-[11px] text-red-100">
+            <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#EF4444]" />
             <span>{formError}</span>
           </div>
         )}
 
         {watchConditions.length === 0 ? (
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-[#737373]">
             No active watch rules. Add a rule above to get alerted when objects appear, leave, or scene changes occur.
           </p>
         ) : (
@@ -218,26 +218,26 @@ export default function CameraWatchConditionsPanel({
             {watchConditions.map((cond) => (
               <div
                 key={cond.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-slate-900/75 px-3 py-2 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-xs"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`rounded border px-1.5 py-0.5 font-mono text-[9px] uppercase ${
                         cond.enabled
-                          ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
-                          : 'border-amber-400/35 bg-amber-500/10 text-amber-200'
+                          ? 'border-[#10A37F]/40 bg-[#10A37F]/15 text-[#10A37F]'
+                          : 'border-[#F59E0B]/40 bg-[#F59E0B]/12 text-amber-200'
                       }`}
                     >
                       {cond.enabled ? 'ACTIVE' : 'PAUSED'}
                     </span>
-                    <span className="font-semibold text-white">{cond.label}</span>
+                    <span className="font-semibold text-[#F5F5F5]">{cond.label}</span>
                     {cond.targetObject && (
-                      <span className="rounded border border-cyan-400/30 bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
+                      <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 font-mono text-[10px] text-[#10A37F]">
                         Target: {cond.targetObject}
                       </span>
                     )}
-                    <span className="font-mono text-[10px] text-slate-400">
+                    <span className="font-mono text-[10px] text-[#737373]">
                       Cooldown: {Math.round(cond.cooldownMs / 1000)}s
                     </span>
                   </div>
@@ -248,7 +248,7 @@ export default function CameraWatchConditionsPanel({
                     type="button"
                     onClick={() => onToggleCondition(cond.id)}
                     aria-label={cond.enabled ? `Pause ${cond.label}` : `Enable ${cond.label}`}
-                    className="rounded-lg border border-white/10 p-1.5 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
+                    className="rounded-lg border border-[#303030] bg-[#262626] p-1.5 text-[#A3A3A3] hover:text-[#F5F5F5]"
                   >
                     {cond.enabled ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                   </button>
@@ -256,7 +256,7 @@ export default function CameraWatchConditionsPanel({
                     type="button"
                     onClick={() => beginEdit(cond)}
                     aria-label={`Edit ${cond.label}`}
-                    className="rounded-lg border border-white/10 p-1.5 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200"
+                    className="rounded-lg border border-[#303030] bg-[#262626] p-1.5 text-[#A3A3A3] hover:text-[#F5F5F5]"
                   >
                     <Pencil className="h-3 w-3" />
                   </button>
@@ -264,7 +264,7 @@ export default function CameraWatchConditionsPanel({
                     type="button"
                     onClick={() => onRemoveCondition(cond.id)}
                     aria-label={`Delete ${cond.label}`}
-                    className="rounded-lg border border-white/10 p-1.5 text-slate-400 hover:border-rose-400/40 hover:text-rose-300"
+                    className="rounded-lg border border-[#303030] bg-[#262626] p-1.5 text-[#A3A3A3] hover:border-[#EF4444]/40 hover:text-red-300"
                   >
                     <Trash2 className="h-3 w-3" />
                   </button>
@@ -275,14 +275,14 @@ export default function CameraWatchConditionsPanel({
         )}
       </div>
 
-      <section aria-label="Spoken visual alerts" className="rounded-2xl border border-sky-400/20 bg-slate-950/65 p-4 space-y-3">
+      <section aria-label="Spoken visual alerts" className="space-y-3 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 font-mono text-[11px] text-sky-200 uppercase">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <Volume2 className="h-3.5 w-3.5" />
               <span>Spoken Visual Alerts</span>
             </div>
-            <p className="mt-1 text-[10px] text-slate-400">
+            <p className="mt-1 text-[10px] text-[#A3A3A3]">
               Speaks new, sufficiently supported events and matching watch alerts while monitoring is active.
             </p>
           </div>
@@ -292,7 +292,7 @@ export default function CameraWatchConditionsPanel({
               disabled={!speechSynthesisSupported}
               aria-pressed={voiceAlertsEnabled}
               onClick={onToggleVoiceAlerts}
-              className={`rounded-lg border px-3 py-1.5 text-[11px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 ${voiceAlertsEnabled ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-100' : 'border-white/15 bg-slate-900 text-slate-200'}`}
+              className={`rounded-lg border px-3 py-1.5 text-[11px] font-medium transition disabled:cursor-not-allowed disabled:opacity-45 ${voiceAlertsEnabled ? 'border-[#10A37F] bg-[#10A37F]/15 text-[#10A37F]' : 'border-[#303030] bg-[#262626] text-[#F5F5F5]'}`}
             >
               {voiceAlertsEnabled ? 'Disable voice alerts' : 'Enable voice alerts'}
             </button>
@@ -300,7 +300,7 @@ export default function CameraWatchConditionsPanel({
               type="button"
               aria-pressed={voiceAlertsMuted}
               onClick={onToggleVoiceAlertsMute}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-slate-900 px-3 py-1.5 text-[11px] text-slate-200 hover:bg-white/5"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-[11px] text-[#F5F5F5] hover:bg-[#303030]"
             >
               {voiceAlertsMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
               {voiceAlertsMuted ? 'Unmute alerts' : 'Mute alerts'}
@@ -308,24 +308,24 @@ export default function CameraWatchConditionsPanel({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-slate-400">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] text-[#A3A3A3]">
           <span>{speechSynthesisSupported ? 'Speech output available' : 'Speech synthesis unsupported'}</span>
           <span>{voiceAlertsEnabled ? 'Voice alerts enabled' : 'Voice alerts disabled'}</span>
           <span>{voiceAlertQueueCount} queued</span>
         </div>
-        {voiceAlertNotice && <p role="status" className="text-xs text-amber-200">{voiceAlertNotice}</p>}
+        {voiceAlertNotice && <p role="status" className="text-xs text-[#F59E0B]">{voiceAlertNotice}</p>}
 
         {spokenVoiceAlerts.length > 0 && (
           <div className="space-y-2">
-            <div className="font-mono text-[10px] uppercase text-slate-400">Announcement history</div>
+            <div className="font-mono text-[10px] uppercase text-[#737373]">Announcement history</div>
             <ul className="jarvis-scroll max-h-44 space-y-1.5 overflow-y-auto pr-1">
               {spokenVoiceAlerts.map((alert) => (
-                <li key={alert.id} className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-lg border border-white/8 bg-slate-900/55 px-2.5 py-2 text-[11px]">
-                  <span className="min-w-0 flex-1 text-slate-200">{alert.text}</span>
+                <li key={alert.id} className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-lg border border-[#303030] bg-[#171717] px-2.5 py-2 text-[11px]">
+                  <span className="min-w-0 flex-1 text-[#F5F5F5]">{alert.text}</span>
                   <span className={`font-mono text-[9px] uppercase ${announcementTone(alert.status)}`}>
-                    {alert.priority} Â· {alert.status}
+                    {alert.priority} · {alert.status}
                   </span>
-                  <time className="w-full font-mono text-[9px] text-slate-500">{formatMessageTime(alert.timestamp)}</time>
+                  <time className="w-full font-mono text-[9px] text-[#737373]">{formatMessageTime(alert.timestamp)}</time>
                 </li>
               ))}
             </ul>
@@ -336,19 +336,19 @@ export default function CameraWatchConditionsPanel({
       {/* Watch Alerts & Visual Events Grid */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Triggered Alerts */}
-        <div className="rounded-2xl border border-white/10 bg-slate-950/65 p-4 space-y-2.5">
+        <div className="space-y-2.5 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <BellRing className="h-3.5 w-3.5" />
               <span>Watch Alerts ({watchAlerts.length})</span>
             </div>
-            <div className="flex items-center gap-2 font-mono text-[10px] text-slate-400">
+            <div className="flex items-center gap-2 font-mono text-[10px] text-[#A3A3A3]">
               {suppressedAlertCount > 0 && <span>Suppressed: {suppressedAlertCount}</span>}
               {watchAlerts.length > 0 && (
                 <button
                   type="button"
                   onClick={onClearAlerts}
-                  className="text-rose-300 hover:underline"
+                  className="text-[#EF4444] hover:underline"
                 >
                   Clear
                 </button>
@@ -357,28 +357,28 @@ export default function CameraWatchConditionsPanel({
           </div>
 
           {watchAlerts.length === 0 ? (
-            <p className="text-xs text-slate-500">No watch alerts triggered in this session.</p>
+            <p className="text-xs text-[#737373]">No watch alerts triggered in this session.</p>
           ) : (
             <div className="jarvis-scroll max-h-56 space-y-2 overflow-y-auto pr-1">
               {watchAlerts.map((al) => (
                 <div
                   key={al.id}
-                  className="rounded-xl border border-amber-400/35 bg-amber-500/10 p-3 text-xs space-y-1"
+                  className="space-y-1 rounded-xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 p-3 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[9px]">
                     <span className={`rounded border px-1.5 py-0.5 ${
                       getAlertSeverity(al) === 'HIGH'
-                        ? 'border-rose-400/40 bg-rose-500/15 text-rose-200'
+                        ? 'border-[#EF4444]/40 bg-[#EF4444]/15 text-red-200'
                         : getAlertSeverity(al) === 'LOW'
-                          ? 'border-slate-400/30 bg-slate-500/10 text-slate-300'
-                          : 'border-amber-400/35 bg-amber-500/10 text-amber-200'
+                          ? 'border-[#303030] bg-[#262626] text-[#A3A3A3]'
+                          : 'border-[#F59E0B]/35 bg-[#F59E0B]/12 text-amber-200'
                     }`}>
                       {getAlertSeverity(al)} SEVERITY
                     </span>
                     {(() => {
                       const remaining = getCooldownRemainingMs(al, watchConditions, nowMs);
                       return (
-                        <span className={remaining > 0 ? 'text-cyan-200' : 'text-slate-400'}>
+                        <span className={remaining > 0 ? 'text-[#10A37F]' : 'text-[#A3A3A3]'}>
                           Cooldown {remaining > 0 ? `ACTIVE · ${Math.ceil(remaining / 1000)}s` : 'READY'}
                         </span>
                       );
@@ -395,13 +395,13 @@ export default function CameraWatchConditionsPanel({
                       <X className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                  <p className="text-slate-100">{al.message}</p>
+                  <p className="text-[#F5F5F5]">{al.message}</p>
                   <div className="flex flex-wrap gap-2 font-mono text-[10px] text-amber-200/80">
                     <span>{formatMessageTime(al.timestamp)}</span>
                     <span>· Conf: {al.confidence}</span>
                   </div>
                   {al.limitations?.length > 0 && (
-                    <p className="text-[10px] text-slate-400">{al.limitations[0]}</p>
+                    <p className="text-[10px] text-[#A3A3A3]">{al.limitations[0]}</p>
                   )}
                 </div>
               ))}
@@ -410,20 +410,20 @@ export default function CameraWatchConditionsPanel({
         </div>
 
         {/* Visual Events Log */}
-        <div className="rounded-2xl border border-white/10 bg-slate-950/65 p-4 space-y-2.5">
+        <div className="space-y-2.5 rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-mono text-[11px] text-cyan-300 uppercase">
+            <div className="flex items-center gap-2 font-mono text-[11px] text-[#10A37F] uppercase">
               <Clock className="h-3.5 w-3.5" />
               <span>Detected Visual Events ({filteredEvents.length}{eventFilter === 'ALL' ? '' : `/${visualEvents.length}`})</span>
             </div>
-            <label className="flex items-center gap-1.5 font-mono text-[9px] text-slate-400">
+            <label className="flex items-center gap-1.5 font-mono text-[9px] text-[#A3A3A3]">
               <Filter className="h-3 w-3" />
               <span className="sr-only">Filter visual event history</span>
               <select
                 aria-label="Visual event filter"
                 value={eventFilter}
                 onChange={(event) => setEventFilter(event.target.value)}
-                className="max-w-40 rounded-lg border border-white/15 bg-slate-950 px-2 py-1 text-[10px] text-slate-200"
+                className="max-w-40 rounded-lg border border-[#303030] bg-[#171717] px-2 py-1 text-[10px] text-[#F5F5F5]"
               >
                 <option value="ALL">All event types</option>
                 {eventTypes.map((type) => <option key={type} value={type}>{type}</option>)}
@@ -432,7 +432,7 @@ export default function CameraWatchConditionsPanel({
           </div>
 
           {filteredEvents.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#737373]">
               {visualEvents.length === 0
                 ? 'No transition events detected yet (requires 2+ sampled frames).'
                 : 'No events match this filter.'}
@@ -442,21 +442,21 @@ export default function CameraWatchConditionsPanel({
               {filteredEvents.map((ev, index) => (
                 <div
                   key={`${ev.eventId}-${ev.firstObservedAt}-${index}`}
-                  className="rounded-xl border border-white/10 bg-slate-900/75 p-2.5 text-xs space-y-1"
+                  className="space-y-1 rounded-xl border border-[#303030] bg-[#171717] p-2.5 text-xs"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-[10px]">
-                    <span className="rounded border border-cyan-400/30 bg-cyan-500/12 px-1.5 py-0.5 text-cyan-200">
+                    <span className="rounded border border-[#10A37F]/35 bg-[#10A37F]/12 px-1.5 py-0.5 text-[#10A37F]">
                       {ev.eventType}
                     </span>
-                    <span className="text-slate-400">
+                    <span className="text-[#A3A3A3]">
                       First: {formatMessageTime(ev.firstObservedAt)}
                       {ev.lastObservedAt && ev.lastObservedAt !== ev.firstObservedAt
                         ? ` · Last: ${formatMessageTime(ev.lastObservedAt)}`
                         : ''}
                     </span>
                   </div>
-                  <p className="text-slate-200">{ev.description}</p>
-                  <div className="font-mono text-[10px] text-slate-400">
+                  <p className="text-[#F5F5F5]">{ev.description}</p>
+                  <div className="font-mono text-[10px] text-[#A3A3A3]">
                     Conf: {ev.confidence} · {ev.limitations?.[0] || ''}
                   </div>
                 </div>

@@ -26,13 +26,13 @@ import {
 } from '../services/memoryService';
 
 const CATEGORY_BADGES = {
-  PERSONAL: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
-  PREFERENCES: 'border-violet-400/35 bg-violet-500/15 text-violet-200',
-  WORK: 'border-blue-400/35 bg-blue-500/15 text-blue-200',
-  EDUCATION: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
-  PROJECTS: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-  GOALS: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
-  GENERAL: 'border-slate-400/30 bg-slate-500/15 text-slate-200',
+  PERSONAL: 'border-[#10A37F]/40 bg-[#10A37F]/12 text-[#10A37F]',
+  PREFERENCES: 'border-violet-400/35 bg-violet-500/12 text-violet-200',
+  WORK: 'border-sky-400/35 bg-sky-500/12 text-sky-200',
+  EDUCATION: 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200',
+  PROJECTS: 'border-[#F59E0B]/40 bg-[#F59E0B]/12 text-amber-200',
+  GOALS: 'border-[#EF4444]/40 bg-[#EF4444]/12 text-red-200',
+  GENERAL: 'border-[#303030] bg-[#262626] text-[#A3A3A3]',
 };
 
 function formatMemoryDate(value) {
@@ -255,16 +255,16 @@ export default function MemoryPage() {
         className="mx-auto max-w-5xl space-y-6 pb-8"
       >
         {/* Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-cyan-400/12 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
-            <div className="font-mono text-[11px] tracking-[0.2em] text-cyan-400 uppercase">
-              Neural Personalization Core
+            <div className="text-[11px] font-medium tracking-wider text-[#10A37F] uppercase">
+              Personalization Core
             </div>
-            <h1 className="mt-1 flex items-center gap-2.5 font-display text-2xl font-bold tracking-wider text-white uppercase sm:text-3xl">
-              <Brain className="h-6 w-6 text-cyan-400" />
+            <h1 className="mt-1 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#F5F5F5] sm:text-3xl">
+              <Brain className="h-6 w-6 text-[#10A37F]" />
               <span>AI Memory Vault</span>
             </h1>
-            <p className="mt-1 text-xs text-slate-400 sm:text-sm">
+            <p className="mt-1 text-xs text-[#A3A3A3] sm:text-sm">
               Inspect, curate, search, and control long-term facts {settings.assistantName} uses across conversations.
             </p>
           </div>
@@ -273,7 +273,7 @@ export default function MemoryPage() {
             <button
               type="button"
               onClick={() => setIsAddOpen((prev) => !prev)}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-2 text-xs font-semibold text-cyan-100 shadow-[0_0_20px_rgba(0,229,255,0.12)] transition hover:border-cyan-300 hover:bg-cyan-500/25"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-3.5 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               <Plus className="h-4 w-4" />
               <span>{isAddOpen ? 'Close Form' : 'Add Memory'}</span>
@@ -283,7 +283,7 @@ export default function MemoryPage() {
               type="button"
               onClick={() => setConfirmClearAllOpen(true)}
               disabled={totalActive === 0 && memories.length === 0}
-              className="inline-flex items-center gap-2 rounded-xl border border-rose-400/30 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-200 transition hover:border-rose-400/60 hover:bg-rose-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-3.5 py-2 text-xs font-medium text-red-200 transition hover:bg-[#EF4444]/20 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 className="h-3.5 w-3.5" />
               <span>Clear All</span>
@@ -293,55 +293,55 @@ export default function MemoryPage() {
 
         {/* Summary Metrics */}
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="glass-panel rounded-2xl p-4">
-            <div className="font-mono text-[10px] tracking-widest text-slate-400 uppercase">
+          <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+            <div className="text-xs font-medium text-[#A3A3A3]">
               Stored Active Memories
             </div>
-            <div className="mt-1 font-display text-2xl font-bold text-white">{totalActive}</div>
+            <div className="mt-1 text-2xl font-semibold text-[#F5F5F5]">{totalActive}</div>
           </div>
 
-          <div className="glass-panel rounded-2xl p-4">
-            <div className="font-mono text-[10px] tracking-widest text-slate-400 uppercase">
+          <div className="rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4">
+            <div className="text-xs font-medium text-[#A3A3A3]">
               Active Domains
             </div>
-            <div className="mt-1 font-display text-2xl font-bold text-cyan-300">
-              {activeCategoryCount} <span className="text-xs font-normal text-slate-400">/ {MEMORY_CATEGORIES.length}</span>
+            <div className="mt-1 text-2xl font-semibold text-[#10A37F]">
+              {activeCategoryCount} <span className="text-xs font-normal text-[#737373]">/ {MEMORY_CATEGORIES.length}</span>
             </div>
           </div>
 
           <button
             type="button"
             onClick={() => navigate('/settings')}
-            className="glass-panel flex items-center justify-between rounded-2xl p-4 text-left transition hover:border-cyan-400/35"
+            className="flex items-center justify-between rounded-2xl border border-[#303030] bg-[#1E1E1E] p-4 text-left transition hover:border-[#404040]"
           >
             <div>
-              <div className="font-mono text-[10px] tracking-widest text-slate-400 uppercase">
+              <div className="text-xs font-medium text-[#A3A3A3]">
                 Memory Retrieval Status
               </div>
               <div className="mt-1 flex items-center gap-2">
                 <span
                   className={`h-2 w-2 rounded-full ${
-                    settings.memoryEnabled ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'bg-amber-400'
+                    settings.memoryEnabled ? 'bg-[#10A37F]' : 'bg-[#F59E0B]'
                   }`}
                 />
-                <span className="text-sm font-semibold text-white">
+                <span className="text-sm font-medium text-[#F5F5F5]">
                   {settings.memoryEnabled ? 'Enabled & Active' : 'Disabled in Settings'}
                 </span>
               </div>
             </div>
-            <Sparkles className="h-4 w-4 text-cyan-400" />
+            <Sparkles className="h-4 w-4 text-[#10A37F]" />
           </button>
         </div>
 
         {!settings.memoryEnabled && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-100">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-4 py-3 text-xs text-amber-100">
             <span>
               AI Memory is currently <strong>disabled</strong>. Saved memories will not be injected into Gemini responses or automatically extracted until re-enabled.
             </span>
             <button
               type="button"
               onClick={() => navigate('/settings')}
-              className="rounded-lg border border-amber-300/40 bg-amber-400/15 px-3 py-1 font-semibold text-amber-100 transition hover:bg-amber-400/25"
+              className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/15 px-3 py-1 font-medium text-amber-100 transition hover:bg-[#F59E0B]/25"
             >
               Open Settings
             </button>
@@ -349,13 +349,13 @@ export default function MemoryPage() {
         )}
 
         {error && (
-          <div className="flex items-start justify-between gap-3 rounded-2xl border border-rose-500/35 bg-rose-500/12 px-4 py-3 text-xs text-rose-100">
+          <div className="flex items-start justify-between gap-3 rounded-2xl border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-3 text-xs text-red-100">
             <div className="flex items-center gap-2">
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-300" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-[#EF4444]" />
               <span>{error}</span>
             </div>
             <button type="button" onClick={() => setError('')} aria-label="Dismiss error">
-              <X className="h-4 w-4 text-rose-200" />
+              <X className="h-4 w-4 text-red-200" />
             </button>
           </div>
         )}
@@ -368,14 +368,14 @@ export default function MemoryPage() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               onSubmit={handleCreateMemory}
-              className="glass-panel overflow-hidden rounded-2xl border border-cyan-400/30 p-5"
+              className="overflow-hidden rounded-2xl border border-[#10A37F]/40 bg-[#1E1E1E] p-5"
             >
-              <h2 className="font-display text-sm font-semibold tracking-wider text-white uppercase">
+              <h2 className="text-base font-semibold text-[#F5F5F5]">
                 Store Explicit Long-Term Memory
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-400 uppercase">
+                  <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
                     Memory Statement
                   </label>
                   <textarea
@@ -385,18 +385,18 @@ export default function MemoryPage() {
                     value={newContent}
                     onChange={(e) => setNewContent(e.target.value)}
                     placeholder="e.g. User is building JARVIS using React, Node.js, Express, and MongoDB."
-                    className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] placeholder-[#737373] transition focus:border-[#10A37F] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-400 uppercase">
+                  <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
                     Category
                   </label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
-                    className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                   >
                     {MEMORY_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -407,9 +407,9 @@ export default function MemoryPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1.5 flex justify-between font-mono text-[11px] tracking-wider text-slate-400 uppercase">
+                  <label className="mb-1.5 flex justify-between text-xs font-medium text-[#A3A3A3]">
                     <span>Importance Score</span>
-                    <span className="text-cyan-300">{newImportance} / 10</span>
+                    <span className="font-mono text-[#10A37F]">{newImportance} / 10</span>
                   </label>
                   <input
                     type="range"
@@ -417,12 +417,12 @@ export default function MemoryPage() {
                     max="10"
                     value={newImportance}
                     onChange={(e) => setNewImportance(Number(e.target.value))}
-                    className="mt-2 w-full accent-cyan-400"
+                    className="mt-2 w-full accent-[#10A37F]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block font-mono text-[11px] tracking-wider text-slate-400 uppercase">
+                  <label className="mb-1.5 block text-xs font-medium text-[#A3A3A3]">
                     Tags (comma separated)
                   </label>
                   <input
@@ -430,7 +430,7 @@ export default function MemoryPage() {
                     value={newTags}
                     onChange={(e) => setNewTags(e.target.value)}
                     placeholder="mern, project, react"
-                    className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/80 px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3.5 py-2 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
                   />
                 </div>
               </div>
@@ -439,14 +439,14 @@ export default function MemoryPage() {
                 <button
                   type="button"
                   onClick={() => setIsAddOpen(false)}
-                  className="rounded-xl border border-white/10 px-4 py-2 text-xs text-slate-300 transition hover:bg-white/5"
+                  className="rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs text-[#A3A3A3] transition hover:text-[#F5F5F5]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting || newContent.trim().length < 2}
-                  className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/50 bg-cyan-500/20 px-4 py-2 text-xs font-semibold text-cyan-100 transition hover:bg-cyan-500/30 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#10A37F] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#0E8F70] disabled:opacity-50"
                 >
                   {isSubmitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Save Memory</span>
@@ -460,20 +460,20 @@ export default function MemoryPage() {
         <div className="space-y-3">
           <form onSubmit={handleSearchSubmit} className="flex flex-wrap gap-2">
             <div className="relative min-w-[220px] flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737373]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search memories by keyword, project, preference, or tag..."
-                className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 py-2.5 pr-9 pl-10 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-xl border border-[#303030] bg-[#1E1E1E] py-2.5 pr-9 pl-10 text-sm text-[#F5F5F5] placeholder-[#737373] focus:border-[#10A37F] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-3 -translate-y-1/2 text-slate-400 hover:text-white"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 text-[#737373] hover:text-[#F5F5F5]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -481,7 +481,7 @@ export default function MemoryPage() {
             </div>
             <button
               type="submit"
-              className="rounded-xl border border-cyan-400/35 bg-cyan-500/15 px-4 py-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+              className="rounded-xl bg-[#10A37F] px-4 py-2.5 text-xs font-medium text-white transition hover:bg-[#0E8F70]"
             >
               Search
             </button>
@@ -498,12 +498,12 @@ export default function MemoryPage() {
                   onClick={() => handleCategoryChange(cat)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] transition ${
                     isSelected
-                      ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-100 shadow-[0_0_12px_rgba(0,229,255,0.2)]'
-                      : 'border-white/10 bg-slate-900/60 text-slate-400 hover:border-cyan-400/30 hover:text-slate-200'
+                      ? 'border-[#10A37F] bg-[#10A37F]/15 text-[#10A37F]'
+                      : 'border-[#303030] bg-[#1E1E1E] text-[#A3A3A3] hover:border-[#404040] hover:text-[#F5F5F5]'
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className="rounded bg-white/10 px-1.5 text-[10px] text-slate-300">
+                  <span className="rounded bg-[#262626] px-1.5 text-[10px] text-[#A3A3A3]">
                     {badgeCount}
                   </span>
                 </button>
@@ -518,29 +518,29 @@ export default function MemoryPage() {
             {[1, 2, 3, 4].map((skeleton) => (
               <div
                 key={skeleton}
-                className="glass-panel animate-pulse rounded-2xl border border-white/5 p-5"
+                className="animate-pulse rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5"
               >
                 <div className="flex items-center justify-between">
-                  <div className="h-5 w-24 rounded-full bg-slate-800" />
-                  <div className="h-4 w-16 rounded bg-slate-800" />
+                  <div className="h-5 w-24 rounded-full bg-[#262626]" />
+                  <div className="h-4 w-16 rounded bg-[#262626]" />
                 </div>
-                <div className="mt-4 h-4 w-full rounded bg-slate-800" />
-                <div className="mt-2 h-4 w-3/4 rounded bg-slate-800" />
-                <div className="mt-5 h-3 w-36 rounded bg-slate-800" />
+                <div className="mt-4 h-4 w-full rounded bg-[#262626]" />
+                <div className="mt-2 h-4 w-3/4 rounded bg-[#262626]" />
+                <div className="mt-5 h-3 w-36 rounded bg-[#262626]" />
               </div>
             ))}
           </div>
         ) : memories.length === 0 ? (
-          <div className="glass-panel flex flex-col items-center justify-center rounded-2xl px-6 py-12 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#303030] bg-[#1E1E1E] px-6 py-12 text-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#303030] bg-[#262626] text-[#10A37F]">
               <Brain className="h-6 w-6" />
             </div>
-            <h3 className="mt-4 font-display text-lg font-semibold tracking-wider text-white uppercase">
+            <h3 className="mt-4 text-lg font-semibold text-[#F5F5F5]">
               {activeSearchTerm || selectedCategory !== 'ALL'
                 ? 'No Matching Memories Found'
                 : 'Memory Vault Empty'}
             </h3>
-            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#A3A3A3] sm:text-sm">
               {activeSearchTerm || selectedCategory !== 'ALL'
                 ? 'Try clearing your search filter or switching to ALL categories.'
                 : `Share your preferences, projects, goals, or study context with ${settings.assistantName} in chat, or click "Add Memory" above to create one manually.`}
@@ -552,7 +552,7 @@ export default function MemoryPage() {
                   setSelectedCategory('ALL');
                   handleClearSearch();
                 }}
-                className="mt-4 rounded-xl border border-cyan-400/35 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25"
+                className="mt-4 rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs font-medium text-[#F5F5F5] transition hover:bg-[#303030]"
               >
                 Reset Filters
               </button>
@@ -570,7 +570,7 @@ export default function MemoryPage() {
                   layout
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="glass-panel flex flex-col justify-between rounded-2xl border border-cyan-400/15 p-5 transition hover:border-cyan-400/35"
+                  className="flex flex-col justify-between rounded-2xl border border-[#303030] bg-[#1E1E1E] p-5 transition hover:border-[#404040]"
                 >
                   {isEditing ? (
                     <div className="space-y-3">
@@ -579,13 +579,13 @@ export default function MemoryPage() {
                         maxLength={500}
                         value={editContent}
                         onChange={(e) => setEditContent(e.target.value)}
-                        className="w-full rounded-xl border border-cyan-400/30 bg-slate-950/90 px-3 py-2 text-sm text-white focus:border-cyan-400 focus:outline-none"
+                        className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-2 text-sm text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                       />
                       <div className="grid grid-cols-2 gap-2">
                         <select
                           value={editCategory}
                           onChange={(e) => setEditCategory(e.target.value)}
-                          className="rounded-xl border border-white/15 bg-slate-950/85 px-2.5 py-2 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                          className="rounded-xl border border-[#303030] bg-[#171717] px-2.5 py-2 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                         >
                           {MEMORY_CATEGORIES.map((cat) => (
                             <option key={cat} value={cat}>
@@ -593,7 +593,7 @@ export default function MemoryPage() {
                             </option>
                           ))}
                         </select>
-                        <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/85 px-2.5 py-1.5 text-xs text-slate-300">
+                        <div className="flex items-center gap-2 rounded-xl border border-[#303030] bg-[#171717] px-2.5 py-1.5 text-xs text-[#A3A3A3]">
                           <span>Imp:</span>
                           <input
                             type="number"
@@ -601,7 +601,7 @@ export default function MemoryPage() {
                             max={10}
                             value={editImportance}
                             onChange={(e) => setEditImportance(Number(e.target.value))}
-                            className="w-full bg-transparent text-white focus:outline-none"
+                            className="w-full bg-transparent text-[#F5F5F5] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -610,13 +610,13 @@ export default function MemoryPage() {
                         value={editTags}
                         onChange={(e) => setEditTags(e.target.value)}
                         placeholder="Tags (comma separated)"
-                        className="w-full rounded-xl border border-white/15 bg-slate-950/85 px-3 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none"
+                        className="w-full rounded-xl border border-[#303030] bg-[#171717] px-3 py-1.5 text-xs text-[#F5F5F5] focus:border-[#10A37F] focus:outline-none"
                       />
                       <div className="flex justify-end gap-2 pt-1">
                         <button
                           type="button"
                           onClick={cancelEditing}
-                          className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-slate-300 hover:bg-white/5"
+                          className="rounded-lg border border-[#303030] bg-[#262626] px-3 py-1.5 text-xs text-[#A3A3A3] hover:text-[#F5F5F5]"
                         >
                           Cancel
                         </button>
@@ -624,7 +624,7 @@ export default function MemoryPage() {
                           type="button"
                           onClick={() => handleSaveEdit(memory.id)}
                           disabled={isSavingEdit || editContent.trim().length < 2}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-400/45 bg-cyan-500/20 px-3 py-1.5 text-xs font-semibold text-cyan-100 hover:bg-cyan-500/30 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#10A37F] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#0E8F70] disabled:opacity-50"
                         >
                           {isSavingEdit ? (
                             <Loader2 className="h-3 w-3 animate-spin" />
@@ -645,11 +645,11 @@ export default function MemoryPage() {
                             >
                               {memory.category}
                             </span>
-                            <span className="rounded-full border border-white/10 bg-slate-900/70 px-2 py-0.5 font-mono text-[10px] text-slate-300">
+                            <span className="rounded-full border border-[#303030] bg-[#262626] px-2 py-0.5 font-mono text-[10px] text-[#A3A3A3]">
                               Imp {memory.importance}/10
                             </span>
                             {typeof memory.relevanceScore === 'number' && (
-                              <span className="rounded-full border border-cyan-400/25 bg-cyan-500/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+                              <span className="rounded-full border border-[#10A37F]/35 bg-[#10A37F]/12 px-2 py-0.5 font-mono text-[10px] text-[#10A37F]">
                                 Match {Math.round(memory.relevanceScore * 100)}%
                               </span>
                             )}
@@ -659,7 +659,7 @@ export default function MemoryPage() {
                             <button
                               type="button"
                               onClick={() => startEditing(memory)}
-                              className="rounded-lg p-1.5 text-slate-400 transition hover:bg-cyan-500/15 hover:text-cyan-200"
+                              className="rounded-lg p-1.5 text-[#A3A3A3] transition hover:bg-[#262626] hover:text-[#F5F5F5]"
                               title="Edit memory"
                               aria-label="Edit memory"
                             >
@@ -669,7 +669,7 @@ export default function MemoryPage() {
                               type="button"
                               onClick={() => handleDeleteOne(memory.id)}
                               disabled={deletingId === memory.id}
-                              className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-300 disabled:opacity-40"
+                              className="rounded-lg p-1.5 text-[#A3A3A3] transition hover:bg-[#EF4444]/15 hover:text-red-300 disabled:opacity-40"
                               title="Delete memory"
                               aria-label="Delete memory"
                             >
@@ -682,16 +682,16 @@ export default function MemoryPage() {
                           </div>
                         </div>
 
-                        <p className="mt-3 text-sm leading-relaxed text-slate-100">{memory.content}</p>
+                        <p className="mt-3 text-sm leading-relaxed text-[#F5F5F5]">{memory.content}</p>
 
                         {Array.isArray(memory.tags) && memory.tags.length > 0 && (
                           <div className="mt-3 flex flex-wrap gap-1.5">
                             {memory.tags.map((tag) => (
                               <span
                                 key={tag}
-                                className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-slate-950/60 px-2 py-0.5 font-mono text-[10px] text-slate-400"
+                                className="inline-flex items-center gap-1 rounded-md border border-[#303030] bg-[#171717] px-2 py-0.5 font-mono text-[10px] text-[#A3A3A3]"
                               >
-                                <Tag className="h-2.5 w-2.5 text-cyan-400/70" />
+                                <Tag className="h-2.5 w-2.5 text-[#10A37F]" />
                                 {tag}
                               </span>
                             ))}
@@ -699,9 +699,9 @@ export default function MemoryPage() {
                         )}
                       </div>
 
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/8 pt-3 font-mono text-[10px] text-slate-400">
+                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#303030] pt-3 font-mono text-[10px] text-[#737373]">
                         <span className="inline-flex items-center gap-1">
-                          <Calendar className="h-3 w-3 text-cyan-400/70" />
+                          <Calendar className="h-3 w-3 text-[#10A37F]" />
                           Created {formatMemoryDate(memory.createdAt)}
                         </span>
                         <span>Conf {Math.round((memory.confidence ?? 0.85) * 100)}%</span>
@@ -728,17 +728,17 @@ export default function MemoryPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="glass-panel w-full max-w-md rounded-2xl border border-rose-400/40 p-6"
+              className="w-full max-w-md rounded-2xl border border-[#EF4444]/40 bg-[#1E1E1E] p-6"
             >
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-400/40 bg-rose-500/15 text-rose-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/15 text-[#EF4444]">
                   <Trash2 className="h-5 w-5" />
                 </div>
                 <div>
-                  <h3 className="font-display text-base font-bold tracking-wider text-white uppercase">
+                  <h3 className="text-base font-semibold text-[#F5F5F5]">
                     Erase All Long-Term Memories?
                   </h3>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <p className="mt-0.5 text-xs text-[#A3A3A3]">
                     This action permanently deletes all {totalActive} saved memories for your account and cannot be undone.
                   </p>
                 </div>
@@ -749,7 +749,7 @@ export default function MemoryPage() {
                   type="button"
                   onClick={() => setConfirmClearAllOpen(false)}
                   disabled={isClearingAll}
-                  className="rounded-xl border border-white/15 px-4 py-2 text-xs font-medium text-slate-300 transition hover:bg-white/5"
+                  className="rounded-xl border border-[#303030] bg-[#262626] px-4 py-2 text-xs font-medium text-[#A3A3A3] transition hover:text-[#F5F5F5]"
                 >
                   Cancel
                 </button>
@@ -757,7 +757,7 @@ export default function MemoryPage() {
                   type="button"
                   onClick={handleConfirmClearAll}
                   disabled={isClearingAll}
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-400/50 bg-rose-500/25 px-4 py-2 text-xs font-semibold text-rose-100 transition hover:bg-rose-500/35 disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#EF4444] px-4 py-2 text-xs font-medium text-white transition hover:bg-red-600 disabled:opacity-50"
                 >
                   {isClearingAll && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>Confirm Clear All</span>

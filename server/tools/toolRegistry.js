@@ -10,6 +10,7 @@ import { weatherToolDefinition } from './weatherTool.js';
 import { webSearchToolDefinition } from './webSearchTool.js';
 import { PHASE5_SYSTEM_TOOLS } from './systemTools.js';
 import { PHASE6_PROACTIVE_TOOLS } from './proactiveTools.js';
+import { PHASE7ED_MULTIMODAL_TOOLS } from './multimodalTools.js';
 
 const REGISTERED_TOOLS = [
   dateTimeToolDefinition,
@@ -22,6 +23,7 @@ const REGISTERED_TOOLS = [
   deleteTaskToolDefinition,
   ...PHASE5_SYSTEM_TOOLS,
   ...PHASE6_PROACTIVE_TOOLS,
+  ...PHASE7ED_MULTIMODAL_TOOLS,
 ];
 
 const TOOL_MAP = new Map(REGISTERED_TOOLS.map((tool) => [tool.name, tool]));

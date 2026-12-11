@@ -17,21 +17,58 @@ const MAX_TOOL_ROUNDS = 5;
  * Converts persisted MongoDB conversation messages + new prompt into
  * Interactions API Step objects (`user_input` / `model_output`).
  */
-export function buildInteractionSteps(historyMessages = [], newUserMessage) {
+export function buildInteractionSteps(historyMessages = [], newUserMessage, multimodal = null) {
   const recent = historyMessages.slice(-MAX_CONTEXT_MESSAGES);
   const steps = [];
 
   for (const msg of recent) {
     if (!msg || typeof msg.content !== 'string' || !msg.content.trim()) continue;
+    let textContent = msg.content;
+    if (msg.role === 'user' && Array.isArray(msg.attachments) && msg.attachments.length > 0) {
+      const attNotes = msg.attachments
+        .slice(0, 5)
+        .map((att) => {
+          const pagesNote =
+            Array.isArray(att.retrievedPages) && att.retrievedPages.length > 0
+              ? ` pages ${att.retrievedPages.join(', ')}`
+              : '';
+          const freshnessNote = att.freshness?.status ? ` (${att.freshness.status})` : '';
+          return `${att.kind}: ${att.label || 'context'}${pagesNote}${freshnessNote}`;
+        })
+        .join('; ');
+      textContent = `${textContent}\n[Attached context in that turn: ${attNotes}]`;
+    }
     steps.push({
       type: msg.role === 'assistant' ? 'model_output' : 'user_input',
-      content: [{ type: 'text', text: msg.content }],
+      content: [{ type: 'text', text: textContent }],
     });
   }
 
+  const contextSections = Array.isArray(multimodal?.contextSections)
+    ? multimodal.contextSections.filter((s) => typeof s === 'string' && s.trim())
+    : [];
+  const inlineImages = Array.isArray(multimodal?.inlineImages) ? multimodal.inlineImages : [];
+
+  const finalUserText =
+    contextSections.length > 0
+      ? `${contextSections.join('\n\n')}\n\nUser message: ${newUserMessage}`
+      : newUserMessage;
+
+  const userContentParts = [];
+  for (const img of inlineImages) {
+    if (img?.base64Data && img?.mimeType) {
+      userContentParts.push({
+        type: 'image',
+        data: img.base64Data,
+        mime_type: img.mimeType,
+      });
+    }
+  }
+  userContentParts.push({ type: 'text', text: finalUserText });
+
   steps.push({
     type: 'user_input',
-    content: [{ type: 'text', text: newUserMessage }],
+    content: userContentParts,
   });
 
   return steps;
@@ -175,6 +212,10 @@ function summarizeToolResult(name, result) {
       return `Compiled briefing (${result.overdueTasks?.length ?? 0} overdue, ${result.approachingDeadlines?.length ?? 0} upcoming)`;
     case 'get_productivity_insights':
       return `Completion rate ${result.overview?.completionPercentage ?? 0}% (${result.overview?.completedTasks ?? 0}/${result.overview?.totalTasks ?? 0} tasks)`;
+    case 'list_multimodal_context':
+      return `Found ${result.documents?.length ?? 0} document(s) and ${result.visionAnalyses?.length ?? 0} vision record(s)`;
+    case 'search_uploaded_document':
+      return `Retrieved ${result.retrievedPageNumbers?.length ? `page(s) ${result.retrievedPageNumbers.join(', ')}` : 'passages'} from "${result.fileName}"`;
     default:
       return 'Completed';
   }
@@ -291,6 +332,7 @@ async function runSingleStreamRound({ ai, params, signal, timeoutMs, onChunk }) 
 export async function streamJarvisResponse({
   historyMessages = [],
   userMessage,
+  multimodal = null,
   assistantName,
   userId,
   userName,
@@ -323,7 +365,7 @@ export async function streamJarvisResponse({
     memories: retrievedMemories,
   });
   const tools = getGeminiFunctionDeclarations();
-  const initialSteps = buildInteractionSteps(historyMessages, userMessage);
+  const initialSteps = buildInteractionSteps(historyMessages, userMessage, multimodal);
 
   const linked = createLinkedSignal(signal, timeoutMs);
 

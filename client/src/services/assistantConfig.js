@@ -74,15 +74,21 @@ export const MEMORY_CATEGORIES = [
   'GENERAL',
 ];
 
+export const DEFAULT_VOICE_CONFIG = {
+  lang: 'en-IN',
+  rate: 0.95,
+  pitch: 1.05,
+};
+
 export const DEFAULT_SETTINGS = {
   assistantName: 'J.A.R.V.I.S.',
   operatorName: 'Local Operator',
-  voiceId: 'jarvis-classic',
-  voiceRate: 1.0,
-  voicePitch: 1.0,
+  voiceId: 'aria-neural',
+  voiceRate: DEFAULT_VOICE_CONFIG.rate,
+  voicePitch: DEFAULT_VOICE_CONFIG.pitch,
   voiceResponsesEnabled: true,
   speechVoiceURI: '',
-  recognitionLang: 'en-IN',
+  recognitionLang: DEFAULT_VOICE_CONFIG.lang,
   autoSubmitVoice: true,
   memoryEnabled: true,
   autoExtractMemory: true,

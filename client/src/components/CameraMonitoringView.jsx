@@ -70,6 +70,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
     voiceVisionNotice,
     clearVoiceVisionNotice,
     registerCameraVoiceController,
+    updateCameraSessionSnapshot,
     confirmPendingVoiceVisionCommand,
     cancelPendingVoiceVisionCommand,
   } = useAssistant();
@@ -566,6 +567,41 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
   }, [monitorState, stopMonitoring, pauseMonitoring, resumeMonitoring, askSceneQuestion]);
 
   const confirmCameraVoiceStart = useCallback(() => startMonitoring(), [startMonitoring]);
+
+  useEffect(() => {
+    const completedRecent = observations
+      .filter((o) => o.status === 'COMPLETED')
+      .slice(0, 5)
+      .reverse()
+      .map((o) => ({
+        timestamp: o.timestamp,
+        description: o.description || o.summary,
+        objects: o.objects || [],
+        persistentObjects: o.persistentObjects || [],
+        newlyObservedObjects: o.newlyObservedObjects || [],
+        disappearedObjects: o.disappearedObjects || [],
+        sceneChanges: o.sceneChanges || '',
+        visibleText: o.visibleText || '',
+        limitations: o.limitations || [],
+      }));
+
+    updateCameraSessionSnapshot({
+      monitorState,
+      observations: completedRecent,
+      lastAnalysisAt: latestObservation?.timestamp || null,
+      preserveObservations: completedRecent.length === 0,
+    });
+  }, [observations, monitorState, latestObservation?.timestamp, updateCameraSessionSnapshot]);
+
+  const handleClearSessionHistory = useCallback(() => {
+    clearSessionHistory();
+    updateCameraSessionSnapshot({
+      monitorState: 'IDLE',
+      observations: [],
+      lastAnalysisAt: null,
+      preserveObservations: false,
+    });
+  }, [clearSessionHistory, updateCameraSessionSnapshot]);
 
   useEffect(() => registerCameraVoiceController({
     handleCommand: handleVoiceCameraCommand,
@@ -1078,7 +1114,7 @@ export default function CameraMonitoringView({ monitorConfig = {} }) {
           {observations.length > 0 && (
             <button
               type="button"
-              onClick={clearSessionHistory}
+              onClick={handleClearSessionHistory}
               className="inline-flex items-center gap-1 rounded-lg border border-white/15 px-2.5 py-1 font-mono text-[10px] text-slate-300 hover:border-rose-400/40 hover:text-rose-200"
             >
               <Trash2 className="h-3 w-3" />

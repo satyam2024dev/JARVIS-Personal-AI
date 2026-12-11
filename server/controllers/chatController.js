@@ -8,8 +8,44 @@ import {
   streamJarvisResponse,
 } from '../services/geminiService.js';
 import { processConversationMemoryExtraction } from '../services/memoryExtractionService.js';
+import { cleanupTempFile } from '../services/imageProcessingService.js';
+import {
+  applyClearContextToState,
+  MultimodalContextError,
+  resolveChatMultimodalContext,
+} from '../services/multimodalContextService.js';
+
+function finalizeActiveContextForTurn(baseNextContext, resultText = '', uploadedNewImage = false) {
+  if (!baseNextContext) return undefined;
+  const next = { ...baseNextContext };
+  if (uploadedNewImage && next.recentImageSummary && !next.recentImageSummary.assistantSummary) {
+    next.recentImageSummary = {
+      ...next.recentImageSummary,
+      assistantSummary: String(resultText || '').trim().slice(0, 650),
+    };
+  }
+  return next;
+}
 
 const MAX_USER_MESSAGE_CHARS = 4000;
+
+function parseMemoryOptionsField(raw) {
+  if (!raw) return {};
+  if (typeof raw === 'object') return raw;
+  if (typeof raw === 'string') {
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return {};
+    }
+  }
+  return {};
+}
+
+function parseStreamFlag(raw) {
+  if (raw === false || raw === 'false' || raw === '0') return false;
+  return true;
+}
 
 function writeSSE(res, eventName, payload) {
   if (res.writableEnded || res.destroyed) return;
@@ -18,33 +54,47 @@ function writeSSE(res, eventName, payload) {
 
 /**
  * POST /api/chat/message
- * Sends a user prompt to Gemini AI (streaming via SSE by default) and saves
- * the turn in MongoDB only when the assistant response completes successfully.
+ * Sends a user prompt (and optional multimodal image/document/camera context) to Gemini AI
+ * and saves the turn in MongoDB only when the assistant response completes successfully.
  */
 export async function sendMessage(req, res, next) {
+  const tempImagePath = req.file?.path || null;
+
   try {
+    const body = req.body || {};
     const {
       message,
       conversationId,
       assistantName,
-      stream = true,
-      memoryOptions: rawMemoryOptions,
-    } = req.body || {};
+      imageKind,
+      documentId,
+      visionHistoryId,
+      cameraContext,
+      clearContext,
+    } = body;
+
+    const stream = parseStreamFlag(body.stream);
+    const parsedMemOpts = parseMemoryOptionsField(body.memoryOptions);
 
     const memoryOptions = {
-      enabled: rawMemoryOptions?.enabled !== false,
-      autoExtract: rawMemoryOptions?.autoExtract !== false,
-      reviewBeforeSaving: Boolean(rawMemoryOptions?.reviewBeforeSaving),
+      enabled: parsedMemOpts?.enabled !== false,
+      autoExtract: parsedMemOpts?.autoExtract !== false,
+      reviewBeforeSaving: Boolean(parsedMemOpts?.reviewBeforeSaving),
     };
 
-    if (typeof message !== 'string' || !message.trim()) {
+    const hasMultimodalInputs = Boolean(
+      req.file || documentId || visionHistoryId || cameraContext
+    );
+
+    const rawText = typeof message === 'string' ? message.trim() : '';
+    if (!rawText && !hasMultimodalInputs) {
       return res.status(400).json({
         success: false,
         message: 'Message text is required',
       });
     }
 
-    const trimmedMessage = message.trim();
+    const trimmedMessage = rawText || 'Please analyze the attached visual or document context.';
     if (trimmedMessage.length > MAX_USER_MESSAGE_CHARS) {
       return res.status(400).json({
         success: false,
@@ -74,6 +124,30 @@ export async function sendMessage(req, res, next) {
       }
     }
 
+    let multimodal;
+    try {
+      multimodal = await resolveChatMultimodalContext({
+        userId: req.user._id,
+        userQuestion: trimmedMessage,
+        imageFile: req.file || null,
+        imageKind,
+        documentId,
+        visionHistoryId,
+        cameraContext,
+        existingActiveContext: existingConversation?.activeContext || null,
+        clearContext,
+      });
+    } catch (mmErr) {
+      if (mmErr instanceof MultimodalContextError || mmErr?.statusCode) {
+        return res.status(mmErr.statusCode || 400).json({
+          success: false,
+          code: mmErr.code || 'INVALID_MULTIMODAL_CONTEXT',
+          message: mmErr.message,
+        });
+      }
+      throw mmErr;
+    }
+
     if (!isGeminiConfigured()) {
       return res.status(503).json({
         success: false,
@@ -85,6 +159,11 @@ export async function sendMessage(req, res, next) {
     const historyMessages = existingConversation ? existingConversation.messages : [];
     const abortController = new AbortController();
 
+    const attachmentsToPersist =
+      multimodal.attachments && multimodal.attachments.length > 0
+        ? multimodal.attachments
+        : undefined;
+
     if (stream === false) {
       res.on('close', () => {
         if (!res.writableEnded) {
@@ -95,6 +174,7 @@ export async function sendMessage(req, res, next) {
       const result = await streamJarvisResponse({
         historyMessages,
         userMessage: trimmedMessage,
+        multimodal,
         assistantName,
         userId: req.user._id,
         userName: req.user.name,
@@ -103,7 +183,12 @@ export async function sendMessage(req, res, next) {
       });
 
       const now = new Date();
-      const userMsgDoc = { role: 'user', content: trimmedMessage, timestamp: now };
+      const userMsgDoc = {
+        role: 'user',
+        content: trimmedMessage,
+        timestamp: now,
+        attachments: attachmentsToPersist,
+      };
       const assistantMsgDoc = {
         role: 'assistant',
         content: result.text,
@@ -114,12 +199,20 @@ export async function sendMessage(req, res, next) {
           usage: result.usage,
           toolExecutions: result.toolExecutions?.length ? result.toolExecutions : undefined,
           pendingActions: result.pendingActions?.length ? result.pendingActions : undefined,
+          multimodalUsed: multimodal.hasMultimodalContext || undefined,
         },
       };
+
+      const finalActiveContext = finalizeActiveContextForTurn(
+        multimodal.nextActiveContext,
+        result.text,
+        Boolean(req.file)
+      );
 
       let savedConversation;
       if (existingConversation) {
         existingConversation.messages.push(userMsgDoc, assistantMsgDoc);
+        if (finalActiveContext) existingConversation.activeContext = finalActiveContext;
         savedConversation = await existingConversation.save();
       } else {
         const title = await generateConversationTitle({
@@ -130,6 +223,7 @@ export async function sendMessage(req, res, next) {
           user: req.user._id,
           title,
           messages: [userMsgDoc, assistantMsgDoc],
+          activeContext: finalActiveContext,
         });
       }
 
@@ -174,12 +268,15 @@ export async function sendMessage(req, res, next) {
     writeSSE(res, 'status', {
       status: 'thinking',
       conversationId: existingConversation ? existingConversation._id.toString() : null,
+      multimodal: multimodal.hasMultimodalContext,
+      activeMode: multimodal.intentMode,
     });
 
     try {
       const result = await streamJarvisResponse({
         historyMessages,
         userMessage: trimmedMessage,
+        multimodal,
         assistantName,
         userId: req.user._id,
         userName: req.user.name,
@@ -202,7 +299,12 @@ export async function sendMessage(req, res, next) {
       }
 
       const now = new Date();
-      const userMsgDoc = { role: 'user', content: trimmedMessage, timestamp: now };
+      const userMsgDoc = {
+        role: 'user',
+        content: trimmedMessage,
+        timestamp: now,
+        attachments: attachmentsToPersist,
+      };
       const assistantMsgDoc = {
         role: 'assistant',
         content: result.text,
@@ -213,12 +315,20 @@ export async function sendMessage(req, res, next) {
           usage: result.usage,
           toolExecutions: result.toolExecutions?.length ? result.toolExecutions : undefined,
           pendingActions: result.pendingActions?.length ? result.pendingActions : undefined,
+          multimodalUsed: multimodal.hasMultimodalContext || undefined,
         },
       };
+
+      const finalActiveContext = finalizeActiveContextForTurn(
+        multimodal.nextActiveContext,
+        result.text,
+        Boolean(req.file)
+      );
 
       let savedConversation;
       if (existingConversation) {
         existingConversation.messages.push(userMsgDoc, assistantMsgDoc);
+        if (finalActiveContext) existingConversation.activeContext = finalActiveContext;
         savedConversation = await existingConversation.save();
       } else {
         const title = await generateConversationTitle({
@@ -230,6 +340,7 @@ export async function sendMessage(req, res, next) {
           user: req.user._id,
           title,
           messages: [userMsgDoc, assistantMsgDoc],
+          activeContext: finalActiveContext,
         });
       }
 
@@ -281,6 +392,10 @@ export async function sendMessage(req, res, next) {
       });
     }
     return next(err);
+  } finally {
+    if (tempImagePath) {
+      await cleanupTempFile(tempImagePath);
+    }
   }
 }
 
@@ -408,6 +523,45 @@ export async function deleteConversation(req, res, next) {
     return res.status(200).json({
       success: true,
       message: 'Conversation deleted successfully',
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+/**
+ * DELETE /api/chat/conversations/:id/context
+ * Clears active retained multimodal context (ALL, DOCUMENT, VISION, IMAGE, or CAMERA) on a user-owned conversation.
+ */
+export async function clearConversationContext(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid conversation ID',
+      });
+    }
+
+    const conversation = await Conversation.findOne({
+      _id: id,
+      user: req.user._id,
+    });
+
+    if (!conversation) {
+      return res.status(404).json({
+        success: false,
+        message: 'Conversation not found',
+      });
+    }
+
+    const scope = req.query?.scope || req.body?.scope || 'ALL';
+    conversation.activeContext = applyClearContextToState(conversation.activeContext, scope);
+    await conversation.save();
+
+    return res.status(200).json({
+      success: true,
+      conversation: conversation.toDetail(),
     });
   } catch (err) {
     return next(err);

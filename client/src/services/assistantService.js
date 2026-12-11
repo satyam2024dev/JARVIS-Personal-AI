@@ -20,6 +20,14 @@ export async function deleteConversationById(conversationId) {
   return data;
 }
 
+export async function clearConversationContextById(conversationId, scope = 'ALL') {
+  const { data } = await apiClient.delete(
+    `/chat/conversations/${conversationId}/context`,
+    { params: { scope } }
+  );
+  return data?.conversation;
+}
+
 /**
  * Sends a prompt to POST /api/chat/message over Server-Sent Events (fetch stream)
  * and delivers tool lifecycle events + progressive text chunks.
@@ -29,6 +37,7 @@ export async function streamChatMessage({
   conversationId,
   assistantName,
   memoryOptions,
+  multimodal = null,
   signal,
   onStatus,
   onToolStart,
@@ -36,20 +45,50 @@ export async function streamChatMessage({
   onChunk,
   onMemorySuggestions,
 }) {
-  const response = await fetch(`${API_BASE_URL}/chat/message`, {
-    method: 'POST',
-    credentials: 'include',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'text/event-stream',
-    },
-    body: JSON.stringify({
+  const hasImageFile = Boolean(multimodal?.imageFile);
+  let requestBody;
+  const headers = {
+    Accept: 'text/event-stream',
+  };
+
+  if (hasImageFile) {
+    const formData = new FormData();
+    formData.append('image', multimodal.imageFile);
+    formData.append('message', typeof message === 'string' ? message : '');
+    if (conversationId) formData.append('conversationId', conversationId);
+    if (assistantName) formData.append('assistantName', assistantName);
+    if (memoryOptions) formData.append('memoryOptions', JSON.stringify(memoryOptions));
+    formData.append('stream', 'true');
+    if (multimodal.imageKind) formData.append('imageKind', multimodal.imageKind);
+    if (multimodal.documentId) formData.append('documentId', multimodal.documentId);
+    if (multimodal.visionHistoryId) formData.append('visionHistoryId', multimodal.visionHistoryId);
+    if (multimodal.cameraContext) {
+      formData.append('cameraContext', JSON.stringify(multimodal.cameraContext));
+    }
+    if (multimodal.clearContext) {
+      formData.append('clearContext', Array.isArray(multimodal.clearContext) ? multimodal.clearContext.join(',') : String(multimodal.clearContext));
+    }
+    requestBody = formData;
+  } else {
+    headers['Content-Type'] = 'application/json';
+    requestBody = JSON.stringify({
       message,
       conversationId: conversationId || undefined,
       assistantName,
       memoryOptions,
+      documentId: multimodal?.documentId || undefined,
+      visionHistoryId: multimodal?.visionHistoryId || undefined,
+      cameraContext: multimodal?.cameraContext || undefined,
+      clearContext: multimodal?.clearContext || undefined,
       stream: true,
-    }),
+    });
+  }
+
+  const response = await fetch(`${API_BASE_URL}/chat/message`, {
+    method: 'POST',
+    credentials: 'include',
+    headers,
+    body: requestBody,
     signal,
   });
 

@@ -55,53 +55,237 @@ export function primeSpeechSynthesis() {
   }
 }
 
+const INDIAN_FEMALE_VOICE_HINTS = [
+  'neerja',
+  'heera',
+  'veena',
+  'priya',
+  'kavya',
+  'aditi',
+  'raveena',
+  'lekha',
+  'swara',
+  'ananya',
+  'isha',
+  'nisha',
+  'kalpana',
+  'kiran',
+];
+
+const ENGLISH_FEMALE_VOICE_HINTS = [
+  ...INDIAN_FEMALE_VOICE_HINTS,
+  'aria',
+  'jenny',
+  'sonia',
+  'libby',
+  'maisie',
+  'zira',
+  'samantha',
+  'hazel',
+  'susan',
+  'karen',
+  'moira',
+  'tessa',
+  'victoria',
+  'fiona',
+  'serena',
+  'kate',
+  'emma',
+  'ava',
+  'allison',
+  'michelle',
+  'monica',
+  'eva',
+  'natasha',
+  'clara',
+  'female',
+  'woman',
+];
+
+const MALE_VOICE_HINTS = [
+  'david',
+  'mark',
+  'ravi',
+  'prabhat',
+  'hemant',
+  'madhur',
+  'george',
+  'daniel',
+  'ryan',
+  'guy',
+  'christopher',
+  'eric',
+  'alex',
+  'fred',
+  'oliver',
+  'arthur',
+  'thomas',
+  'liam',
+  'male',
+  'man ',
+];
+
+function containsAnyHint(normalizedName, hints) {
+  return hints.some((hint) => new RegExp(`(^|[^a-z])${hint.trim()}([^a-z]|$)`, 'i').test(normalizedName));
+}
+
+export function isLikelyFemaleVoice(voice) {
+  const name = String(voice?.name || '').toLowerCase();
+  if (!name) return false;
+  if (containsAnyHint(name, ENGLISH_FEMALE_VOICE_HINTS)) return true;
+  if (containsAnyHint(name, MALE_VOICE_HINTS)) return false;
+  // Microsoft Edge Google-style Hindi/India female voices without explicit gender label
+  if (name.includes('google') && name.includes('female')) return true;
+  return false;
+}
+
+function isLikelyMaleVoice(voice) {
+  const name = String(voice?.name || '').toLowerCase();
+  if (!name) return false;
+  if (containsAnyHint(name, ENGLISH_FEMALE_VOICE_HINTS)) return false;
+  return containsAnyHint(name, MALE_VOICE_HINTS);
+}
+
+function scoreVoiceCandidate(voice, normalizedPref) {
+  const lang = String(voice?.lang || '').toLowerCase();
+  const name = String(voice?.name || '').toLowerCase();
+  const prefBase = normalizedPref.split('-')[0];
+  const isFemale = isLikelyFemaleVoice(voice);
+  const isMale = isLikelyMaleVoice(voice);
+
+  let score = 0;
+
+  // Language preference scoring: strongly prefer en-IN, then preferredLang, then English variants
+  if (lang === 'en-in') {
+    score += 130;
+  } else if (lang === normalizedPref) {
+    score += 110;
+  } else if (lang.startsWith('en-gb') || lang.startsWith('en-au') || lang.startsWith('en-ie')) {
+    score += 85;
+  } else if (lang.startsWith('en-') || lang === 'en') {
+    score += 75;
+  } else if (prefBase !== 'en' && lang.startsWith(`${prefBase}-`)) {
+    score += 80;
+  } else if (lang.startsWith('hi-in') && normalizedPref === 'en-in') {
+    score += 20;
+  } else {
+    score -= 80;
+  }
+
+  // Gender & natural voice quality scoring
+  if (isFemale) {
+    score += 110;
+    if (name.includes('neerja')) score += 25;
+    else if (containsAnyHint(name, INDIAN_FEMALE_VOICE_HINTS)) score += 16;
+    if (name.includes('natural')) score += 14;
+    if (name.includes('zira') || name.includes('aria') || name.includes('samantha') || name.includes('hazel')) {
+      score += 10;
+    }
+  } else if (isMale) {
+    score -= 75;
+  }
+
+  // Local OS synthesis receives a mild reliability bonus over non-female/ambiguous remote voices
+  if (voice?.localService === true) {
+    score += 10;
+  }
+
+  return score;
+}
+
 /**
- * Selects a reliable browser SpeechSynthesisVoice matching user preference.
- *
- * When preferredVoiceURI is empty ("Auto"), prefers local OS voices (`localService: true`)
- * so offline/cloud-blocked Microsoft Edge `Online (Natural)` voices do not hang silently.
- * If only remote voices exist in Auto mode, returns null so the browser uses its native
- * OS default speech synthesizer cleanly with `utterance.lang`.
+ * Resolves the best available browser SpeechSynthesisVoice along with selection metadata.
+ * Priority:
+ *  1. Exact user-selected voice (preferredVoiceURI)
+ *  2. Indian English (en-IN) female voice (e.g. Neerja, Heera, Veena)
+ *  3. Best English female fallback voice (e.g. Zira, Aria, Hazel, Samantha, Google UK Female)
+ *  4. Any en-IN or English voice if no female voice is installed
  */
-export function selectPreferredVoice(voices = [], preferredVoiceURI = '', preferredLang = 'en-IN') {
-  if (!Array.isArray(voices) || voices.length === 0) return null;
+export function resolveVoiceSelection(
+  voices = [],
+  preferredVoiceURI = '',
+  preferredLang = 'en-IN',
+  { excludeURIs = [] } = {}
+) {
+  if (!Array.isArray(voices) || voices.length === 0) {
+    return {
+      voice: null,
+      mode: 'BROWSER_DEFAULT',
+      isFemaleLikely: false,
+      reason: 'Browser voice list is empty; using OS default speech synthesizer.',
+    };
+  }
+
+  const excluded = new Set(Array.isArray(excludeURIs) ? excludeURIs : []);
+  const candidates = voices.filter((v) => v && !excluded.has(v.voiceURI));
+  if (candidates.length === 0) {
+    return {
+      voice: null,
+      mode: 'BROWSER_DEFAULT',
+      isFemaleLikely: false,
+      reason: 'All candidate voices were excluded; using OS default speech synthesizer.',
+    };
+  }
 
   if (preferredVoiceURI) {
-    const exactMatch = voices.find((v) => v.voiceURI === preferredVoiceURI);
-    if (exactMatch) return exactMatch;
+    const exactMatch = candidates.find((v) => v.voiceURI === preferredVoiceURI);
+    if (exactMatch) {
+      return {
+        voice: exactMatch,
+        mode: 'CUSTOM',
+        isFemaleLikely: isLikelyFemaleVoice(exactMatch),
+        reason: 'Using your explicitly selected voice.',
+      };
+    }
   }
 
   const normalizedPref = String(preferredLang || 'en-IN').toLowerCase();
-  const baseLang = normalizedPref.split('-')[0];
-  const localVoices = voices.filter((v) => v.localService === true);
+  let bestVoice = candidates[0];
+  let bestScore = -Infinity;
 
-  if (localVoices.length > 0) {
-    const exactLocal = localVoices.find(
-      (v) => typeof v.lang === 'string' && v.lang.toLowerCase() === normalizedPref
-    );
-    if (exactLocal) return exactLocal;
-
-    const enInLocal = localVoices.find(
-      (v) => typeof v.lang === 'string' && v.lang.toLowerCase() === 'en-in'
-    );
-    if (enInLocal && baseLang === 'en') return enInLocal;
-
-    const sameBaseLocal = localVoices.find(
-      (v) => typeof v.lang === 'string' && v.lang.toLowerCase().startsWith(`${baseLang}-`)
-    );
-    if (sameBaseLocal) return sameBaseLocal;
-
-    const anyEnglishLocal = localVoices.find(
-      (v) => typeof v.lang === 'string' && v.lang.toLowerCase().startsWith('en')
-    );
-    if (anyEnglishLocal) return anyEnglishLocal;
-
-    return localVoices.find((v) => v.default) || localVoices[0];
+  for (const voice of candidates) {
+    const score = scoreVoiceCandidate(voice, normalizedPref);
+    if (score > bestScore) {
+      bestScore = score;
+      bestVoice = voice;
+    }
   }
 
-  // No localService voices reported (common in Edge where 300+ cloud voices are listed):
-  // Return null in Auto mode so Edge uses its fast built-in OS synthesizer rather than stalling on cloud TTS.
-  return null;
+  const bestLang = String(bestVoice?.lang || '').toLowerCase();
+  const female = isLikelyFemaleVoice(bestVoice);
+
+  let mode = 'AUTO_FALLBACK';
+  let reason = 'Using best available browser voice fallback.';
+
+  if (female && bestLang === 'en-in') {
+    mode = 'AUTO_FEMALE_EN_IN';
+    reason = 'Selected natural Indian English (en-IN) female voice.';
+  } else if (female && bestLang.startsWith('en')) {
+    mode = 'AUTO_FEMALE_EN';
+    reason = 'No en-IN female voice detected; using English female fallback voice.';
+  } else if (bestLang.startsWith('en')) {
+    mode = 'AUTO_FALLBACK';
+    reason = 'No female English voice detected in this OS/browser; using available English voice.';
+  }
+
+  return {
+    voice: bestVoice,
+    mode,
+    isFemaleLikely: female,
+    reason,
+  };
+}
+
+/**
+ * Selects a reliable browser SpeechSynthesisVoice matching user preference.
+ */
+export function selectPreferredVoice(
+  voices = [],
+  preferredVoiceURI = '',
+  preferredLang = 'en-IN',
+  options = {}
+) {
+  return resolveVoiceSelection(voices, preferredVoiceURI, preferredLang, options).voice;
 }
 
 /**
@@ -163,6 +347,7 @@ const SCENE_QUESTION_PATTERNS = [
   /^what(?:'s| is) happening in front of me$/,
   /^what can you see(?: around me| in front of me)?$/,
   /^what objects can you see(?: around me| in front of me)?$/,
+  /^what objects are visible(?: around me| in front of me| on (?:the )?camera)?$/,
   /^has anything changed(?: recently| since .+)?$/,
   /^what(?: has)? changed(?: recently)?$/,
   /^describe (?:the )?(?:current )?scene(?: around me)?$/,

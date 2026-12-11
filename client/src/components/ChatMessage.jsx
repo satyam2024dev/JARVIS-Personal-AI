@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { AlertTriangle, Bot, Check, CheckCircle2, Copy, Trash2, User, Volume2, VolumeX, XCircle } from 'lucide-react';
+import { AlertTriangle, Bot, Camera, Check, CheckCircle2, Copy, Eye, FileText, Image as ImageIcon, Monitor, Trash2, User, Volume2, VolumeX, XCircle } from 'lucide-react';
 import { isValidElement, useMemo, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -160,6 +160,10 @@ export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' })
   } = useAssistant();
   const isUser = message.role === 'user';
   const formattedTime = formatMessageTime(message.timestamp);
+  const attachments = useMemo(
+    () => (Array.isArray(message.attachments) ? message.attachments : []),
+    [message.attachments]
+  );
   const toolExecutions = message.metadata?.toolExecutions || [];
   const pendingActions = message.metadata?.pendingActions || [];
 
@@ -230,7 +234,47 @@ export default function ChatMessage({ message, assistantName = 'J.A.R.V.I.S.' })
           }`}
         >
           {isUser ? (
-            message.content
+            <div className="space-y-2">
+              {attachments.length > 0 && (
+                <div className="flex flex-wrap gap-1.5">
+                  {attachments.map((att, idx) => {
+                    const freshStatus = att?.freshness?.status;
+                    const freshTone =
+                      freshStatus === 'STALE' || freshStatus === 'NO_RECENT_FRAME'
+                        ? 'border-amber-400/35 bg-amber-500/15 text-amber-100'
+                        : 'border-cyan-300/35 bg-cyan-500/15 text-cyan-100';
+                    const IconComp =
+                      att.kind === 'DOCUMENT'
+                        ? FileText
+                        : att.kind === 'CAMERA_CONTEXT' || att.kind === 'CAMERA_SNAPSHOT'
+                          ? Camera
+                          : att.kind === 'SCREEN'
+                            ? Monitor
+                            : att.kind === 'VISION_HISTORY'
+                              ? Eye
+                              : ImageIcon;
+                    return (
+                      <span
+                        key={`${att.kind}-${att.label}-${idx}`}
+                        className={`inline-flex max-w-full items-center gap-1.5 rounded-lg border px-2 py-0.5 font-mono text-[10px] ${freshTone}`}
+                      >
+                        <IconComp className="h-3 w-3 shrink-0" />
+                        <span className="max-w-[180px] truncate">{att.label || att.kind}</span>
+                        {Array.isArray(att.retrievedPages) && att.retrievedPages.length > 0 && (
+                          <span className="opacity-80">p.{att.retrievedPages.join(',')}</span>
+                        )}
+                        {freshStatus && freshStatus !== 'NONE' && (
+                          <span className="rounded bg-black/25 px-1 py-0.5 text-[9px] uppercase">
+                            {freshStatus.replace(/_/g, ' ')}
+                          </span>
+                        )}
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+              <span>{message.content}</span>
+            </div>
           ) : (
             <div className="min-w-0 space-y-1">
               {toolExecutions.length > 0 && (

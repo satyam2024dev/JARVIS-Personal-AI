@@ -159,6 +159,18 @@ const BASE_TOOL_POLICIES = {
     requiresApproval: false,
     reason: 'Reads aggregated user task and planner productivity statistics.',
   },
+
+  // Phase 7E-D: User-scoped Multimodal Context Lookup Tools
+  list_multimodal_context: {
+    riskLevel: PERMISSION_TIERS.READ_ONLY,
+    requiresApproval: false,
+    reason: 'Lists documents and vision analyses owned by the authenticated user.',
+  },
+  search_uploaded_document: {
+    riskLevel: PERMISSION_TIERS.READ_ONLY,
+    requiresApproval: false,
+    reason: 'Retrieves relevant text excerpts from a user-owned document.',
+  },
 };
 
 const COMMAND_RISK_OVERRIDES = {

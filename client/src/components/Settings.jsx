@@ -19,7 +19,9 @@ export default function Settings() {
     settings,
     updateSettings,
     resetSettings,
+    restoreVoiceDefaults,
     availableVoices,
+    selectedVoiceInfo,
     speechRecognitionSupported,
     speechSynthesisSupported,
     isSpeakingAudio,
@@ -77,7 +79,7 @@ export default function Settings() {
       stopSpeaking();
       return;
     }
-    speakText(`All ${settings.assistantName} voice systems are online and ready.`, settings, {
+    speakText(`Hello, I am ${settings.assistantName}. Voice systems are online and ready to assist you.`, settings, {
       force: true,
     });
   };
@@ -188,14 +190,51 @@ export default function Settings() {
               </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={triggerVoicePreview}
-              className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/12 px-3 py-1.5 text-xs font-medium text-cyan-200 transition hover:border-cyan-300/60 hover:bg-cyan-500/20"
-            >
-              {isSpeakingAudio ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-              {isSpeakingAudio ? 'Stop Voice Test' : 'Test Voice Output'}
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={restoreVoiceDefaults}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/12 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-cyan-400/40 hover:text-cyan-200"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                Restore Voice Defaults
+              </button>
+
+              <button
+                type="button"
+                onClick={triggerVoicePreview}
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/12 px-3 py-1.5 text-xs font-medium text-cyan-200 transition hover:border-cyan-300/60 hover:bg-cyan-500/20"
+              >
+                {isSpeakingAudio ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                {isSpeakingAudio ? 'Stop Voice Test' : 'Test Voice Output'}
+              </button>
+            </div>
+          </div>
+
+          {/* Active Resolved Browser Voice Banner */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/20 bg-cyan-500/8 px-4 py-2.5">
+            <div className="min-w-0">
+              <div className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
+                Active Speech Voice
+              </div>
+              <div className="truncate text-sm font-medium text-slate-100">
+                {selectedVoiceInfo?.voice
+                  ? `${selectedVoiceInfo.voice.name} (${selectedVoiceInfo.voice.lang})`
+                  : 'OS / Browser Default Synthesizer'}
+              </div>
+              <div className="text-[11px] text-slate-400">
+                {selectedVoiceInfo?.reason || 'Using browser default voice settings.'}
+              </div>
+            </div>
+            <span className="shrink-0 rounded-full border border-cyan-400/35 bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-cyan-200 uppercase">
+              {selectedVoiceInfo?.mode === 'CUSTOM'
+                ? 'Custom Voice'
+                : selectedVoiceInfo?.mode === 'AUTO_FEMALE_EN_IN'
+                  ? 'en-IN Female'
+                  : selectedVoiceInfo?.mode === 'AUTO_FEMALE_EN'
+                    ? 'Female Fallback'
+                    : 'Auto Fallback'}
+            </span>
           </div>
 
           {/* Toggle Switches */}
@@ -297,10 +336,10 @@ export default function Settings() {
                 disabled={!speechSynthesisSupported}
                 className="w-full rounded-xl border border-cyan-400/20 bg-slate-950/75 px-3.5 py-2.5 text-sm text-slate-100 focus:border-cyan-400/60 focus:outline-none disabled:opacity-50"
               >
-                <option value="">Auto (en-IN / Best Available)</option>
+                <option value="">Auto (Warm Female · en-IN / Best Available)</option>
                 {availableVoices.map((voice) => (
                   <option key={voice.voiceURI} value={voice.voiceURI}>
-                    {voice.name} ({voice.lang})
+                    {voice.name} ({voice.lang}){voice.localService ? ' · Local' : ''}
                   </option>
                 ))}
               </select>

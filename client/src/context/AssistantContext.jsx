@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { AssistantContext } from '../hooks/useAssistant';
 import { ASSISTANT_STATES, DEFAULT_SETTINGS } from '../services/assistantConfig';
 import {
+  clearConversationContextById,
   deleteConversationById,
   fetchConversationById,
   fetchConversations,
@@ -29,11 +30,46 @@ import {
   parseCameraVoiceCommand,
   parseCameraSceneFollowUp,
   primeSpeechSynthesis,
+  resolveVoiceSelection,
   selectPreferredVoice,
   splitTextForSpeech,
 } from '../services/voiceService';
 
 const SETTINGS_STORAGE_KEY = 'jarvis_phase1_settings';
+
+const INITIAL_CAMERA_SNAPSHOT = {
+  monitorState: 'IDLE',
+  observations: [],
+  lastAnalysisAt: null,
+  updatedAt: 0,
+};
+
+export const CAMERA_CONTEXT_STALE_MS = 300000;
+export const CAMERA_CONTEXT_EXPIRED_MS = 900000;
+
+function computeCameraFreshnessSnapshot(snapshot = INITIAL_CAMERA_SNAPSHOT) {
+  const obsList = Array.isArray(snapshot?.observations) ? snapshot.observations : [];
+  if (obsList.length === 0) {
+    return { status: 'NO_RECENT_FRAME', isStale: true, isExpired: false, ageMs: null, observationCount: 0 };
+  }
+  const latest = obsList[obsList.length - 1];
+  const ts = latest?.timestamp
+    ? Date.parse(latest.timestamp)
+    : snapshot?.lastAnalysisAt
+      ? Date.parse(snapshot.lastAnalysisAt)
+      : NaN;
+  const ageMs = Number.isFinite(ts) ? Math.max(0, Date.now() - ts) : null;
+  const isExpired = ageMs !== null && ageMs > CAMERA_CONTEXT_EXPIRED_MS;
+  const isStale = ageMs === null || ageMs > CAMERA_CONTEXT_STALE_MS;
+  return {
+    status: isExpired ? 'EXPIRED' : isStale ? 'STALE' : 'RECENT',
+    isStale,
+    isExpired,
+    ageMs,
+    observationCount: obsList.length,
+    lastObservationAt: Number.isFinite(ts) ? new Date(ts).toISOString() : null,
+  };
+}
 
 function loadSettingsFromStorage() {
   try {
@@ -52,6 +88,16 @@ function loadSettingsFromStorage() {
     if (!merged.recognitionLang || !String(merged.recognitionLang).trim()) {
       merged.recognitionLang = DEFAULT_SETTINGS.recognitionLang;
     }
+    const parsedRate = Number(merged.voiceRate);
+    merged.voiceRate =
+      Number.isFinite(parsedRate) && parsedRate >= 0.75 && parsedRate <= 1.5
+        ? parsedRate
+        : DEFAULT_SETTINGS.voiceRate;
+    const parsedPitch = Number(merged.voicePitch);
+    merged.voicePitch =
+      Number.isFinite(parsedPitch) && parsedPitch >= 0.7 && parsedPitch <= 1.3
+        ? parsedPitch
+        : DEFAULT_SETTINGS.voicePitch;
     return merged;
   } catch {
     return DEFAULT_SETTINGS;
@@ -104,11 +150,25 @@ export function AssistantProvider({ children }) {
   const [voiceVisionNotice, setVoiceVisionNotice] = useState('');
   const [isSpeakingAudio, setIsSpeakingAudio] = useState(false);
   const [availableVoices, setAvailableVoices] = useState(() => getAvailableBrowserVoices());
+  const [cameraSessionSnapshot, setCameraSessionSnapshot] = useState(INITIAL_CAMERA_SNAPSHOT);
+  const [retainedConversationContext, setRetainedConversationContext] = useState(null);
+  const [chatMultimodalDraft, setChatMultimodalDraft] = useState({
+    image: null,
+    document: null,
+    visionRecord: null,
+    includeCameraContext: false,
+  });
 
   const speechRecognitionSupported = useMemo(() => isSpeechRecognitionSupported(), []);
   const speechSynthesisSupported = useMemo(() => isSpeechSynthesisSupported(), []);
 
   const abortControllerRef = useRef(null);
+  const requestGenerationRef = useRef(0);
+  const conversationLoadGenRef = useRef(0);
+  const isSendingRequestRef = useRef(false);
+  const lastSubmitFingerprintRef = useRef({ key: '', at: 0 });
+  const pendingClearScopesRef = useRef(new Set());
+  const retainedContextRef = useRef(retainedConversationContext);
   const speakingTimerRef = useRef(null);
   const recognitionRef = useRef(null);
   const recognitionGenerationRef = useRef(0);
@@ -120,14 +180,35 @@ export function AssistantProvider({ children }) {
   const finalTranscriptRef = useRef('');
   const activeUtteranceRef = useRef(null);
   const speakSequenceRef = useRef(0);
+  const activeSpeakCallbacksRef = useRef(null);
   const speakDelayTimerRef = useRef(null);
   const speakWatchdogRef = useRef(null);
   const sendMessageRef = useRef(null);
+  const speakTextRef = useRef(null);
+  const statusRef = useRef(status);
   const settingsRef = useRef(settings);
+  const cameraSnapshotRef = useRef(cameraSessionSnapshot);
+  const chatDraftRef = useRef(chatMultimodalDraft);
+
+  useEffect(() => {
+    cameraSnapshotRef.current = cameraSessionSnapshot;
+  }, [cameraSessionSnapshot]);
+
+  useEffect(() => {
+    chatDraftRef.current = chatMultimodalDraft;
+  }, [chatMultimodalDraft]);
+
+  useEffect(() => {
+    retainedContextRef.current = retainedConversationContext;
+  }, [retainedConversationContext]);
 
   useEffect(() => {
     settingsRef.current = settings;
   }, [settings]);
+
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
 
   useEffect(() => {
     try {
@@ -161,6 +242,8 @@ export function AssistantProvider({ children }) {
   }, [speechSynthesisSupported]);
 
   const clearTimersAndRequests = useCallback(() => {
+    requestGenerationRef.current += 1;
+    isSendingRequestRef.current = false;
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
@@ -171,7 +254,19 @@ export function AssistantProvider({ children }) {
     }
   }, []);
 
+  const notifySupersededSpeech = useCallback((reason = 'interrupted') => {
+    const pending = activeSpeakCallbacksRef.current;
+    if (!pending) return;
+    activeSpeakCallbacksRef.current = null;
+    try {
+      pending.onError?.(reason);
+    } catch {
+      /* Speech callbacks must not interrupt voice cleanup. */
+    }
+  }, []);
+
   const stopSpeaking = useCallback(() => {
+    notifySupersededSpeech('interrupted');
     speakSequenceRef.current += 1;
     activeUtteranceRef.current = null;
     if (speakDelayTimerRef.current) {
@@ -199,7 +294,7 @@ export function AssistantProvider({ children }) {
     }
     setIsSpeakingAudio(false);
     setStatus((prev) => (prev === ASSISTANT_STATES.SPEAKING ? ASSISTANT_STATES.ONLINE : prev));
-  }, [speechSynthesisSupported]);
+  }, [notifySupersededSpeech, speechSynthesisSupported]);
 
   const stopListening = useCallback(() => {
     recognitionGenerationRef.current += 1;
@@ -220,10 +315,17 @@ export function AssistantProvider({ children }) {
   const speakText = useCallback(
     (rawText, overrideSettings = null, { force = false, onComplete, onError } = {}) => {
       const cfg = overrideSettings || settingsRef.current;
+      const mySeqId = speakSequenceRef.current + 1;
       const reportSpeechError = (reason) => {
+        if (activeSpeakCallbacksRef.current?.seqId === mySeqId) {
+          activeSpeakCallbacksRef.current = null;
+        }
         try { onError?.(reason); } catch { /* Speech callbacks must not interrupt voice cleanup. */ }
       };
       const reportSpeechComplete = () => {
+        if (activeSpeakCallbacksRef.current?.seqId === mySeqId) {
+          activeSpeakCallbacksRef.current = null;
+        }
         try { onComplete?.(); } catch { /* Speech callbacks must not interrupt voice cleanup. */ }
       };
 
@@ -264,11 +366,15 @@ export function AssistantProvider({ children }) {
 
       const synth = window.speechSynthesis;
       const voices = getAvailableBrowserVoices();
+      const triedVoiceURIs = new Set();
       let chosenVoice = selectPreferredVoice(
         voices,
         cfg.speechVoiceURI,
         cfg.recognitionLang || 'en-IN'
       );
+
+      const effectiveRate = Number(cfg.voiceRate) || DEFAULT_SETTINGS.voiceRate;
+      const effectivePitch = Number(cfg.voicePitch) || DEFAULT_SETTINGS.voicePitch;
 
       logVoiceDebug('Speech configuration prepared', {
         availableVoicesCount: voices.length,
@@ -276,14 +382,16 @@ export function AssistantProvider({ children }) {
           ? `${chosenVoice.name} (${chosenVoice.lang}, local=${chosenVoice.localService})`
           : 'OS / Browser Default',
         targetLang: chosenVoice?.lang || cfg.recognitionLang || 'en-IN',
-        rate: Number(cfg.voiceRate) || 1.0,
-        pitch: Number(cfg.voicePitch) || 1.0,
+        rate: effectiveRate,
+        pitch: effectivePitch,
         chunkCount: chunks.length,
         textPreview: spokenText.slice(0, 80),
       });
 
-      const seqId = speakSequenceRef.current + 1;
+      notifySupersededSpeech('interrupted');
+      const seqId = mySeqId;
       speakSequenceRef.current = seqId;
+      activeSpeakCallbacksRef.current = { seqId, onError };
 
       if (speakDelayTimerRef.current) {
         clearTimeout(speakDelayTimerRef.current);
@@ -311,8 +419,8 @@ export function AssistantProvider({ children }) {
           utterance.lang = cfg.recognitionLang || 'en-IN';
         }
 
-        utterance.rate = Number(cfg.voiceRate) || 1.0;
-        utterance.pitch = Number(cfg.voicePitch) || 1.0;
+        utterance.rate = effectiveRate;
+        utterance.pitch = effectivePitch;
 
         let started = false;
         if (speakWatchdogRef.current) {
@@ -333,10 +441,17 @@ export function AssistantProvider({ children }) {
             // Ignore cancel errors
           }
           if (chosenVoice && allowFallbackToDefault) {
-            chosenVoice = null;
+            if (chosenVoice.voiceURI) triedVoiceURIs.add(chosenVoice.voiceURI);
+            const nextVoice = selectPreferredVoice(
+              voices,
+              '',
+              cfg.recognitionLang || 'en-IN',
+              { excludeURIs: Array.from(triedVoiceURIs) }
+            );
+            chosenVoice = nextVoice;
             speakDelayTimerRef.current = setTimeout(() => {
               speakDelayTimerRef.current = null;
-              speakChunkAt(chunkIdx, false);
+              speakChunkAt(chunkIdx, Boolean(nextVoice));
             }, 80);
             return;
           }
@@ -388,7 +503,14 @@ export function AssistantProvider({ children }) {
           logVoiceDebug('Utterance error', { chunkIdx, error: errCode });
 
           if (chosenVoice && allowFallbackToDefault && errCode !== 'not-allowed' && errCode !== 'canceled' && errCode !== 'interrupted') {
-            chosenVoice = null;
+            if (chosenVoice.voiceURI) triedVoiceURIs.add(chosenVoice.voiceURI);
+            const nextVoice = selectPreferredVoice(
+              voices,
+              '',
+              cfg.recognitionLang || 'en-IN',
+              { excludeURIs: Array.from(triedVoiceURIs) }
+            );
+            chosenVoice = nextVoice;
             try {
               synth.cancel();
             } catch {
@@ -396,7 +518,7 @@ export function AssistantProvider({ children }) {
             }
             speakDelayTimerRef.current = setTimeout(() => {
               speakDelayTimerRef.current = null;
-              speakChunkAt(chunkIdx, false);
+              speakChunkAt(chunkIdx, Boolean(nextVoice));
             }, 80);
             return;
           }
@@ -451,8 +573,12 @@ export function AssistantProvider({ children }) {
         speakChunkAt(0);
       }
     },
-    [speechSynthesisSupported]
+    [notifySupersededSpeech, speechSynthesisSupported]
   );
+
+  useEffect(() => {
+    speakTextRef.current = speakText;
+  }, [speakText]);
 
   // Stop voice recognition and audio playback on route navigation
   useEffect(() => {
@@ -530,12 +656,241 @@ export function AssistantProvider({ children }) {
     setActiveMessages((prev) => prev.filter((msg) => !msg.isStreaming));
   }, [clearTimersAndRequests, stopListening, stopSpeaking]);
 
+  const updateCameraSessionSnapshot = useCallback((snapshot) => {
+    if (!snapshot || typeof snapshot !== 'object') return;
+    setCameraSessionSnapshot((prev) => {
+      const incomingObs = Array.isArray(snapshot.observations)
+        ? snapshot.observations.slice(-5)
+        : [];
+      const keepPrev = Boolean(snapshot.preserveObservations) && prev.observations.length > 0 && incomingObs.length === 0;
+      return {
+        monitorState: String(snapshot.monitorState || prev.monitorState || 'IDLE'),
+        observations: keepPrev ? prev.observations : incomingObs,
+        lastAnalysisAt: keepPrev ? prev.lastAnalysisAt : (snapshot.lastAnalysisAt || null),
+        updatedAt: Date.now(),
+      };
+    });
+  }, []);
+
+  const attachChatImage = useCallback((file, kind = 'IMAGE') => {
+    if (!file) return;
+    setChatMultimodalDraft((prev) => {
+      if (prev.image?.previewUrl) {
+        try {
+          URL.revokeObjectURL(prev.image.previewUrl);
+        } catch {
+          // Ignore URL cleanup errors
+        }
+      }
+      const previewUrl =
+        typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'
+          ? URL.createObjectURL(file)
+          : '';
+      return {
+        ...prev,
+        image: {
+          file,
+          previewUrl,
+          kind,
+          label: file.name || 'image',
+          mimeType: file.type || '',
+          fileSizeBytes: file.size || 0,
+        },
+      };
+    });
+  }, []);
+
+  const removeChatImage = useCallback(() => {
+    setChatMultimodalDraft((prev) => {
+      if (prev.image?.previewUrl) {
+        try {
+          URL.revokeObjectURL(prev.image.previewUrl);
+        } catch {
+          // Ignore URL cleanup errors
+        }
+      }
+      return { ...prev, image: null };
+    });
+  }, []);
+
+  const attachChatDocument = useCallback((doc) => {
+    if (!doc?.id && !doc?._id) return;
+    setChatMultimodalDraft((prev) => ({
+      ...prev,
+      document: {
+        id: doc.id || doc._id,
+        label: doc.fileName || doc.label || 'Document',
+        fileType: doc.fileType || 'DOCUMENT',
+        pageCount: doc.pageCount || 1,
+        shortSummary: doc.summary?.shortSummary || '',
+      },
+    }));
+  }, []);
+
+  const removeChatDocument = useCallback(() => {
+    setChatMultimodalDraft((prev) => ({ ...prev, document: null }));
+  }, []);
+
+  const attachChatVisionRecord = useCallback((record) => {
+    if (!record?.id && !record?._id) return;
+    setChatMultimodalDraft((prev) => ({
+      ...prev,
+      visionRecord: {
+        id: record.id || record._id,
+        label: record.fileName || record.label || 'Vision analysis',
+        sourceType: record.sourceType || 'IMAGE_UPLOAD',
+        summary: record.summary || record.analysis?.summary || '',
+      },
+    }));
+  }, []);
+
+  const removeChatVisionRecord = useCallback(() => {
+    setChatMultimodalDraft((prev) => ({ ...prev, visionRecord: null }));
+  }, []);
+
+  const toggleChatCameraContext = useCallback((nextValue) => {
+    setChatMultimodalDraft((prev) => ({
+      ...prev,
+      includeCameraContext:
+        typeof nextValue === 'boolean' ? nextValue : !prev.includeCameraContext,
+    }));
+  }, []);
+
+  const clearChatAttachments = useCallback(() => {
+    setChatMultimodalDraft((prev) => {
+      if (prev.image?.previewUrl) {
+        try {
+          URL.revokeObjectURL(prev.image.previewUrl);
+        } catch {
+          // Ignore URL cleanup errors
+        }
+      }
+      return {
+        image: null,
+        document: null,
+        visionRecord: null,
+        includeCameraContext: false,
+      };
+    });
+  }, []);
+
+  const removeRetainedContext = useCallback(
+    async (scope = 'ALL') => {
+      const normalized = String(scope || 'ALL').trim().toUpperCase();
+      pendingClearScopesRef.current.add(normalized);
+
+      if (normalized === 'ALL') {
+        clearChatAttachments();
+        setRetainedConversationContext(null);
+      } else {
+        setChatMultimodalDraft((prev) => {
+          const next = { ...prev };
+          if (normalized === 'DOCUMENT') next.document = null;
+          if (normalized === 'VISION') next.visionRecord = null;
+          if (normalized === 'IMAGE') {
+            if (prev.image?.previewUrl) {
+              try {
+                URL.revokeObjectURL(prev.image.previewUrl);
+              } catch {
+                // Ignore URL cleanup errors
+              }
+            }
+            next.image = null;
+            next.visionRecord = null;
+          }
+          if (normalized === 'CAMERA') next.includeCameraContext = false;
+          return next;
+        });
+
+        setRetainedConversationContext((prev) => {
+          if (!prev) return null;
+          const next = { ...prev };
+          if (normalized === 'DOCUMENT') {
+            delete next.document;
+            if (next.activeMode === 'DOCUMENT') next.activeMode = 'GENERAL';
+          }
+          if (normalized === 'VISION') {
+            delete next.visionRecord;
+            if (next.activeMode === 'VISION') next.activeMode = 'GENERAL';
+          }
+          if (normalized === 'IMAGE') {
+            delete next.recentImageSummary;
+            delete next.visionRecord;
+            if (next.activeMode === 'IMAGE' || next.activeMode === 'VISION') {
+              next.activeMode = 'GENERAL';
+            }
+          }
+          if (normalized === 'CAMERA') {
+            delete next.cameraSession;
+            if (next.activeMode === 'CAMERA') next.activeMode = 'GENERAL';
+          }
+          return next;
+        });
+      }
+
+      if (activeConversationId) {
+        try {
+          await clearConversationContextById(activeConversationId, normalized);
+          pendingClearScopesRef.current.delete(normalized);
+        } catch {
+          // Will also be enforced via clearContext on next chat turn
+        }
+      }
+    },
+    [activeConversationId, clearChatAttachments]
+  );
+
   const sendMessage = useCallback(
-    async (rawText) => {
-      const text = rawText.trim();
-      if (!text) return;
+    async (rawText, overrideMultimodal = null) => {
+      const draft = chatDraftRef.current;
+      const effectiveImage = overrideMultimodal?.imageFile
+        ? {
+            file: overrideMultimodal.imageFile,
+            kind: overrideMultimodal.imageKind || 'IMAGE',
+            label: overrideMultimodal.imageLabel || overrideMultimodal.imageFile.name || 'image',
+            mimeType: overrideMultimodal.imageFile.type || '',
+            fileSizeBytes: overrideMultimodal.imageFile.size || 0,
+            previewUrl: overrideMultimodal.previewUrl || '',
+          }
+        : draft.image;
+
+      const effectiveDocId = overrideMultimodal?.documentId ?? draft.document?.id ?? null;
+      const effectiveVisionId = overrideMultimodal?.visionHistoryId ?? draft.visionRecord?.id ?? null;
+
+      let effectiveCameraContext = overrideMultimodal?.cameraContext || null;
+      if (!effectiveCameraContext && (overrideMultimodal?.includeCameraContext || draft.includeCameraContext)) {
+        const snap = cameraSnapshotRef.current;
+        effectiveCameraContext = {
+          monitorState: snap.monitorState,
+          observations: snap.observations,
+          lastAnalysisAt: snap.lastAnalysisAt,
+        };
+      }
+
+      const hasMultimodal = Boolean(
+        effectiveImage?.file || effectiveDocId || effectiveVisionId || effectiveCameraContext
+      );
+
+      const trimmedText = typeof rawText === 'string' ? rawText.trim() : '';
+      if (!trimmedText && !hasMultimodal) return;
+
+      const text = trimmedText || 'Please analyze the attached visual or document context.';
+
+      const submitFingerprint = `${activeConversationId || 'new'}::${text}::${effectiveDocId || ''}::${effectiveVisionId || ''}::${effectiveImage?.label || ''}::${Boolean(effectiveCameraContext)}`;
+      const nowMs = Date.now();
+      if (
+        isSendingRequestRef.current &&
+        lastSubmitFingerprintRef.current.key === submitFingerprint &&
+        nowMs - lastSubmitFingerprintRef.current.at < 2500
+      ) {
+        return;
+      }
 
       clearTimersAndRequests();
+      const myRequestGen = requestGenerationRef.current;
+      isSendingRequestRef.current = true;
+      lastSubmitFingerprintRef.current = { key: submitFingerprint, at: nowMs };
+
       stopSpeaking();
       stopListening();
       if (settingsRef.current.voiceResponsesEnabled) {
@@ -544,6 +899,63 @@ export function AssistantProvider({ children }) {
       setChatError('');
       setVoiceError('');
       setActiveToolCalls([]);
+
+      const optimisticAttachments = [];
+      if (effectiveImage?.file) {
+        optimisticAttachments.push({
+          kind: effectiveImage.kind || 'IMAGE',
+          label: effectiveImage.label || 'Image',
+          mimeType: effectiveImage.mimeType,
+          fileSizeBytes: effectiveImage.fileSizeBytes,
+          freshness: { status: 'FRESH' },
+        });
+      }
+      if (effectiveVisionId) {
+        optimisticAttachments.push({
+          kind: 'VISION_HISTORY',
+          visionHistoryId: effectiveVisionId,
+          label: overrideMultimodal?.visionLabel || draft.visionRecord?.label || 'Saved Vision Analysis',
+          sourceType: draft.visionRecord?.sourceType || 'IMAGE_UPLOAD',
+          freshness: { status: 'RECENT' },
+        });
+      }
+      if (effectiveDocId) {
+        optimisticAttachments.push({
+          kind: 'DOCUMENT',
+          documentId: effectiveDocId,
+          label: overrideMultimodal?.documentLabel || draft.document?.label || 'Attached Document',
+          sourceType: draft.document?.fileType || 'DOCUMENT',
+          pageCount: draft.document?.pageCount,
+          freshness: { status: 'RECENT' },
+        });
+      }
+      if (effectiveCameraContext) {
+        const camFreshness = computeCameraFreshnessSnapshot(cameraSnapshotRef.current);
+        optimisticAttachments.push({
+          kind: 'CAMERA_CONTEXT',
+          label:
+            camFreshness.status === 'NO_RECENT_FRAME'
+              ? 'Camera Session (No Recent Frame)'
+              : camFreshness.isStale
+                ? 'Camera Context (Stale)'
+                : 'Camera Context (Recent)',
+          sourceType: 'CAMERA',
+          freshness: camFreshness,
+        });
+      }
+
+      const pendingClearScopes = Array.from(pendingClearScopesRef.current);
+      pendingClearScopesRef.current.clear();
+
+      const draftSnapshotForRollback = overrideMultimodal ? null : draft;
+      if (!overrideMultimodal) {
+        setChatMultimodalDraft({
+          image: null,
+          document: null,
+          visionRecord: null,
+          includeCameraContext: false,
+        });
+      }
 
       const tempUserId = `temp-user-${Date.now()}`;
       const tempStreamId = `temp-stream-${Date.now()}`;
@@ -554,6 +966,7 @@ export function AssistantProvider({ children }) {
         role: 'user',
         content: text,
         timestamp: nowIso,
+        attachments: optimisticAttachments.length > 0 ? optimisticAttachments : undefined,
       };
 
       const prevMessagesSnapshot = activeMessages.filter((m) => !m.isStreaming);
@@ -575,8 +988,19 @@ export function AssistantProvider({ children }) {
             autoExtract: settingsRef.current.autoExtractMemory !== false,
             reviewBeforeSaving: Boolean(settingsRef.current.reviewMemoriesBeforeSaving),
           },
+          multimodal: hasMultimodal || pendingClearScopes.length > 0
+            ? {
+                imageFile: effectiveImage?.file || null,
+                imageKind: effectiveImage?.kind || 'IMAGE',
+                documentId: effectiveDocId || undefined,
+                visionHistoryId: effectiveVisionId || undefined,
+                cameraContext: effectiveCameraContext || undefined,
+                clearContext: pendingClearScopes.length > 0 ? pendingClearScopes : undefined,
+              }
+            : null,
           signal: controller.signal,
           onToolStart: (toolInfo) => {
+            if (requestGenerationRef.current !== myRequestGen) return;
             setActiveToolCalls((prev) => {
               if (prev.some((t) => t.callId === toolInfo.callId)) return prev;
               return [
@@ -593,6 +1017,7 @@ export function AssistantProvider({ children }) {
             });
           },
           onToolResult: (toolResult) => {
+            if (requestGenerationRef.current !== myRequestGen) return;
             setActiveToolCalls((prev) => {
               const exists = prev.some((t) => t.callId === toolResult.callId);
               const updatedItem = {
@@ -608,6 +1033,7 @@ export function AssistantProvider({ children }) {
             });
           },
           onChunk: (chunkText) => {
+            if (requestGenerationRef.current !== myRequestGen) return;
             if (!receivedAnyChunk) {
               receivedAnyChunk = true;
               setStatus(ASSISTANT_STATES.SPEAKING);
@@ -630,6 +1056,7 @@ export function AssistantProvider({ children }) {
             }
           },
           onMemorySuggestions: ({ conversationId: convId, suggestions }) => {
+            if (requestGenerationRef.current !== myRequestGen) return;
             if (!Array.isArray(suggestions) || suggestions.length === 0) return;
             setPendingMemorySuggestions((prev) => [
               ...prev,
@@ -642,14 +1069,69 @@ export function AssistantProvider({ children }) {
           },
         });
 
+        if (requestGenerationRef.current !== myRequestGen) {
+          return;
+        }
+
+        isSendingRequestRef.current = false;
         abortControllerRef.current = null;
         setActiveToolCalls([]);
 
         setActiveConversationId(savedConversation.id);
         setActiveMessages(savedConversation.messages || []);
 
+        if (savedConversation.activeContext) {
+          setRetainedConversationContext(savedConversation.activeContext);
+        } else if (hasMultimodal) {
+          setRetainedConversationContext((prev) => {
+            const next = { ...(prev || {}), activeMode: effectiveCameraContext ? 'CAMERA' : effectiveDocId ? 'DOCUMENT' : effectiveVisionId ? 'VISION' : 'IMAGE' };
+            if (effectiveDocId) {
+              next.document = {
+                documentId: effectiveDocId,
+                label: overrideMultimodal?.documentLabel || draft.document?.label || 'Attached Document',
+                fileType: draft.document?.fileType || 'DOCUMENT',
+                pageCount: draft.document?.pageCount,
+              };
+            }
+            if (effectiveVisionId) {
+              next.visionRecord = {
+                visionHistoryId: effectiveVisionId,
+                label: overrideMultimodal?.visionLabel || draft.visionRecord?.label || 'Saved Vision Analysis',
+                sourceType: draft.visionRecord?.sourceType || 'IMAGE_UPLOAD',
+              };
+            }
+            if (effectiveImage?.file) {
+              next.recentImageSummary = {
+                kind: effectiveImage.kind || 'IMAGE',
+                label: effectiveImage.label || 'Image',
+                attachedAt: nowIso,
+              };
+            }
+            if (effectiveCameraContext) {
+              const camFresh = computeCameraFreshnessSnapshot(cameraSnapshotRef.current);
+              next.cameraSession = {
+                monitorState: effectiveCameraContext.monitorState || 'IDLE',
+                freshnessStatus: camFresh.status,
+                isStale: camFresh.isStale,
+                isExpired: camFresh.isExpired,
+                observationCount: camFresh.observationCount,
+                lastObservationAt: camFresh.lastObservationAt,
+              };
+            }
+            return next;
+          });
+        }
+
         const summary = toConversationSummary(savedConversation);
         setConversations((prev) => [summary, ...prev.filter((c) => c.id !== summary.id)]);
+
+        if (draftSnapshotForRollback?.image?.previewUrl) {
+          try {
+            URL.revokeObjectURL(draftSnapshotForRollback.image.previewUrl);
+          } catch {
+            // Ignore cleanup errors
+          }
+        }
 
         const completedAssistantMsg = [...(savedConversation.messages || [])]
           .reverse()
@@ -668,6 +1150,17 @@ export function AssistantProvider({ children }) {
           speakText(completedAssistantMsg.content);
         }
       } catch (err) {
+        if (requestGenerationRef.current !== myRequestGen) {
+          if (draftSnapshotForRollback?.image?.previewUrl) {
+            try {
+              URL.revokeObjectURL(draftSnapshotForRollback.image.previewUrl);
+            } catch {
+              // Ignore cleanup errors
+            }
+          }
+          return;
+        }
+        isSendingRequestRef.current = false;
         abortControllerRef.current = null;
         setStatus(ASSISTANT_STATES.ONLINE);
         setActiveToolCalls([]);
@@ -676,6 +1169,15 @@ export function AssistantProvider({ children }) {
         if (err?.name !== 'AbortError') {
           setChatError(err?.message || 'Unable to complete AI request. Please try again.');
           setActiveMessages(prevMessagesSnapshot);
+          if (draftSnapshotForRollback?.image) {
+            setChatMultimodalDraft((prev) => ({ ...prev, image: draftSnapshotForRollback.image }));
+          }
+        } else if (draftSnapshotForRollback?.image?.previewUrl) {
+          try {
+            URL.revokeObjectURL(draftSnapshotForRollback.image.previewUrl);
+          } catch {
+            // Ignore cleanup errors
+          }
         }
       }
     },
@@ -726,9 +1228,7 @@ export function AssistantProvider({ children }) {
       pendingVoiceCommandRef.current = pending;
       setPendingVoiceVisionCommand(pending);
       setVoiceVisionNotice(
-        command.action === 'ASK_SCENE'
-          ? 'Camera permission is required before I can answer that scene question.'
-          : 'Camera monitoring needs your confirmation before the browser requests camera access.'
+        'Camera monitoring needs your confirmation before the browser requests camera access.'
       );
       if (location.pathname !== '/vision' || new URLSearchParams(location.search).get('tab') !== 'camera') {
         navigate('/vision?tab=camera&monitor=true');
@@ -738,9 +1238,21 @@ export function AssistantProvider({ children }) {
 
     const controller = cameraVoiceControllerRef.current;
     if (!controller) {
+      if (command.action === 'ASK_SCENE') {
+        const snap = cameraSnapshotRef.current;
+        const cameraContext = {
+          monitorState: snap.monitorState,
+          observations: snap.observations,
+          lastAnalysisAt: snap.lastAnalysisAt,
+        };
+        sendMessageRef.current?.(transcript || command.question || 'What is happening around me?', {
+          cameraContext,
+        });
+        return;
+      }
       const notice = command.action === 'STOP_MONITORING'
         ? 'Camera monitoring is already stopped.'
-        : 'Open Camera Vision to use pause, resume, or scene-question voice commands.';
+        : 'Open Camera Vision to use pause or resume voice commands.';
       setVoiceVisionNotice(notice);
       return;
     }
@@ -898,9 +1410,33 @@ export function AssistantProvider({ children }) {
       finalTranscriptRef.current = '';
 
       if (captured) {
-        const cameraCommand = parseCameraVoiceCommand(captured) ||
-          (recognitionModeRef.current === 'CAMERA' ? parseCameraSceneFollowUp(captured) : null);
+        const isVisionPage = Boolean(cameraVoiceControllerRef.current);
+        const cameraCommand =
+          parseCameraVoiceCommand(captured) ||
+          (recognitionModeRef.current === 'CAMERA' || isVisionPage
+            ? parseCameraSceneFollowUp(captured)
+            : null);
+
         if (cameraCommand) {
+          if (cameraCommand.action === 'ASK_SCENE' && !isVisionPage && recognitionModeRef.current === 'CHAT') {
+            // Unified multimodal conversation from Home: include bounded camera session context + any active draft attachments
+            const snap = cameraSnapshotRef.current;
+            sendMessageRef.current?.(captured, {
+              cameraContext: {
+                monitorState: snap.monitorState,
+                observations: snap.observations,
+                lastAnalysisAt: snap.lastAnalysisAt,
+              },
+              imageFile: chatDraftRef.current.image?.file || null,
+              imageKind: chatDraftRef.current.image?.kind || 'IMAGE',
+              imageLabel: chatDraftRef.current.image?.label || '',
+              documentId: chatDraftRef.current.document?.id || null,
+              documentLabel: chatDraftRef.current.document?.label || '',
+              visionHistoryId: chatDraftRef.current.visionRecord?.id || null,
+              visionLabel: chatDraftRef.current.visionRecord?.label || '',
+            });
+            return;
+          }
           setStatus(ASSISTANT_STATES.ONLINE);
           handleCameraVoiceCommand(cameraCommand, captured);
           return;
@@ -1023,9 +1559,13 @@ export function AssistantProvider({ children }) {
   }, []);
 
   const startNewConversation = useCallback(() => {
+    conversationLoadGenRef.current += 1;
     clearTimersAndRequests();
     stopListening();
     stopSpeaking();
+    clearChatAttachments();
+    pendingClearScopesRef.current.clear();
+    setRetainedConversationContext(null);
     setChatError('');
     setVoiceError('');
     setActiveToolCalls([]);
@@ -1033,13 +1573,16 @@ export function AssistantProvider({ children }) {
     setActiveConversationId(null);
     setActiveMessages([]);
     setIsMobileMenuOpen(false);
-  }, [clearTimersAndRequests, stopListening, stopSpeaking]);
+  }, [clearChatAttachments, clearTimersAndRequests, stopListening, stopSpeaking]);
 
   const selectConversation = useCallback(
     async (id) => {
+      const myLoadGen = ++conversationLoadGenRef.current;
       clearTimersAndRequests();
       stopListening();
       stopSpeaking();
+      clearChatAttachments();
+      pendingClearScopesRef.current.clear();
       setChatError('');
       setVoiceError('');
       setActiveToolCalls([]);
@@ -1050,15 +1593,21 @@ export function AssistantProvider({ children }) {
 
       try {
         const detail = await fetchConversationById(id);
+        if (conversationLoadGenRef.current !== myLoadGen) return;
         setActiveMessages(detail?.messages || []);
+        setRetainedConversationContext(detail?.activeContext || null);
       } catch (err) {
+        if (conversationLoadGenRef.current !== myLoadGen) return;
         setChatError(err?.response?.data?.message || 'Failed to load conversation.');
         setActiveMessages([]);
+        setRetainedConversationContext(null);
       } finally {
-        setIsLoadingConversation(false);
+        if (conversationLoadGenRef.current === myLoadGen) {
+          setIsLoadingConversation(false);
+        }
       }
     },
-    [clearTimersAndRequests, stopListening, stopSpeaking]
+    [clearChatAttachments, clearTimersAndRequests, stopListening, stopSpeaking]
   );
 
   const renameConversation = useCallback(async (id, newTitle) => {
@@ -1081,19 +1630,25 @@ export function AssistantProvider({ children }) {
         clearTimersAndRequests();
         stopListening();
         stopSpeaking();
+        clearChatAttachments();
+        pendingClearScopesRef.current.clear();
+        setRetainedConversationContext(null);
         setActiveToolCalls([]);
         setStatus(ASSISTANT_STATES.ONLINE);
         setActiveConversationId(null);
         setActiveMessages([]);
       }
     },
-    [activeConversationId, clearTimersAndRequests, stopListening, stopSpeaking]
+    [activeConversationId, clearChatAttachments, clearTimersAndRequests, stopListening, stopSpeaking]
   );
 
   const clearCurrentConversation = useCallback(async () => {
     clearTimersAndRequests();
     stopListening();
     stopSpeaking();
+    clearChatAttachments();
+    pendingClearScopesRef.current.clear();
+    setRetainedConversationContext(null);
     setChatError('');
     setActiveToolCalls([]);
     setStatus(ASSISTANT_STATES.ONLINE);
@@ -1102,12 +1657,15 @@ export function AssistantProvider({ children }) {
       return;
     }
     await deleteConversation(activeConversationId);
-  }, [activeConversationId, clearTimersAndRequests, deleteConversation, stopListening, stopSpeaking]);
+  }, [activeConversationId, clearChatAttachments, clearTimersAndRequests, deleteConversation, stopListening, stopSpeaking]);
 
   const clearAllHistory = useCallback(async () => {
     clearTimersAndRequests();
     stopListening();
     stopSpeaking();
+    clearChatAttachments();
+    pendingClearScopesRef.current.clear();
+    setRetainedConversationContext(null);
     setChatError('');
     setActiveToolCalls([]);
     setStatus(ASSISTANT_STATES.ONLINE);
@@ -1116,7 +1674,7 @@ export function AssistantProvider({ children }) {
     setConversations([]);
     setActiveConversationId(null);
     setActiveMessages([]);
-  }, [clearTimersAndRequests, conversations, stopListening, stopSpeaking]);
+  }, [clearChatAttachments, clearTimersAndRequests, conversations, stopListening, stopSpeaking]);
 
   const updateSettings = useCallback((patch) => {
     setSettings((prev) => ({ ...prev, ...patch }));
@@ -1125,6 +1683,29 @@ export function AssistantProvider({ children }) {
   const resetSettings = useCallback(() => {
     setSettings(DEFAULT_SETTINGS);
   }, []);
+
+  const restoreVoiceDefaults = useCallback(() => {
+    setSettings((prev) => ({
+      ...prev,
+      voiceId: DEFAULT_SETTINGS.voiceId,
+      voiceRate: DEFAULT_SETTINGS.voiceRate,
+      voicePitch: DEFAULT_SETTINGS.voicePitch,
+      voiceResponsesEnabled: DEFAULT_SETTINGS.voiceResponsesEnabled,
+      speechVoiceURI: DEFAULT_SETTINGS.speechVoiceURI,
+      recognitionLang: DEFAULT_SETTINGS.recognitionLang,
+      autoSubmitVoice: DEFAULT_SETTINGS.autoSubmitVoice,
+    }));
+  }, []);
+
+  const selectedVoiceInfo = useMemo(
+    () =>
+      resolveVoiceSelection(
+        availableVoices,
+        settings.speechVoiceURI,
+        settings.recognitionLang || DEFAULT_SETTINGS.recognitionLang
+      ),
+    [availableVoices, settings.recognitionLang, settings.speechVoiceURI]
+  );
 
   const pushToast = useCallback((toastInput) => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
@@ -1224,6 +1805,15 @@ export function AssistantProvider({ children }) {
         }
 
         if (
+          notif.category === 'REMINDER' &&
+          cfg.voiceResponsesEnabled &&
+          cfg.notifyReminderAlerts !== false &&
+          statusRef.current === ASSISTANT_STATES.ONLINE
+        ) {
+          speakTextRef.current?.(`Reminder alert: ${notif.title}. ${notif.message || ''}`);
+        }
+
+        if (
           cfg.browserNotificationsEnabled === true &&
           typeof window !== 'undefined' &&
           'Notification' in window &&
@@ -1283,12 +1873,28 @@ export function AssistantProvider({ children }) {
     refreshConversations,
     sendMessage,
     stopResponse,
+    // Multimodal draft, continuity & camera session context (Phase 7E-D / 7E-E)
+    cameraSessionSnapshot,
+    updateCameraSessionSnapshot,
+    retainedConversationContext,
+    removeRetainedContext,
+    chatMultimodalDraft,
+    attachChatImage,
+    removeChatImage,
+    attachChatDocument,
+    removeChatDocument,
+    attachChatVisionRecord,
+    removeChatVisionRecord,
+    toggleChatCameraContext,
+    clearChatAttachments,
     // Voice APIs & state
     chatInput,
     setChatInput,
     speechRecognitionSupported,
     speechSynthesisSupported,
     availableVoices,
+    selectedVoiceInfo,
+    restoreVoiceDefaults,
     liveTranscript,
     voiceError,
     voicePermissionDenied,

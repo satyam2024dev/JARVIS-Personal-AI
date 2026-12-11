@@ -1,14 +1,6 @@
 # JARVIS – AI Personal Virtual Assistant
 
-<p align="center">
-  <strong>An intelligent, voice-enabled personal AI assistant built with the MERN stack and Google Gemini.</strong>
-</p>
 
-<p align="center">
-  React · Node.js · Express.js · MongoDB · Google Gemini
-</p>
-
----
 
 ## Overview
 

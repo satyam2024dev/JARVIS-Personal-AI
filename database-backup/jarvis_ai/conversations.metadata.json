@@ -1,0 +1,1 @@
+{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"user":{"$numberInt":"1"}},"name":"user_1"},{"v":{"$numberInt":"2"},"key":{"user":{"$numberInt":"1"},"updatedAt":{"$numberInt":"-1"}},"name":"user_1_updatedAt_-1"}],"uuid":"5f6882730af84af8823d05457132d152","collectionName":"conversations","type":"collection"}

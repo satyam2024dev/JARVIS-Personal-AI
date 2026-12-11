@@ -1,1 +1,0 @@
-{"indexes":[{"v":{"$numberInt":"2"},"key":{"_id":{"$numberInt":"1"}},"name":"_id_"},{"v":{"$numberInt":"2"},"key":{"user":{"$numberInt":"1"}},"name":"user_1"},{"v":{"$numberInt":"2"},"key":{"user":{"$numberInt":"1"},"dateKey":{"$numberInt":"1"}},"name":"user_1_dateKey_1","unique":true}],"uuid":"57b430343f7844e8bf6ac694c2787e3d","collectionName":"dailyplans","type":"collection"}

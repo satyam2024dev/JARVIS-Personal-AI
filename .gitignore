@@ -6,3 +6,6 @@ dist/
 uploads/
 tmp/
 tessdata/
+
+database-backup/
+agent-workspace/

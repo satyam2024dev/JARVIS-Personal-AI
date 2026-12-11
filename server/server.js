@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import cors from 'cors';
 import express from 'express';
+import { createCorsOptions, parseCorsOrigins } from './config/corsConfig.js';
 import { connectDB, getDBStatus } from './config/db.js';
 import { getGeminiModel, isGeminiConfigured } from './config/gemini.js';
 import authRoutes from './routes/authRoutes.js';
@@ -17,7 +18,7 @@ import { recoverStaleDocumentJobs } from './services/documentRecoveryService.js'
 import { startReminderScheduler, stopReminderScheduler } from './services/reminderSchedulerService.js';
 
 const PORT = Number(process.env.PORT) || 5000;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+const CORS_ORIGINS = parseCorsOrigins();
 
 if (!process.env.JWT_SECRET || !process.env.JWT_SECRET.trim()) {
   console.error('FATAL: JWT_SECRET environment variable is missing.');
@@ -41,12 +42,7 @@ app.use((_req, res, next) => {
 });
 
 app.use(
-  cors({
-    origin: CLIENT_URL,
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Accept'],
-  })
+  cors(createCorsOptions(CORS_ORIGINS))
 );
 
 app.use(express.json({ limit: '32kb' }));
@@ -113,7 +109,7 @@ async function startServer() {
     startReminderScheduler();
     const server = app.listen(PORT, () => {
       console.log(`JARVIS API server listening on http://localhost:${PORT}`);
-      console.log(`CORS enabled for origin: ${CLIENT_URL}`);
+      console.log(`CORS enabled for origins: ${CORS_ORIGINS.join(', ')}`);
     });
 
     const shutdown = () => {
